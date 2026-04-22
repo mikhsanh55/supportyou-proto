@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillUp — Marketplace Pelatihan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #0070C6;
+            --primary-dark: #1340BF;
+            --primary-light: #EEF3FF;
+            --primary-mid: #C7D7FC;
+            --secondary: #C9346B;
+            --secondary-light: #FDE8F0;
+            --teal: #0D9488;
+            --teal-light: #CCFBF1;
+            --amber: #D97706;
+            --amber-light: #FEF3C7;
+            --green: #16A34A;
+            --green-light: #DCFCE7;
+            --purple: #7C3AED;
+            --purple-light: #EDE9FE;
+            --gray-50: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-200: #E2E8F0;
+            --gray-300: #CBD5E1;
+            --gray-400: #94A3B8;
+            --gray-500: #64748B;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1E293B;
+            --gray-900: #0F172A;
+            --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+            --shadow-lg: 0 12px 32px rgba(0,0,0,0.12);
+            --shadow-xl: 0 20px 48px rgba(0,0,0,0.16);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-2xl: 28px;
+        }
+
+        body {
+            background: var(--gray-50);
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            color: var(--gray-800);
+            min-height: 100vh;
+        }
+
+        /* ==============================
+           NAVBAR
+        ============================== */
+        .navbar {
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            height: 64px;
+        }
+
+        .navbar-inner {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .navbar-brand-text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 900;
+            font-size: 1.45rem;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .navbar-brand-text span { color: var(--secondary); }
+
+        .search-bar-wrap {
+            flex: 1;
+            max-width: 520px;
+            position: relative;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 10px 16px 10px 44px;
+            border: 1.5px solid var(--gray-200);
+            border-radius: 99px;
+            font-size: 0.875rem;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--gray-800);
+            background: var(--gray-50);
+            transition: all 0.2s;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(26,86,232,0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+            font-size: 0.8rem;
+            pointer-events: none;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 99px;
+            padding: 5px 14px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .search-btn:hover { background: var(--primary-dark); }
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            margin-left: auto;
+        }
+
+        .nav-text-link {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-text-link:hover { color: var(--primary); background: var(--primary-light); }
+
+        .btn-nav-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 99px;
+            font-size: 0.83rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-nav-primary:hover { background: var(--primary-dark); }
+
+        .logo {
+            width: 150px;
+        }
+
+        .user-avatar-btn {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-mid);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .user-avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
+        .user-avatar-btn:hover { border-color: var(--primary); }
+
+        .cart-btn {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            color: var(--gray-600);
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .cart-btn:hover { background: var(--primary-light); color: var(--primary); }
+
+        .cart-badge {
+            position: absolute;
+            top: -3px; right: -3px;
+            background: var(--secondary);
+            color: white;
+            width: 16px; height: 16px;
+            border-radius: 50%;
+            font-size: 0.6rem;
+            font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* ==============================
+           GENERAL COMPONENTS
+        ============================== */
+        .sec-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--gray-900);
+            letter-spacing: -0.3px;
+        }
+
+        .sec-sub { font-size: 0.875rem; color: var(--gray-500); margin-top: 4px; }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 3px 9px;
+            border-radius: 99px;
+            margin: 2px;
+        }
+
+        .tag-gray { background: var(--gray-100); color: var(--gray-600); }
+        .tag-green { background: var(--green-light); color: var(--green); }
+        .tag-blue { background: var(--primary-light); color: var(--primary); }
+        .tag-amber { background: var(--amber-light); color: var(--amber); }
+        .tag-purple { background: var(--purple-light); color: var(--purple); }
+        .tag-teal { background: var(--teal-light); color: var(--teal); }
+        .tag-pink { background: var(--secondary-light); color: var(--secondary); }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            background: white;
+            border: 1px solid var(--gray-200);
+            padding: 7px 16px;
+            border-radius: 99px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 1.25rem;
+        }
+
+        .back-btn:hover { color: var(--primary); border-color: var(--primary-mid); }
+
+        .filter-chip {
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 7px 16px;
+            border-radius: 99px;
+            border: 1.5px solid var(--gray-200);
+            background: white;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .filter-chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .filter-chip:hover:not(.active) { border-color: var(--primary-mid); color: var(--primary); background: var(--primary-light); }
+
+        .star-row { color: #F59E0B; font-size: 0.8rem; }
+        .star-count { font-size: 0.78rem; color: var(--gray-400); margin-left: 4px; }
+
+        /* ==============================
+           TRAINING CARD
+        ============================== */
+        .training-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .training-card:hover { border-color: var(--primary-mid); box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+
+        .training-card-thumb {
+            height: 160px;
+            background: linear-gradient(135deg, var(--primary) 0%, #3B6EF5 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .training-card-thumb .thumb-icon {
+            font-size: 3rem;
+            opacity: 0.25;
+            color: white;
+        }
+
+        .training-card-thumb .thumb-label {
+            position: absolute;
+            top: 10px; left: 10px;
+        }
+
+        .training-card-thumb .thumb-badge {
+            position: absolute;
+            bottom: 10px; right: 10px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 99px;
+            padding: 3px 10px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .training-card-body { padding: 1rem; flex-grow: 1; display: flex; flex-direction: column; }
+        .training-card-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--gray-900);
+            margin-bottom: 6px;
+            line-height: 1.35;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .instructor-line {
+            font-size: 0.78rem;
+            color: var(--gray-500);
+            margin-bottom: 8px;
+        }
+
+        .training-meta { display: flex; gap: 12px; font-size: 0.75rem; color: var(--gray-500); margin-bottom: 10px; flex-wrap: wrap; }
+        .training-meta span { display: flex; align-items: center; gap: 4px; }
+
+        .training-card-footer {
+            border-top: 1px solid var(--gray-100);
+            padding-top: 10px;
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price-tag {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--primary);
+        }
+
+        .price-original {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+            text-decoration: line-through;
+            margin-left: 4px;
+        }
+
+        .btn-card-detail {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 99px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-card-detail:hover { background: var(--primary); color: white; }
+
+        /* thumb color variants */
+        .thumb-blue { background: linear-gradient(135deg, #1A56E8 0%, #3B6EF5 100%); }
+        .thumb-teal { background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%); }
+        .thumb-purple { background: linear-gradient(135deg, #7C3AED 0%, #A855F7 100%); }
+        .thumb-amber { background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%); }
+        .thumb-pink { background: linear-gradient(135deg, #E8306A 0%, #F472B6 100%); }
+        .thumb-green { background: linear-gradient(135deg, #16A34A 0%, #22C55E 100%); }
+        .thumb-gray { background: linear-gradient(135deg, #334155 0%, #475569 100%); }
+
+        /* ==============================
+           JUMBOTRON / HERO
+        ============================== */
+        .hero-section {
+            background: linear-gradient(135deg, var(--gray-900) 0%, #1E3A8A 50%, var(--primary) 100%);
+            color: white;
+            padding: 3.5rem 0 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -60px; right: -60px;
+            width: 320px; height: 320px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.04);
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -80px; left: -40px;
+            width: 240px; height: 240px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.03);
+        }
+
+        .hero-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 900;
+            font-size: 2.4rem;
+            letter-spacing: -0.8px;
+            line-height: 1.15;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-sub { opacity: 0.8; font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem; }
+
+        .hero-search-wrap { position: relative; max-width: 540px; }
+
+        .hero-search {
+            width: 100%;
+            padding: 14px 120px 14px 48px;
+            border: none;
+            border-radius: 99px;
+            font-size: 0.95rem;
+            font-family: 'DM Sans', sans-serif;
+            background: white;
+            color: var(--gray-800);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .hero-search:focus { outline: none; }
+
+        .hero-search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--gray-400); font-size: 0.9rem; }
+
+        .hero-search-btn {
+            position: absolute;
+            right: 6px; top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 99px;
+            padding: 8px 20px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .hero-search-btn:hover { background: var(--primary-dark); }
+
+        .hero-suggest { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+        .hero-suggest-tag {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 99px;
+            padding: 4px 12px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .hero-suggest-tag:hover { background: rgba(255,255,255,0.22); }
+
+        .hero-stat-row { display: flex; gap: 2rem; margin-top: 1.5rem; }
+        .hero-stat-item { text-align: left; }
+        .hero-stat-num { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.5rem; display: block; }
+        .hero-stat-label { font-size: 0.78rem; opacity: 0.65; }
+
+        /* ==============================
+           SECTION PADDING
+        ============================== */
+        .section-wrap { padding: 2.5rem 0; }
+
+        /* ==============================
+           CATEGORY PILLS
+        ============================== */
+        .category-scroll {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+
+        .category-scroll::-webkit-scrollbar { display: none; }
+
+        .cat-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: var(--radius-lg);
+            background: white;
+            border: 1.5px solid var(--gray-200);
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .cat-pill i { font-size: 1rem; }
+        .cat-pill:hover { border-color: var(--primary-mid); color: var(--primary); background: var(--primary-light); }
+        .cat-pill.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* ==============================
+           TESTIMONIAL CARD
+        ============================== */
+        .testi-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gray-200);
+            padding: 1.5rem;
+            height: 100%;
+        }
+
+        .testi-quote { font-size: 2rem; color: var(--primary-mid); font-family: serif; line-height: 1; margin-bottom: 0.5rem; }
+        .testi-text { font-size: 0.875rem; color: var(--gray-700); line-height: 1.65; font-style: italic; margin-bottom: 1rem; }
+        .testi-author { display: flex; align-items: center; gap: 10px; }
+        .testi-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gray-200); }
+        .testi-name { font-weight: 700; font-size: 0.875rem; color: var(--gray-900); }
+        .testi-role { font-size: 0.75rem; color: var(--gray-500); }
+        .testi-training { font-size: 0.72rem; font-weight: 500; color: var(--primary); margin-top: 2px; }
+
+        /* ==============================
+           PARTNERS / ALUMNI LOGOS
+        ============================== */
+        .partner-logo {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 1rem 1.5rem;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--gray-400);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* ==============================
+           PROMO BANNER
+        ============================== */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, #3B6EF5 60%, var(--purple) 100%);
+            border-radius: var(--radius-2xl);
+            padding: 2rem 2.5rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::before {
+            content: '';
+            position: absolute;
+            top: -40px; right: -40px;
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+        }
+
+        /* ==============================
+           DETAIL PAGE
+        ============================== */
+        .detail-hero {
+            background: var(--gray-900);
+            color: white;
+            padding: 2rem 0 1.75rem;
+        }
+
+        .detail-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1.75rem;
+            letter-spacing: -0.4px;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+
+        .detail-meta { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.875rem; opacity: 0.8; margin-bottom: 1rem; }
+        .detail-meta span { display: flex; align-items: center; gap: 5px; }
+
+        .breadcrumb-row { font-size: 0.8rem; opacity: 0.6; margin-bottom: 1rem; }
+        .breadcrumb-row a { color: white; text-decoration: none; }
+        .breadcrumb-row a:hover { opacity: 1; text-decoration: underline; }
+
+        .detail-section {
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-200);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-section-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-icon-sm {
+            width: 30px; height: 30px;
+            border-radius: 8px;
+            background: var(--primary-light);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary);
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .curriculum-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--gray-100);
+            font-size: 0.875rem;
+            color: var(--gray-700);
+        }
+
+        .curriculum-item:last-child { border-bottom: none; }
+        .curr-num { width: 22px; height: 22px; border-radius: 50%; background: var(--primary-light); color: var(--primary); font-size: 0.65rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+        /* BATCH TABLE */
+        .batch-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-100);
+            flex-wrap: wrap;
+        }
+
+        .batch-row:last-child { border-bottom: none; }
+
+        .batch-num {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 99px;
+            background: var(--primary-light);
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .batch-date { font-size: 0.875rem; font-weight: 600; color: var(--gray-800); flex: 1; min-width: 150px; }
+        .batch-seats { font-size: 0.8rem; color: var(--gray-500); flex-shrink: 0; }
+        .batch-seats.low { color: var(--secondary); font-weight: 600; }
+
+        .btn-select-batch {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 16px;
+            border-radius: 99px;
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .btn-select-batch:hover, .btn-select-batch.selected { background: var(--primary); color: white; }
+        .btn-select-batch.full { border-color: var(--gray-300); color: var(--gray-400); cursor: not-allowed; }
+
+        /* STICKY BUY BOX */
+        .buy-box {
+            background: white;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gray-200);
+            padding: 1.5rem;
+            position: sticky;
+            top: 80px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .buy-price {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 900;
+            font-size: 2rem;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .buy-price-original {
+            font-size: 0.9rem;
+            color: var(--gray-400);
+            text-decoration: line-through;
+            margin-left: 8px;
+        }
+
+        .discount-badge {
+            background: var(--secondary-light);
+            color: var(--secondary);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-left: 6px;
+        }
+
+        .btn-buy {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .btn-buy:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+        .btn-buy-outline {
+            background: white;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+            padding: 13px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .buy-feature-list { list-style: none; padding: 0; margin: 0; }
+        .buy-feature-list li { display: flex; align-items: center; gap: 8px; font-size: 0.83rem; color: var(--gray-600); padding: 5px 0; }
+        .buy-feature-list li i { color: var(--green); font-size: 0.75rem; }
+
+        /* ==============================
+           CHECKOUT PAGE
+        ============================== */
+        .checkout-section {
+            background: white;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gray-200);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .checkout-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--gray-900);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .step-badge {
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 8px;
+        }
+
+        .payment-option:hover { border-color: var(--primary-mid); background: var(--primary-light); }
+        .payment-option.selected { border-color: var(--primary); background: var(--primary-light); }
+
+        .payment-option input[type="radio"] { accent-color: var(--primary); }
+        .payment-logo { width: 48px; height: 28px; background: var(--gray-100); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.62rem; font-weight: 700; color: var(--gray-500); }
+        .payment-name { font-size: 0.875rem; font-weight: 600; color: var(--gray-800); }
+        .payment-desc { font-size: 0.75rem; color: var(--gray-500); }
+
+        .voucher-row { display: flex; gap: 8px; }
+        .voucher-input { flex: 1; padding: 10px 14px; border: 1.5px solid var(--gray-200); border-radius: var(--radius-md); font-size: 0.875rem; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+        .voucher-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26,86,232,0.1); }
+        .btn-apply-voucher { background: var(--primary-light); color: var(--primary); border: 1.5px solid var(--primary-mid); padding: 10px 18px; border-radius: var(--radius-md); font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+        .btn-apply-voucher:hover { background: var(--primary); color: white; }
+
+        .voucher-success { display: flex; align-items: center; gap: 8px; background: var(--green-light); border: 1px solid #86EFAC; border-radius: var(--radius-md); padding: 10px 14px; font-size: 0.85rem; color: var(--green); margin-top: 8px; font-weight: 500; }
+
+        .summary-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gray-200);
+            padding: 1.5rem;
+            position: sticky;
+            top: 80px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .summary-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .summary-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; padding: 5px 0; }
+        .summary-row.total { font-weight: 700; font-size: 1rem; padding-top: 10px; border-top: 1px solid var(--gray-200); margin-top: 5px; }
+        .summary-row .label { color: var(--gray-600); }
+        .summary-row .value { color: var(--gray-800); font-weight: 500; }
+        .summary-row.total .value { color: var(--primary); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.2rem; }
+        .discount-row .value { color: var(--secondary); }
+
+        .btn-checkout-final {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn-checkout-final:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+        .checkout-training-preview {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 12px;
+            background: var(--gray-50);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--gray-200);
+            margin-bottom: 1rem;
+        }
+
+        .checkout-thumb {
+            width: 64px; height: 52px;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            color: white;
+        }
+
+        /* ==============================
+           INVOICE PAGE
+        ============================== */
+        .invoice-wrap {
+            max-width: 680px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--radius-2xl);
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .invoice-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #3B6EF5 100%);
+            padding: 2rem;
+            color: white;
+        }
+
+        .invoice-logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 900;
+            font-size: 1.4rem;
+            letter-spacing: -0.3px;
+        }
+
+        .invoice-logo span { color: rgba(255,255,255,0.6); }
+
+        .invoice-num {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        .invoice-success-icon {
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.3);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .invoice-body { padding: 2rem; }
+
+        .invoice-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gray-100);
+            font-size: 0.875rem;
+        }
+
+        .invoice-row:last-child { border-bottom: none; }
+        .invoice-row .ilabel { color: var(--gray-500); }
+        .invoice-row .ivalue { font-weight: 600; color: var(--gray-800); text-align: right; }
+
+        .invoice-total-box {
+            background: var(--primary-light);
+            border: 1.5px solid var(--primary-mid);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            text-align: center;
+            margin: 1.25rem 0;
+        }
+
+        .invoice-total-label { font-size: 0.8rem; color: var(--primary); margin-bottom: 4px; }
+        .invoice-total-num {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 900;
+            font-size: 2rem;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .invoice-training-box {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            margin: 1.25rem 0;
+        }
+
+        .invoice-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--green-light);
+            color: var(--green);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 99px;
+        }
+
+        .invoice-footer {
+            background: var(--gray-50);
+            border-top: 1px solid var(--gray-200);
+            padding: 1.5rem 2rem;
+            text-align: center;
+        }
+
+        .btn-invoice-action {
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 10px 24px;
+            border-radius: 99px;
+            border: 1.5px solid var(--gray-200);
+            background: white;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-invoice-action:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-invoice-primary { background: var(--primary); color: white; border-color: var(--primary); }
+        .btn-invoice-primary:hover { background: var(--primary-dark); color: white; }
+
+        /* ==============================
+           FORM CONTROL
+        ============================== */
+        .form-control-custom {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            color: var(--gray-800);
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--gray-50);
+        }
+
+        .form-control-custom:focus { outline: none; border-color: var(--primary); background: white; box-shadow: 0 0 0 3px rgba(26,86,232,0.1); }
+        .form-label-custom { font-weight: 600; font-size: 0.85rem; color: var(--gray-700); margin-bottom: 6px; display: block; }
+
+        /* ==============================
+           SEARCH RESULTS PAGE
+        ============================== */
+        .search-header {
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            padding: 1.25rem 0;
+        }
+
+        .result-count { font-size: 0.875rem; color: var(--gray-500); }
+        .result-count strong { color: var(--gray-900); }
+
+        .filter-sidebar {
+            background: white;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gray-200);
+            padding: 1.25rem;
+            position: sticky;
+            top: 80px;
+        }
+
+        .filter-group-title { font-size: 0.8rem; font-weight: 700; color: var(--gray-700); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; margin-top: 1rem; }
+        .filter-group-title:first-child { margin-top: 0; }
+
+        .filter-check { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 0.875rem; color: var(--gray-700); cursor: pointer; }
+        .filter-check input { accent-color: var(--primary); }
+
+        .sort-select {
+            padding: 8px 14px;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--gray-700);
+            background: white;
+            cursor: pointer;
+        }
+
+        .sort-select:focus { outline: none; border-color: var(--primary); }
+
+        /* FOOTER */
+        .site-footer {
+            background: var(--gray-900);
+            color: white;
+            padding: 2.5rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-brand { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 900; font-size: 1.3rem; color: white; margin-bottom: 0.5rem; }
+        .footer-brand span { color: var(--secondary); }
+        .footer-desc { font-size: 0.83rem; opacity: 0.5; line-height: 1.6; }
+        .footer-heading { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; opacity: 0.45; margin-bottom: 0.75rem; }
+        .footer-link { display: block; font-size: 0.83rem; opacity: 0.6; margin-bottom: 6px; cursor: pointer; transition: opacity 0.2s; text-decoration: none; color: white; }
+        .footer-link:hover { opacity: 1; color: white; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.25rem; margin-top: 2rem; font-size: 0.78rem; opacity: 0.4; }
+
+        /* MISC */
+        .view-all-btn {
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 9px 20px;
+            border-radius: 99px;
+            border: 1.5px solid var(--gray-200);
+            background: white;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .view-all-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 1.6rem; }
+            .search-bar-wrap { display: none; }
+            .detail-title { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container">
+        <div class="navbar-inner justify-content-between w-100">
+            <a class="navbar-brand-text" onclick="renderHome()">
+                <img src="logo.png" alt="" class="logo" />
+            </a>
+
+            <div class="search-bar-wrap d-none d-md-block">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-bar" id="navSearchInput" placeholder="Cari pelatihan, topik, instruktur...">
+                <button class="search-btn" onclick="doSearch()">Cari</button>
+            </div>
+
+            <div class="navbar-actions">
+                <a class="nav-text-link d-none d-lg-block" onclick="renderAllTrainings()">Semua Pelatihan</a>
+                <a class="nav-text-link d-none d-lg-block">Blog</a>
+                <div class="cart-btn" onclick="renderCheckout()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge">1</span>
+                </div>
+                <div class="user-avatar-btn" onclick="renderHome()">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main id="pageContent"></main>
+
+<!-- FOOTER TEMPLATE -->
+<div id="footerEl" style="display:none;">
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="footer-brand"><img src="logo.png" alt="" class="logo" /></div>
+                    <div class="footer-desc">Platform pelatihan online terpercaya untuk mengembangkan karir dan skill profesional Anda.</div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-heading">Pelatihan</div>
+                    <a class="footer-link">Teknologi</a>
+                    <a class="footer-link">Desain</a>
+                    <a class="footer-link">Marketing</a>
+                    <a class="footer-link">Data & AI</a>
+                    <a class="footer-link">Bisnis</a>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-heading">Perusahaan</div>
+                    <a class="footer-link">Tentang Kami</a>
+                    <a class="footer-link">Karir</a>
+                    <a class="footer-link">Blog</a>
+                    <a class="footer-link">Press Kit</a>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-heading">Support</div>
+                    <a class="footer-link">Pusat Bantuan</a>
+                    <a class="footer-link">Kebijakan Privasi</a>
+                    <a class="footer-link">Syarat & Ketentuan</a>
+                    <a class="footer-link">Kontak</a>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-heading">Sosial</div>
+                    <a class="footer-link"><i class="fab fa-instagram me-2"></i>Instagram</a>
+                    <a class="footer-link"><i class="fab fa-linkedin me-2"></i>LinkedIn</a>
+                    <a class="footer-link"><i class="fab fa-youtube me-2"></i>YouTube</a>
+                    <a class="footer-link"><i class="fab fa-tiktok me-2"></i>TikTok</a>
+                </div>
+            </div>
+            <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2">
+                <span>© 2025 SkillUp. Hak cipta dilindungi.</span>
+                <span>Made with ❤ in Indonesia</span>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+// ======================== DATA ========================
+
+const trainingsData = [
+    {
+        id: 1,
+        title: "React JS Mastery: Dari Dasar hingga Advanced",
+        category: "Teknologi",
+        instructor: "Ahmad Fauzi, S.Kom",
+        instructorPhoto: "https://randomuser.me/api/portraits/men/42.jpg",
+        instructorBio: "Senior Frontend Engineer dengan 8 tahun pengalaman di startup unicorn.",
+        level: "Menengah",
+        mode: "Online",
+        duration: "40 Jam",
+        sessions: 20,
+        rating: 4.8,
+        reviewCount: 312,
+        students: 1240,
+        thumbClass: "thumb-blue",
+        thumbIcon: "fas fa-code",
+        price: 1499000,
+        originalPrice: 2499000,
+        discount: 40,
+        tag: "Terlaris",
+        tagClass: "tag-amber",
+        certificate: true,
+        shortDesc: "Kuasai React JS dari fundamental hingga membangun aplikasi production-ready dengan hooks, context, dan best practices terkini.",
+        longDesc: "Program pelatihan intensif React JS yang dirancang khusus untuk kamu yang ingin menjadi frontend developer profesional. Dipandu oleh praktisi berpengalaman dengan kurikulum yang selalu update mengikuti tren industri.",
+        curriculum: [
+            "Pengantar React & Setup Environment",
+            "Component, Props & State",
+            "React Hooks (useState, useEffect, useRef)",
+            "Context API & Global State",
+            "React Router v6",
+            "Fetching Data & Async Patterns",
+            "Form Handling & Validasi",
+            "Performance Optimization",
+            "Testing dengan React Testing Library",
+            "Deploy ke Production"
+        ],
+        whatYouGet: ["40 jam video materi","Project nyata siap portfolio","Sertifikat resmi","Akses seumur hidup","Forum diskusi eksklusif","Mentor support"],
+        batches: [
+            { id: 1, num: "Batch 12", start: "5 Mei 2025", end: "30 Jun 2025", seats: 30, filled: 28, schedule: "Sabtu–Minggu, 09.00–12.00" },
+            { id: 2, num: "Batch 13", start: "2 Jun 2025", end: "27 Jul 2025", seats: 30, filled: 12, schedule: "Senin–Rabu, 19.00–21.00" },
+            { id: 3, num: "Batch 14", start: "7 Jul 2025", end: "31 Agu 2025", seats: 30, filled: 0, schedule: "Sabtu–Minggu, 09.00–12.00" }
+        ]
+    },
+    {
+        id: 2,
+        title: "Data Science & Machine Learning dengan Python",
+        category: "Data & AI",
+        instructor: "Dr. Rini Kusuma",
+        instructorPhoto: "https://randomuser.me/api/portraits/women/44.jpg",
+        instructorBio: "Data Scientist di perusahaan Fortune 500, pengajar berpengalaman 6 tahun.",
+        level: "Lanjutan",
+        mode: "Online",
+        duration: "60 Jam",
+        sessions: 24,
+        rating: 4.9,
+        reviewCount: 487,
+        students: 2100,
+        thumbClass: "thumb-purple",
+        thumbIcon: "fas fa-brain",
+        price: 1999000,
+        originalPrice: 3299000,
+        discount: 39,
+        tag: "Populer",
+        tagClass: "tag-blue",
+        certificate: true,
+        shortDesc: "Pelajari data science end-to-end: dari explorasi data, visualisasi, hingga membangun model machine learning siap deploy.",
+        longDesc: "Kurikulum komprehensif yang mencakup Python, Pandas, Scikit-Learn, dan deployment model ML ke production. Cocok untuk yang ingin berkarir sebagai Data Scientist.",
+        curriculum: [
+            "Python untuk Data Science",
+            "NumPy & Pandas",
+            "Visualisasi Data dengan Matplotlib & Seaborn",
+            "Statistik & Probabilitas",
+            "Supervised Learning (Regression & Classification)",
+            "Unsupervised Learning (Clustering)",
+            "Feature Engineering",
+            "Model Evaluation & Tuning",
+            "Deep Learning Dasar dengan TensorFlow",
+            "Deployment Model dengan Flask"
+        ],
+        whatYouGet: ["60 jam video materi","5 project capstone","Sertifikat data science","Akses dataset eksklusif","Mentoring 1-on-1","Akses seumur hidup"],
+        batches: [
+            { id: 1, num: "Batch 8", start: "12 Mei 2025", end: "20 Jul 2025", seats: 25, filled: 25, schedule: "Senin–Kamis, 19.00–21.30" },
+            { id: 2, num: "Batch 9", start: "9 Jun 2025", end: "17 Agu 2025", seats: 25, filled: 8, schedule: "Sabtu, 08.00–12.00" },
+            { id: 3, num: "Batch 10", start: "14 Jul 2025", end: "21 Sep 2025", seats: 25, filled: 0, schedule: "Senin–Kamis, 19.00–21.30" }
+        ]
+    },
+    {
+        id: 3,
+        title: "UI/UX Design: Figma Masterclass",
+        category: "Desain",
+        instructor: "Vina Pratiwi",
+        instructorPhoto: "https://randomuser.me/api/portraits/women/68.jpg",
+        instructorBio: "Product Designer senior dengan portofolio klien multinasional.",
+        level: "Pemula",
+        mode: "Online",
+        duration: "30 Jam",
+        sessions: 15,
+        rating: 4.7,
+        reviewCount: 228,
+        students: 890,
+        thumbClass: "thumb-pink",
+        thumbIcon: "fas fa-palette",
+        price: 999000,
+        originalPrice: 1599000,
+        discount: 37,
+        tag: "Baru",
+        tagClass: "tag-green",
+        certificate: true,
+        shortDesc: "Kuasai Figma dari nol dan pelajari proses desain produk digital yang digunakan perusahaan teknologi terkemuka.",
+        longDesc: "Dari wireframe hingga high-fidelity prototype, kamu akan belajar membuat desain UI/UX yang estetis dan user-friendly dengan tools terkini.",
+        curriculum: [
+            "Pengantar UI/UX & Design Thinking",
+            "Figma Interface & Dasar",
+            "Typography & Color Theory",
+            "Layout & Grid System",
+            "Component & Variant",
+            "User Research & Persona",
+            "Wireframing",
+            "Prototyping & Animasi",
+            "Usability Testing",
+            "Handoff ke Developer"
+        ],
+        whatYouGet: ["30 jam video materi","2 project portfolio","Sertifikat desain","Template Figma eksklusif","Review desain oleh mentor"],
+        batches: [
+            { id: 1, num: "Batch 6", start: "19 Mei 2025", end: "30 Jun 2025", seats: 20, filled: 6, schedule: "Minggu, 10.00–13.00" },
+            { id: 2, num: "Batch 7", start: "16 Jun 2025", end: "28 Jul 2025", seats: 20, filled: 0, schedule: "Selasa–Kamis, 19.00–20.30" }
+        ]
+    },
+    {
+        id: 4,
+        title: "Digital Marketing: Google Ads & Meta Ads",
+        category: "Marketing",
+        instructor: "Bagas Wibowo",
+        instructorPhoto: "https://randomuser.me/api/portraits/men/65.jpg",
+        instructorBio: "Digital Marketing Strategist yang telah mengelola budget iklan Rp 10M+.",
+        level: "Menengah",
+        mode: "Online",
+        duration: "25 Jam",
+        sessions: 12,
+        rating: 4.6,
+        reviewCount: 185,
+        students: 720,
+        thumbClass: "thumb-amber",
+        thumbIcon: "fas fa-bullhorn",
+        price: 899000,
+        originalPrice: 1399000,
+        discount: 36,
+        tag: "Terlaris",
+        tagClass: "tag-amber",
+        certificate: true,
+        shortDesc: "Pelajari cara membuat dan mengoptimalkan kampanye iklan digital di Google dan Meta yang efektif dan efisien.",
+        longDesc: "Praktis dan langsung ke inti. Kamu akan belajar setup campaign, optimasi, analitik, hingga strategi scaling yang terbukti menghasilkan ROI tinggi.",
+        curriculum: [
+            "Strategi Digital Marketing 2025",
+            "Google Ads: Search Campaign",
+            "Google Ads: Display & Video",
+            "Meta Ads: Facebook & Instagram",
+            "Audience Targeting & Segmentasi",
+            "Copywriting untuk Iklan",
+            "A/B Testing",
+            "Analytics & Pelaporan",
+            "Retargeting & Lookalike",
+            "Scaling Campaign"
+        ],
+        whatYouGet: ["25 jam video materi","Template campaign siap pakai","Sertifikat marketing","Akses komunitas eksklusif"],
+        batches: [
+            { id: 1, num: "Batch 10", start: "26 Mei 2025", end: "16 Jun 2025", seats: 35, filled: 20, schedule: "Sabtu, 09.00–11.30" },
+            { id: 2, num: "Batch 11", start: "23 Jun 2025", end: "14 Jul 2025", seats: 35, filled: 4, schedule: "Selasa–Kamis, 20.00–21.30" }
+        ]
+    },
+    {
+        id: 5,
+        title: "Flutter Development: Bangun App iOS & Android",
+        category: "Teknologi",
+        instructor: "Dicky Prasetyo",
+        instructorPhoto: "https://randomuser.me/api/portraits/men/78.jpg",
+        instructorBio: "Mobile Developer berpengalaman 5 tahun, kontributor open source Flutter.",
+        level: "Menengah",
+        mode: "Online",
+        duration: "45 Jam",
+        sessions: 18,
+        rating: 4.8,
+        reviewCount: 256,
+        students: 980,
+        thumbClass: "thumb-teal",
+        thumbIcon: "fas fa-mobile-alt",
+        price: 1299000,
+        originalPrice: 2099000,
+        discount: 38,
+        tag: "Populer",
+        tagClass: "tag-blue",
+        certificate: true,
+        shortDesc: "Bangun aplikasi mobile cross-platform profesional untuk iOS dan Android dengan Flutter dan Dart dari nol.",
+        longDesc: "Kurikulum yang mencakup seluruh ekosistem Flutter modern — dari state management hingga deployment ke App Store dan Play Store.",
+        curriculum: [
+            "Dasar Dart Programming",
+            "Flutter Widgets & Layout",
+            "Navigation & Routing",
+            "State Management dengan Provider/Riverpod",
+            "HTTP & REST API",
+            "Firebase Integration",
+            "Local Storage",
+            "Animasi di Flutter",
+            "Testing Flutter App",
+            "Build & Deploy ke Store"
+        ],
+        whatYouGet: ["45 jam video materi","3 app portfolio","Sertifikat mobile dev","Source code lengkap","Mentoring via Discord"],
+        batches: [
+            { id: 1, num: "Batch 5", start: "2 Jun 2025", end: "4 Agu 2025", seats: 28, filled: 15, schedule: "Senin–Rabu, 19.00–21.00" },
+            { id: 2, num: "Batch 6", start: "30 Jun 2025", end: "1 Sep 2025", seats: 28, filled: 0, schedule: "Sabtu–Minggu, 09.00–11.30" }
+        ]
+    },
+    {
+        id: 6,
+        title: "AWS Cloud Practitioner + Solution Architect",
+        category: "Teknologi",
+        instructor: "Hendra Gunawan, AWS Certified",
+        instructorPhoto: "https://randomuser.me/api/portraits/men/55.jpg",
+        instructorBio: "AWS Certified Solutions Architect Professional dengan 7 tahun pengalaman cloud.",
+        level: "Menengah",
+        mode: "Online",
+        duration: "50 Jam",
+        sessions: 22,
+        rating: 4.9,
+        reviewCount: 198,
+        students: 760,
+        thumbClass: "thumb-gray",
+        thumbIcon: "fas fa-cloud",
+        price: 1799000,
+        originalPrice: 2799000,
+        discount: 36,
+        tag: "Sertifikasi",
+        tagClass: "tag-purple",
+        certificate: true,
+        shortDesc: "Persiapan intensif untuk ujian AWS Cloud Practitioner dan Solution Architect dengan studi kasus nyata.",
+        longDesc: "Program lengkap yang mempersiapkan kamu untuk lulus sertifikasi AWS resmi sekaligus membangun skill cloud engineering yang dibutuhkan industri.",
+        curriculum: [
+            "AWS Cloud Fundamentals",
+            "IAM & Security",
+            "EC2 & Compute",
+            "S3 & Storage Solutions",
+            "VPC & Networking",
+            "RDS & Database Services",
+            "Auto Scaling & Load Balancing",
+            "CloudFormation & IaC",
+            "Monitoring dengan CloudWatch",
+            "Simulasi Ujian Sertifikasi"
+        ],
+        whatYouGet: ["50 jam video materi","500+ soal latihan ujian","Sertifikat penyelesaian","Voucher ujian AWS","Akses lab simulasi"],
+        batches: [
+            { id: 1, num: "Batch 7", start: "9 Jun 2025", end: "28 Jul 2025", seats: 20, filled: 20, schedule: "Sabtu, 08.00–12.30" },
+            { id: 2, num: "Batch 8", start: "7 Jul 2025", end: "25 Agu 2025", seats: 20, filled: 3, schedule: "Senin–Jumat, 19.00–21.00" }
+        ]
+    }
+];
+
+const testimonials = [
+    { name:"Budi Santoso", role:"Frontend Dev di TechCorp", photo:"https://randomuser.me/api/portraits/men/32.jpg", text:"Pelatihan React JS di sini benar-benar mengubah karir saya. Dalam 2 bulan setelah lulus, langsung dapat kerja sebagai Frontend Developer!", training:"React JS Mastery", stars:5 },
+    { name:"Sarah Wijaya", role:"Product Manager di StartupHub", photo:"https://randomuser.me/api/portraits/women/68.jpg", text:"Kurikulum yang sangat relevan dan instruktur yang responsif. Saya bisa langsung apply ilmunya ke pekerjaan hari berikutnya.", training:"Digital Marketing", stars:5 },
+    { name:"Maya Sari", role:"Data Analyst di DataSync", photo:"https://randomuser.me/api/portraits/women/45.jpg", text:"Kelas Data Science-nya komprehensif banget. Project capstone-nya jadi portofolio utama saya saat melamar kerja.", training:"Data Science & ML", stars:5 },
+    { name:"Andre Hakim", role:"UI/UX Designer di Kreasi Studio", photo:"https://randomuser.me/api/portraits/men/45.jpg", text:"Materi Figma-nya up-to-date banget. Mentor-nya sabar dan selalu available untuk review desain kita.", training:"UI/UX Figma Masterclass", stars:5 }
+];
+
+function formatPrice(n) {
+    return 'Rp ' + n.toLocaleString('id-ID');
+}
+
+let selectedBatch = null;
+let voucherApplied = false;
+let selectedTrainingId = 1;
+
+// ======================== PAGES ========================
+
+function renderHome() {
+    const featuredCards = trainingsData.slice(0, 6).map(t => renderTrainingCard(t)).join('');
+    const testiCards = testimonials.map(t => `
+        <div class="col-md-6 col-lg-3">
+            <div class="testi-card">
+                <div class="testi-quote">"</div>
+                <div class="testi-text">${t.text}</div>
+                <div class="star-row">${'★'.repeat(t.stars)}<span class="star-count">${t.stars}.0</span></div>
+                <div style="height:8px;"></div>
+                <div class="testi-author">
+                    <img src="${t.photo}" class="testi-avatar" alt="${t.name}">
+                    <div>
+                        <div class="testi-name">${t.name}</div>
+                        <div class="testi-role">${t.role}</div>
+                        <div class="testi-training"><i class="fas fa-graduation-cap me-1"></i>${t.training}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    const categories = [
+        { icon:'fas fa-code', label:'Teknologi', count:'24 Pelatihan', color:'color:var(--primary)' },
+        { icon:'fas fa-brain', label:'Data & AI', count:'18 Pelatihan', color:'color:var(--purple)' },
+        { icon:'fas fa-palette', label:'Desain', count:'15 Pelatihan', color:'color:var(--secondary)' },
+        { icon:'fas fa-bullhorn', label:'Marketing', count:'20 Pelatihan', color:'color:var(--amber)' },
+        { icon:'fas fa-chart-line', label:'Bisnis', count:'12 Pelatihan', color:'color:var(--green)' },
+        { icon:'fas fa-cloud', label:'Cloud & DevOps', count:'10 Pelatihan', color:'color:var(--teal)' },
+    ];
+    const catPills = categories.map(c => `
+        <div class="cat-pill" onclick="renderAllTrainings()">
+            <i class="${c.icon}" style="${c.color}"></i> ${c.label}
+            <span style="font-size:0.72rem;opacity:0.5;font-weight:400;">${c.count}</span>
+        </div>
+    `).join('');
+
+    document.getElementById('pageContent').innerHTML = `
+        <!-- HERO -->
+        <section class="hero-section">
+            <div class="container" style="position:relative;z-index:1;">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-7">
+                        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:99px;padding:4px 14px;font-size:0.75rem;font-weight:600;margin-bottom:1rem;">
+                            🎉 Lebih dari 50,000 alumni telah belajar bersama kami
+                        </div>
+                        <div class="hero-title">Tingkatkan Skill,<br>Raih Karir Impianmu</div>
+                        <div class="hero-sub">Pelatihan online intensif dengan mentor berpengalaman, kurikulum industri, dan sertifikat yang diakui perusahaan terkemuka.</div>
+                        <div class="hero-search-wrap">
+                            <i class="fas fa-search hero-search-icon"></i>
+                            <input type="text" class="hero-search" id="heroSearchInput" placeholder="Cari pelatihan yang kamu butuhkan...">
+                            <button class="hero-search-btn" onclick="doSearch()">Cari Sekarang</button>
+                        </div>
+                        <div class="hero-suggest">
+                            <span style="font-size:0.78rem;opacity:0.5;">Populer:</span>
+                            <span class="hero-suggest-tag" onclick="renderSearchResult('React JS')">React JS</span>
+                            <span class="hero-suggest-tag" onclick="renderSearchResult('Data Science')">Data Science</span>
+                            <span class="hero-suggest-tag" onclick="renderSearchResult('UI/UX')">UI/UX Design</span>
+                            <span class="hero-suggest-tag" onclick="renderSearchResult('Flutter')">Flutter</span>
+                            <span class="hero-suggest-tag" onclick="renderSearchResult('AWS')">AWS Cloud</span>
+                        </div>
+                        <div class="hero-stat-row">
+                            <div class="hero-stat-item"><span class="hero-stat-num">50K+</span><span class="hero-stat-label">Alumni Lulus</span></div>
+                            <div class="hero-stat-item"><span class="hero-stat-num">99+</span><span class="hero-stat-label">Pelatihan Aktif</span></div>
+                            <div class="hero-stat-item"><span class="hero-stat-num">4.8★</span><span class="hero-stat-label">Rating Rata-rata</span></div>
+                            <div class="hero-stat-item"><span class="hero-stat-num">200+</span><span class="hero-stat-label">Mitra Perusahaan</span></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+                        <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:var(--radius-2xl);padding:1.5rem;width:100%;max-width:340px;">
+                            <div style="font-size:0.78rem;font-weight:600;opacity:0.6;margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.05em;">Pelatihan Terpopuler</div>
+                            ${trainingsData.slice(0,3).map(t => `
+                                <div onclick="renderTrainingDetail(${t.id})" style="display:flex;align-items:center;gap:10px;padding:10px;background:rgba(255,255,255,0.08);border-radius:var(--radius-md);margin-bottom:8px;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.14)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'">
+                                    <div class="training-card-thumb ${t.thumbClass}" style="width:44px;height:44px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+                                        <i class="${t.thumbIcon}" style="font-size:1.1rem;opacity:0.7;color:white;"></i>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:0.82rem;font-weight:600;line-height:1.3;">${t.title.substring(0,38)}...</div>
+                                        <div style="font-size:0.72rem;opacity:0.6;margin-top:2px;">${t.instructor.split(',')[0]} · ${'★'.repeat(5)} ${t.rating}</div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                            <button onclick="renderAllTrainings()" style="width:100%;margin-top:4px;padding:10px;border-radius:var(--radius-md);background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:white;font-size:0.82rem;font-weight:600;cursor:pointer;">Lihat Semua Pelatihan →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PARTNER LOGOS -->
+        <div style="background:white;border-bottom:1px solid var(--gray-200);padding:1rem 0;">
+            <div class="container">
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                    <span style="font-size:0.75rem;color:var(--gray-400);font-weight:500;flex-shrink:0;">Alumni bekerja di:</span>
+                    ${['GOJEK','TOKOPEDIA','BUKALAPAK','TRAVELOKA','SHOPEE','OVO','DANA','BIBIT'].map(p => `<div class="partner-logo">${p}</div>`).join('')}
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORIES -->
+        <section class="section-wrap" style="padding-bottom:1.5rem;">
+            <div class="container">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                        <div class="sec-title">Jelajahi Kategori</div>
+                        <div class="sec-sub">Temukan pelatihan sesuai bidang karir yang kamu tuju</div>
+                    </div>
+                </div>
+                <div class="category-scroll">${catPills}</div>
+            </div>
+        </section>
+
+        <!-- FEATURED TRAININGS -->
+        <section class="section-wrap" style="padding-top:1rem;">
+            <div class="container">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <div>
+                        <div class="sec-title"><i class="fas fa-fire me-2" style="color:var(--secondary);font-size:1.1rem;"></i>Pelatihan Pilihan</div>
+                        <div class="sec-sub">Dikurasi khusus berdasarkan permintaan industri terkini</div>
+                    </div>
+                    <button class="view-all-btn" onclick="renderAllTrainings()">Lihat Semua →</button>
+                </div>
+                <div class="row g-3">${featuredCards}</div>
+            </div>
+        </section>
+
+        <!-- PROMO BANNER -->
+        <section class="section-wrap" style="padding-top:0;">
+            <div class="container">
+                <div class="promo-banner">
+                    <div class="row align-items-center g-3" style="position:relative;z-index:1;">
+                        <div class="col-lg-7">
+                            <div style="font-size:0.78rem;font-weight:700;opacity:0.65;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">⚡ Promo Akhir Bulan</div>
+                            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:-0.3px;margin-bottom:6px;">Hemat 40% untuk Semua<br>Pelatihan Teknologi</div>
+                            <div style="opacity:0.75;font-size:0.9rem;margin-bottom:1rem;">Berlaku hingga 31 Mei 2025. Gunakan kode <strong>SKILL40</strong> saat checkout.</div>
+                            <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:var(--radius-md);padding:8px 16px;font-size:0.85rem;font-weight:700;letter-spacing:0.05em;cursor:pointer;">
+                                <i class="fas fa-tag" style="font-size:0.75rem;"></i> SKILL40
+                                <span style="font-size:0.7rem;opacity:0.6;font-weight:400;">klik untuk copy</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-5 d-none d-lg-flex justify-content-end">
+                            <button class="btn-buy" onclick="renderAllTrainings()" style="width:auto;padding:12px 28px;font-size:0.9rem;">Klaim Promo Sekarang →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="section-wrap" style="background:var(--gray-100);padding:2.5rem 0;">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <div class="sec-title" style="font-size:1.4rem;">Cerita Sukses Alumni</div>
+                    <div class="sec-sub">Ribuan alumni telah membuktikan transformasi karir mereka</div>
+                </div>
+                <div class="row g-3">${testiCards}</div>
+            </div>
+        </section>
+
+        <!-- WHY US -->
+        <section class="section-wrap">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <div class="sec-title" style="font-size:1.4rem;">Kenapa Pilih SkillUp?</div>
+                    <div class="sec-sub">Platform pelatihan yang dirancang untuk hasil nyata</div>
+                </div>
+                <div class="row g-3">
+                    ${[
+                        { icon:'fas fa-user-tie', color:'var(--primary)', bg:'var(--primary-light)', title:'Instruktur Praktisi', desc:'Diajarkan langsung oleh profesional aktif dari industri — bukan teoritis.' },
+                        { icon:'fas fa-certificate', color:'var(--amber)', bg:'var(--amber-light)', title:'Sertifikat Diakui', desc:'Sertifikat kami diakui oleh 200+ perusahaan mitra dan terdaftar resmi.' },
+                        { icon:'fas fa-briefcase', color:'var(--green)', bg:'var(--green-light)', title:'Job Placement', desc:'Akses ke portal karir khusus alumni dengan lowongan eksklusif dari mitra.' },
+                        { icon:'fas fa-infinity', color:'var(--purple)', bg:'var(--purple-light)', title:'Akses Seumur Hidup', desc:'Sekali beli, akses materi selamanya termasuk update kurikulum terbaru.' }
+                    ].map(w => `
+                        <div class="col-md-6 col-lg-3">
+                            <div style="background:white;border:1px solid var(--gray-200);border-radius:var(--radius-xl);padding:1.5rem;height:100%;transition:all 0.2s;" onmouseover="this.style.boxShadow='var(--shadow-md)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='';this.style.transform=''">
+                                <div style="width:48px;height:48px;border-radius:14px;background:${w.bg};display:flex;align-items:center;justify-content:center;color:${w.color};font-size:1.2rem;margin-bottom:1rem;">
+                                    <i class="${w.icon}"></i>
+                                </div>
+                                <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.95rem;color:var(--gray-900);margin-bottom:6px;">${w.title}</div>
+                                <div style="font-size:0.83rem;color:var(--gray-500);line-height:1.6;">${w.desc}</div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        </section>
+    `;
+    showFooter();
+}
+
+function renderTrainingCard(t) {
+    return `
+        <div class="col-md-6 col-lg-4">
+            <div class="training-card" onclick="renderTrainingDetail(${t.id})">
+                <div class="training-card-thumb ${t.thumbClass}">
+                    <i class="${t.thumbIcon} thumb-icon"></i>
+                    <div class="thumb-label"><span class="tag ${t.tagClass}">${t.tag}</span></div>
+                    <div class="thumb-badge"><i class="fas fa-clock me-1"></i>${t.duration}</div>
+                </div>
+                <div class="training-card-body">
+                    <div class="tag tag-gray" style="margin:0 0 6px;">${t.category}</div>
+                    <div class="training-card-title">${t.title}</div>
+                    <div class="instructor-line"><i class="fas fa-user-circle me-1" style="color:var(--gray-300);"></i>${t.instructor}</div>
+                    <div class="training-meta">
+                        <span><i class="fas fa-layer-group"></i>${t.level}</span>
+                        <span><i class="fas fa-laptop"></i>${t.mode}</span>
+                        <span><i class="fas fa-users"></i>${t.students.toLocaleString('id-ID')}</span>
+                    </div>
+                    <div class="star-row">
+                        ${'★'.repeat(Math.floor(t.rating))} <span class="star-count">${t.rating} (${t.reviewCount} ulasan)</span>
+                    </div>
+                    <div class="training-card-footer">
+                        <div>
+                            <span class="price-tag">${formatPrice(t.price)}</span>
+                            <span class="price-original">${formatPrice(t.originalPrice)}</span>
+                            <span class="tag tag-pink" style="margin-left:2px;">-${t.discount}%</span>
+                        </div>
+                        <button class="btn-card-detail">Detail →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function renderAllTrainings() {
+    const cards = trainingsData.map(t => renderTrainingCard(t)).join('');
+    document.getElementById('pageContent').innerHTML = `
+        <div class="search-header">
+            <div class="container">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                    <div>
+                        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.1rem;color:var(--gray-900);">Semua Pelatihan</div>
+                        <div class="result-count">Menampilkan <strong>${trainingsData.length} pelatihan</strong> tersedia</div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <span style="font-size:0.8rem;color:var(--gray-500);">Urutkan:</span>
+                        <select class="sort-select">
+                            <option>Paling Populer</option>
+                            <option>Rating Tertinggi</option>
+                            <option>Harga Terendah</option>
+                            <option>Harga Tertinggi</option>
+                            <option>Terbaru</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="d-flex gap-2 flex-wrap mt-3">
+                    <button class="filter-chip active">Semua</button>
+                    <button class="filter-chip" onclick="filterCategory(this,'Teknologi')">Teknologi</button>
+                    <button class="filter-chip" onclick="filterCategory(this,'Data & AI')">Data & AI</button>
+                    <button class="filter-chip" onclick="filterCategory(this,'Desain')">Desain</button>
+                    <button class="filter-chip" onclick="filterCategory(this,'Marketing')">Marketing</button>
+                    <button class="filter-chip" onclick="filterCategory(this,'Bisnis')">Bisnis</button>
+                </div>
+            </div>
+        </div>
+        <div class="container py-4">
+            <div class="row g-4">
+                <div class="col-lg-3">
+                    <div class="filter-sidebar">
+                        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:1rem;">Filter Pelatihan</div>
+                        <div class="filter-group-title">Level</div>
+                        <label class="filter-check"><input type="checkbox" checked> Pemula</label>
+                        <label class="filter-check"><input type="checkbox" checked> Menengah</label>
+                        <label class="filter-check"><input type="checkbox"> Lanjutan</label>
+                        <div class="filter-group-title">Mode Belajar</div>
+                        <label class="filter-check"><input type="checkbox" checked> Online</label>
+                        <label class="filter-check"><input type="checkbox"> Offline</label>
+                        <label class="filter-check"><input type="checkbox"> Hybrid</label>
+                        <div class="filter-group-title">Harga</div>
+                        <label class="filter-check"><input type="checkbox"> Gratis</label>
+                        <label class="filter-check"><input type="checkbox" checked> Berbayar</label>
+                        <label class="filter-check"><input type="checkbox" checked> Diskon</label>
+                        <div class="filter-group-title">Durasi</div>
+                        <label class="filter-check"><input type="checkbox"> Kurang dari 20 Jam</label>
+                        <label class="filter-check"><input type="checkbox" checked> 20–40 Jam</label>
+                        <label class="filter-check"><input type="checkbox"> Lebih dari 40 Jam</label>
+                        <button style="margin-top:1.25rem;width:100%;padding:9px;border-radius:99px;background:var(--primary-light);color:var(--primary);border:1.5px solid var(--primary-mid);font-weight:600;font-size:0.83rem;cursor:pointer;">Terapkan Filter</button>
+                    </div>
+                </div>
+                <div class="col-lg-9">
+                    <div class="row g-3" id="trainingGrid">${cards}</div>
+                </div>
+            </div>
+        </div>
+    `;
+    showFooter();
+}
+
+function filterCategory(el, cat) {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    const filtered = trainingsData.filter(t => t.category === cat);
+    const cards = filtered.map(t => renderTrainingCard(t)).join('');
+    document.getElementById('trainingGrid').innerHTML = cards;
+}
+
+function renderSearchResult(query) {
+    query = query || document.getElementById('navSearchInput')?.value || document.getElementById('heroSearchInput')?.value || '';
+    const results = trainingsData.filter(t =>
+        t.title.toLowerCase().includes(query.toLowerCase()) ||
+        t.category.toLowerCase().includes(query.toLowerCase()) ||
+        t.instructor.toLowerCase().includes(query.toLowerCase())
+    );
+
+    const cards = results.length > 0
+        ? results.map(t => renderTrainingCard(t)).join('')
+        : `<div class="col-12 text-center py-5">
+                <div style="font-size:3rem;margin-bottom:1rem;">🔍</div>
+                <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.1rem;color:var(--gray-700);">Tidak ada hasil untuk "${query}"</div>
+                <div style="font-size:0.875rem;color:var(--gray-500);margin-top:6px;">Coba kata kunci lain atau jelajahi semua pelatihan</div>
+                <button class="view-all-btn" style="margin-top:1rem;" onclick="renderAllTrainings()">Lihat Semua Pelatihan</button>
+           </div>`;
+
+    document.getElementById('pageContent').innerHTML = `
+        <div class="search-header">
+            <div class="container">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                    <div>
+                        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.1rem;color:var(--gray-900);">Hasil Pencarian: <span style="color:var(--primary);">"${query}"</span></div>
+                        <div class="result-count">Ditemukan <strong>${results.length} pelatihan</strong></div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span style="font-size:0.8rem;color:var(--gray-500);">Urutkan:</span>
+                        <select class="sort-select"><option>Paling Relevan</option><option>Rating Tertinggi</option><option>Harga Terendah</option></select>
+                    </div>
+                </div>
+                <div class="d-flex gap-2 flex-wrap mt-3">
+                    <button class="filter-chip active">Semua Hasil</button>
+                    <button class="filter-chip">Teknologi</button>
+                    <button class="filter-chip">Data & AI</button>
+                    <button class="filter-chip">Desain</button>
+                    <button class="filter-chip">Marketing</button>
+                </div>
+            </div>
+        </div>
+        <div class="container py-4">
+            <div class="row g-4">
+                <div class="col-lg-3">
+                    <div class="filter-sidebar">
+                        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:1rem;">Penyaring</div>
+                        <div class="filter-group-title">Level</div>
+                        <label class="filter-check"><input type="checkbox" checked> Pemula</label>
+                        <label class="filter-check"><input type="checkbox" checked> Menengah</label>
+                        <label class="filter-check"><input type="checkbox"> Lanjutan</label>
+                        <div class="filter-group-title">Harga</div>
+                        <label class="filter-check"><input type="checkbox" checked> Semua Harga</label>
+                        <label class="filter-check"><input type="checkbox"> Diskon</label>
+                    </div>
+                </div>
+                <div class="col-lg-9">
+                    <div class="row g-3">${cards}</div>
+                </div>
+            </div>
+        </div>
+    `;
+    showFooter();
+}
+
+function doSearch() {
+    const q = document.getElementById('navSearchInput')?.value || document.getElementById('heroSearchInput')?.value || '';
+    renderSearchResult(q);
+}
+
+function renderTrainingDetail(id) {
+    const t = trainingsData.find(x => x.id === id);
+    if (!t) return renderHome();
+    selectedTrainingId = id;
+    selectedBatch = null;
+
+    const currItems = t.curriculum.map((c, i) => `
+        <div class="curriculum-item">
+            <div class="curr-num">${i+1}</div>
+            <span>${c}</span>
+        </div>
+    `).join('');
+
+    const batchRows = t.batches.map(b => {
+        const remaining = b.seats - b.filled;
+        const isFull = remaining === 0;
+        const isLow = remaining > 0 && remaining <= 5;
+        return `
+            <div class="batch-row">
+                <span class="batch-num">${b.num}</span>
+                <div class="batch-date">
+                    <div>${b.start} – ${b.end}</div>
+                    <div style="font-size:0.75rem;color:var(--gray-400);font-weight:400;margin-top:2px;"><i class="far fa-clock me-1"></i>${b.schedule}</div>
+                </div>
+                <div class="batch-seats ${isFull?'low':isLow?'low':''}">
+                    ${isFull ? '<i class="fas fa-ban me-1"></i>Penuh' : isLow ? `<i class="fas fa-fire me-1"></i>Sisa ${remaining} kursi` : `${remaining} kursi tersedia`}
+                </div>
+                <button class="btn-select-batch ${isFull?'full':''}" id="batchBtn${b.id}" onclick="${isFull ? '' : `selectBatch(${b.id},'${b.start}','${b.end}','${b.num}', this)`}">
+                    ${isFull ? 'Penuh' : 'Pilih Batch'}
+                </button>
+            </div>
+        `;
+    }).join('');
+
+    const whatYouGet = t.whatYouGet.map(w => `
+        <li><i class="fas fa-check-circle"></i>${w}</li>
+    `).join('');
+
+    document.getElementById('pageContent').innerHTML = `
+        <!-- DETAIL HERO -->
+        <section class="detail-hero">
+            <div class="container">
+                <div class="breadcrumb-row">
+                    <a onclick="renderHome()">Beranda</a> /
+                    <a onclick="renderAllTrainings()">Pelatihan</a> /
+                    <span style="opacity:0.9;">${t.category}</span>
+                </div>
+                <div class="row g-4 align-items-start">
+                    <div class="col-lg-8">
+                        <span class="tag ${t.tagClass}" style="font-size:0.72rem;padding:4px 12px;">${t.tag}</span>
+                        <div class="detail-title" style="margin-top:8px;">${t.title}</div>
+                        <div style="font-size:0.9rem;opacity:0.8;line-height:1.6;margin-bottom:0.75rem;">${t.shortDesc}</div>
+                        <div class="detail-meta">
+                            <span><i class="fas fa-layer-group"></i>${t.level}</span>
+                            <span><i class="fas fa-laptop"></i>${t.mode}</span>
+                            <span><i class="fas fa-clock"></i>${t.duration} (${t.sessions} sesi)</span>
+                            <span><i class="fas fa-users"></i>${t.students.toLocaleString('id-ID')} siswa</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <span class="star-row">${'★'.repeat(Math.floor(t.rating))}</span>
+                            <span style="font-weight:700;font-size:0.9rem;">${t.rating}</span>
+                            <span style="font-size:0.8rem;opacity:0.6;">(${t.reviewCount} ulasan)</span>
+                            ${t.certificate ? '<span class="tag tag-blue" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.25);"><i class="fas fa-certificate me-1"></i>Bersertifikat</span>' : ''}
+                        </div>
+                        <div style="margin-top:0.75rem;font-size:0.83rem;opacity:0.7;">
+                            <img src="${t.instructorPhoto}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.3);vertical-align:middle;margin-right:6px;">
+                            Instruktur: <strong>${t.instructor}</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DETAIL BODY -->
+        <div class="container py-4">
+            <button class="back-btn" onclick="renderAllTrainings()"><i class="fas fa-arrow-left" style="font-size:0.7rem;"></i> Semua Pelatihan</button>
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <!-- ABOUT -->
+                    <div class="detail-section">
+                        <div class="detail-section-title">
+                            <div class="section-icon-sm"><i class="fas fa-info"></i></div>
+                            Tentang Pelatihan
+                        </div>
+                        <p style="font-size:0.9rem;color:var(--gray-600);line-height:1.7;margin:0;">${t.longDesc}</p>
+                    </div>
+
+                    <!-- WHAT YOU GET -->
+                    <div class="detail-section">
+                        <div class="detail-section-title">
+                            <div class="section-icon-sm"><i class="fas fa-gift"></i></div>
+                            Yang Kamu Dapatkan
+                        </div>
+                        <div class="row g-2">
+                            ${t.whatYouGet.map(w => `
+                                <div class="col-md-6">
+                                    <div style="display:flex;align-items:center;gap:8px;font-size:0.875rem;color:var(--gray-700);">
+                                        <div style="width:20px;height:20px;border-radius:50%;background:var(--green-light);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:0.6rem;flex-shrink:0;"><i class="fas fa-check"></i></div>
+                                        ${w}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- CURRICULUM -->
+                    <div class="detail-section">
+                        <div class="detail-section-title">
+                            <div class="section-icon-sm"><i class="fas fa-list-ol"></i></div>
+                            Kurikulum (${t.curriculum.length} Modul)
+                        </div>
+                        ${currItems}
+                    </div>
+
+                    <!-- BATCHES -->
+                    <div class="detail-section" id="batchSection">
+                        <div class="detail-section-title">
+                            <div class="section-icon-sm"><i class="fas fa-calendar-alt"></i></div>
+                            Pilih Batch
+                            <span style="font-size:0.75rem;font-weight:400;color:var(--gray-400);margin-left:auto;">Pilih jadwal yang sesuai</span>
+                        </div>
+                        ${batchRows}
+                        <div id="batchSelected" style="margin-top:12px;display:none;">
+                            <div style="background:var(--green-light);border:1px solid #86EFAC;border-radius:var(--radius-md);padding:10px 14px;font-size:0.85rem;color:var(--green);font-weight:500;display:flex;align-items:center;gap:8px;">
+                                <i class="fas fa-check-circle"></i>
+                                <span id="batchSelectedText">Batch dipilih</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- INSTRUCTOR -->
+                    <div class="detail-section">
+                        <div class="detail-section-title">
+                            <div class="section-icon-sm"><i class="fas fa-user-tie"></i></div>
+                            Instruktur
+                        </div>
+                        <div class="d-flex gap-3 align-items-start">
+                            <img src="${t.instructorPhoto}" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gray-200);flex-shrink:0;">
+                            <div>
+                                <div style="font-weight:700;font-size:1rem;color:var(--gray-900);">${t.instructor}</div>
+                                <div style="font-size:0.8rem;color:var(--gray-500);margin-top:2px;">${t.instructorBio}</div>
+                                <div class="d-flex gap-2 mt-2">
+                                    <span class="tag tag-blue"><i class="fas fa-graduation-cap me-1"></i>${t.students.toLocaleString('id-ID')} siswa</span>
+                                    <span class="tag tag-amber"><i class="fas fa-star me-1"></i>${t.rating} rating</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STICKY BUY BOX -->
+                <div class="col-lg-4">
+                    <div class="buy-box">
+                        <div style="font-size:0.78rem;font-weight:700;color:var(--secondary);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">⚡ Penawaran Terbatas</div>
+                        <div>
+                            <span class="buy-price">${formatPrice(t.price)}</span>
+                            <span class="buy-price-original">${formatPrice(t.originalPrice)}</span>
+                            <span class="discount-badge">-${t.discount}%</span>
+                        </div>
+                        <div style="font-size:0.78rem;color:var(--gray-400);margin-bottom:1.25rem;margin-top:4px;">
+                            <i class="fas fa-clock me-1"></i>Harga naik dalam <strong style="color:var(--secondary);">2h 14m</strong>
+                        </div>
+                        <div id="selectedBatchInfo" style="background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:10px 12px;margin-bottom:12px;font-size:0.8rem;color:var(--gray-500);">
+                            <i class="fas fa-calendar-check me-1"></i>Pilih batch di bawah untuk melanjutkan
+                        </div>
+                        <button class="btn-buy" onclick="proceedCheckout(${t.id})">
+                            <i class="fas fa-bolt me-2"></i>Daftar Sekarang
+                        </button>
+                        <button class="btn-buy-outline" onclick="alert('Pelatihan disimpan ke wishlist!')">
+                            <i class="fas fa-heart me-2"></i>Simpan ke Wishlist
+                        </button>
+                        <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--gray-100);">
+                            <ul class="buy-feature-list">
+                                ${t.whatYouGet.map(w => `<li><i class="fas fa-check-circle"></i>${w}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div style="margin-top:1rem;text-align:center;font-size:0.75rem;color:var(--gray-400);">
+                            <i class="fas fa-shield-alt me-1"></i>Garansi uang kembali 7 hari
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    showFooter();
+}
+
+function selectBatch(batchId, start, end, num, el) {
+    document.querySelectorAll('.btn-select-batch:not(.full)').forEach(b => {
+        b.classList.remove('selected');
+        b.textContent = 'Pilih Batch';
+    });
+    el.classList.add('selected');
+    el.textContent = '✓ Dipilih';
+    selectedBatch = { id: batchId, start, end, num };
+
+    const info = document.getElementById('selectedBatchInfo');
+    if (info) {
+        info.style.background = 'var(--green-light)';
+        info.style.borderColor = '#86EFAC';
+        info.style.color = 'var(--green)';
+        info.innerHTML = `<i class="fas fa-check-circle me-1"></i><strong>${num}</strong>: ${start} – ${end}`;
+    }
+
+    const sel = document.getElementById('batchSelected');
+    const txt = document.getElementById('batchSelectedText');
+    if (sel && txt) {
+        sel.style.display = 'block';
+        txt.textContent = `${num} (${start} – ${end}) dipilih`;
+    }
+}
+
+function proceedCheckout(trainingId) {
+    if (!selectedBatch) {
+        const batchSec = document.getElementById('batchSection');
+        if (batchSec) batchSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        batchSec.style.boxShadow = '0 0 0 3px rgba(26,86,232,0.25)';
+        batchSec.style.borderColor = 'var(--primary)';
+        setTimeout(() => { batchSec.style.boxShadow = ''; batchSec.style.borderColor = 'var(--gray-200)'; }, 2000);
+        return;
+    }
+    renderCheckout(trainingId);
+}
+
+function renderCheckout(trainingId) {
+    trainingId = trainingId || selectedTrainingId;
+    const t = trainingsData.find(x => x.id === trainingId) || trainingsData[0];
+    voucherApplied = false;
+    const batch = selectedBatch || t.batches[1];
+
+    const paymentMethods = [
+        { id:'bca', name:'Transfer BCA', desc:'Virtual Account BCA', logo:'BCA' },
+        { id:'mandiri', name:'Transfer Mandiri', desc:'Virtual Account Mandiri', logo:'MDR' },
+        { id:'gopay', name:'GoPay', desc:'Bayar via GoPay / GoTagihan', logo:'GPY' },
+        { id:'ovo', name:'OVO', desc:'Bayar via OVO Mobile', logo:'OVO' },
+        { id:'dana', name:'DANA', desc:'Bayar via DANA', logo:'DAN' },
+        { id:'cc', name:'Kartu Kredit / Debit', desc:'Visa, Mastercard, JCB', logo:'VISA' },
+    ];
+
+    const paymentOpts = paymentMethods.map(p => `
+        <div class="payment-option" onclick="selectPayment(this)" data-id="${p.id}">
+            <input type="radio" name="payment" value="${p.id}" ${p.id==='bca'?'checked':''}>
+            <div class="payment-logo">${p.logo}</div>
+            <div>
+                <div class="payment-name">${p.name}</div>
+                <div class="payment-desc">${p.desc}</div>
+            </div>
+        </div>
+    `).join('');
+
+    document.getElementById('pageContent').innerHTML = `
+        <div class="container py-4">
+            <button class="back-btn" onclick="renderTrainingDetail(${t.id})"><i class="fas fa-arrow-left" style="font-size:0.7rem;"></i> Kembali ke Detail</button>
+
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.3rem;color:var(--gray-900);margin-bottom:0.25rem;letter-spacing:-0.3px;">Checkout</div>
+            <div style="font-size:0.875rem;color:var(--gray-500);margin-bottom:1.5rem;">Selesaikan pembayaran untuk mendapatkan akses pelatihan</div>
+
+            <div class="row g-4">
+                <div class="col-lg-7">
+
+                    <!-- TRAINING PREVIEW -->
+                    <div class="checkout-section">
+                        <div class="checkout-title">
+                            <div class="step-badge">1</div>
+                            Pelatihan yang Dipilih
+                        </div>
+                        <div class="checkout-training-preview">
+                            <div class="checkout-thumb ${t.thumbClass}">
+                                <i class="${t.thumbIcon}"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.9rem;color:var(--gray-900);line-height:1.35;">${t.title}</div>
+                                <div style="font-size:0.78rem;color:var(--gray-500);margin-top:4px;">${t.instructor}</div>
+                                <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
+                                    <span class="tag tag-blue">${batch.num}</span>
+                                    <span class="tag tag-gray"><i class="fas fa-calendar me-1"></i>${batch.start} – ${batch.end}</span>
+                                </div>
+                            </div>
+                            <div style="text-align:right;flex-shrink:0;">
+                                <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.95rem;color:var(--primary);">${formatPrice(t.price)}</div>
+                                <div style="font-size:0.75rem;color:var(--gray-400);text-decoration:line-through;">${formatPrice(t.originalPrice)}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CONTACT INFO -->
+                    <div class="checkout-section">
+                        <div class="checkout-title">
+                            <div class="step-badge">2</div>
+                            Informasi Pemesan
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label-custom">Nama Lengkap *</label>
+                                <input type="text" class="form-control-custom" value="Budi Santoso" placeholder="Nama sesuai KTP">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-custom">Email *</label>
+                                <input type="email" class="form-control-custom" value="budi.santoso@example.com" placeholder="email@example.com">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-custom">No. WhatsApp *</label>
+                                <input type="text" class="form-control-custom" value="+62 812-3456-7890" placeholder="+62 8xx-xxxx-xxxx">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-custom">Sertifikat atas nama</label>
+                                <input type="text" class="form-control-custom" value="Budi Santoso" placeholder="Nama di sertifikat">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VOUCHER -->
+                    <div class="checkout-section">
+                        <div class="checkout-title">
+                            <div class="step-badge">3</div>
+                            Kode Voucher <span style="font-size:0.75rem;font-weight:400;color:var(--gray-400);margin-left:4px;">(opsional)</span>
+                        </div>
+                        <div class="voucher-row">
+                            <input type="text" class="voucher-input" id="voucherInput" placeholder="Masukkan kode voucher, cth: SKILL40">
+                            <button class="btn-apply-voucher" onclick="applyVoucher(${t.price})">Terapkan</button>
+                        </div>
+                        <div id="voucherResult"></div>
+                        <div style="margin-top:10px;font-size:0.78rem;color:var(--gray-400);">
+                            <i class="fas fa-ticket-alt me-1"></i>Punya voucher? Masukkan di sini untuk mendapatkan diskon tambahan.
+                        </div>
+                    </div>
+
+                    <!-- PAYMENT -->
+                    <div class="checkout-section">
+                        <div class="checkout-title">
+                            <div class="step-badge">4</div>
+                            Metode Pembayaran
+                        </div>
+                        ${paymentOpts}
+                    </div>
+                </div>
+
+                <!-- SUMMARY -->
+                <div class="col-lg-5">
+                    <div class="summary-card">
+                        <div class="summary-title">Ringkasan Pembayaran</div>
+                        <div class="summary-row">
+                            <span class="label">Harga asli</span>
+                            <span class="value" style="text-decoration:line-through;color:var(--gray-400);">${formatPrice(t.originalPrice)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="label">Diskon pelatihan</span>
+                            <span class="value" style="color:var(--secondary);">-${formatPrice(t.originalPrice - t.price)}</span>
+                        </div>
+                        <div class="summary-row discount-row" id="voucherSummaryRow" style="display:none;">
+                            <span class="label">Voucher SKILL40</span>
+                            <span class="value">-${formatPrice(Math.floor(t.price * 0.1))}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="label">Biaya admin</span>
+                            <span class="value">Gratis</span>
+                        </div>
+                        <div class="summary-row total" id="totalRow">
+                            <span class="label">Total Pembayaran</span>
+                            <span class="value" id="totalValue">${formatPrice(t.price)}</span>
+                        </div>
+
+                        <div style="margin-top:1rem;background:var(--primary-light);border:1px solid var(--primary-mid);border-radius:var(--radius-md);padding:10px 12px;font-size:0.78rem;color:var(--primary);">
+                            <i class="fas fa-shield-check me-1"></i>Pembayaran aman & terenkripsi SSL. Garansi refund 7 hari.
+                        </div>
+
+                        <button class="btn-checkout-final" onclick="renderInvoice(${t.id})">
+                            <i class="fas fa-lock me-2"></i>Bayar Sekarang ${formatPrice(t.price)}
+                        </button>
+
+                        <div style="text-align:center;margin-top:12px;font-size:0.75rem;color:var(--gray-400);">
+                            Dengan melanjutkan, kamu menyetujui <a href="#" style="color:var(--primary);">Syarat & Ketentuan</a> kami.
+                        </div>
+
+                        <!-- BATCH REMINDER -->
+                        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--gray-100);">
+                            <div style="font-size:0.78rem;font-weight:600;color:var(--gray-700);margin-bottom:6px;"><i class="fas fa-calendar-check me-1" style="color:var(--primary);"></i>Detail Batch</div>
+                            <div style="font-size:0.8rem;color:var(--gray-600);">${batch.num} · ${batch.start} – ${batch.end}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    showFooter();
+}
+
+function selectPayment(el) {
+    document.querySelectorAll('.payment-option').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+    el.querySelector('input[type="radio"]').checked = true;
+}
+
+function applyVoucher(basePrice) {
+    const code = document.getElementById('voucherInput').value.trim().toUpperCase();
+    const resultEl = document.getElementById('voucherResult');
+    const voucherRow = document.getElementById('voucherSummaryRow');
+    const totalEl = document.getElementById('totalValue');
+    const btnEl = document.getElementById('pageContent').querySelector('.btn-checkout-final');
+
+    if (code === 'SKILL40' || code === 'SKILL10') {
+        const disc = Math.floor(basePrice * 0.1);
+        const newTotal = basePrice - disc;
+        voucherApplied = true;
+        resultEl.innerHTML = `<div class="voucher-success"><i class="fas fa-check-circle"></i>Voucher <strong>${code}</strong> berhasil! Hemat ${formatPrice(disc)}</div>`;
+        if (voucherRow) voucherRow.style.display = 'flex';
+        if (totalEl) totalEl.textContent = formatPrice(newTotal);
+        if (btnEl) btnEl.innerHTML = `<i class="fas fa-lock me-2"></i>Bayar Sekarang ${formatPrice(newTotal)}`;
+    } else if (code === '') {
+        resultEl.innerHTML = `<div style="font-size:0.83rem;color:var(--gray-400);margin-top:8px;">Masukkan kode voucher terlebih dahulu.</div>`;
+    } else {
+        voucherApplied = false;
+        resultEl.innerHTML = `<div style="font-size:0.83rem;color:var(--secondary);margin-top:8px;display:flex;align-items:center;gap:6px;"><i class="fas fa-times-circle"></i>Kode voucher tidak valid atau sudah kadaluarsa.</div>`;
+    }
+}
+
+function renderInvoice(trainingId) {
+    trainingId = trainingId || selectedTrainingId;
+    const t = trainingsData.find(x => x.id === trainingId) || trainingsData[0];
+    const batch = selectedBatch || t.batches[1];
+    const discount = voucherApplied ? Math.floor(t.price * 0.1) : 0;
+    const finalTotal = t.price - discount;
+    const invoiceNum = 'INV-' + Date.now().toString().slice(-8);
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    const timeStr = now.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
+
+    document.getElementById('pageContent').innerHTML = `
+        <div class="container py-4">
+            <div style="text-align:center;margin-bottom:1.5rem;">
+                <div style="width:64px;height:64px;border-radius:50%;background:var(--green-light);border:2px solid #86EFAC;display:flex;align-items:center;justify-content:center;font-size:1.75rem;margin:0 auto 12px;">✅</div>
+                <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.4rem;color:var(--gray-900);letter-spacing:-0.3px;">Pembayaran Berhasil!</div>
+                <div style="font-size:0.9rem;color:var(--gray-500);margin-top:4px;">Invoice telah dikirim ke email kamu</div>
+            </div>
+
+            <div class="invoice-wrap">
+                <!-- INVOICE HEADER -->
+                <div class="invoice-header">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+                        <div>
+                            <div class="invoice-logo">SkillUp<span>.</span></div>
+                            <div class="invoice-num">Platform Pelatihan Online Terpercaya</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div class="invoice-success-icon" style="margin-left:auto;margin-bottom:8px;">✓</div>
+                            <div style="font-size:0.78rem;opacity:0.7;">PEMBAYARAN DIKONFIRMASI</div>
+                            <div style="font-size:0.78rem;opacity:0.55;margin-top:2px;">${dateStr} · ${timeStr}</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.15);">
+                        <div style="font-size:0.75rem;opacity:0.6;margin-bottom:4px;">Nomor Invoice</div>
+                        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:0.05em;">${invoiceNum}</div>
+                    </div>
+                </div>
+
+                <!-- INVOICE BODY -->
+                <div class="invoice-body">
+                    <div class="invoice-total-box">
+                        <div class="invoice-total-label">Total Dibayar</div>
+                        <div class="invoice-total-num">${formatPrice(finalTotal)}</div>
+                        <div style="margin-top:6px;"><span class="invoice-status"><i class="fas fa-check-circle me-1"></i>LUNAS</span></div>
+                    </div>
+
+                    <!-- TRAINING BOX -->
+                    <div class="invoice-training-box">
+                        <div style="font-size:0.72rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Detail Pelatihan</div>
+                        <div class="d-flex gap-3 align-items-center">
+                            <div class="${t.thumbClass}" style="width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <i class="${t.thumbIcon}" style="color:white;font-size:1.3rem;opacity:0.8;"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.9rem;color:var(--gray-900);line-height:1.35;">${t.title}</div>
+                                <div style="font-size:0.78rem;color:var(--gray-500);margin-top:3px;">${t.instructor}</div>
+                                <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap;">
+                                    <span class="tag tag-blue">${batch.num}</span>
+                                    <span class="tag tag-gray">${batch.start} – ${batch.end}</span>
+                                    <span class="tag tag-green"><i class="fas fa-certificate me-1"></i>Sertifikat</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- INVOICE DETAILS -->
+                    <div style="margin-bottom:1rem;">
+                        <div style="font-size:0.72rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">Rincian Pembayaran</div>
+                        <div class="invoice-row"><span class="ilabel">Harga asli</span><span class="ivalue" style="text-decoration:line-through;color:var(--gray-400);">${formatPrice(t.originalPrice)}</span></div>
+                        <div class="invoice-row"><span class="ilabel">Diskon pelatihan (-${t.discount}%)</span><span class="ivalue" style="color:var(--secondary);">-${formatPrice(t.originalPrice - t.price)}</span></div>
+                        ${voucherApplied ? `<div class="invoice-row"><span class="ilabel">Voucher SKILL40 (-10%)</span><span class="ivalue" style="color:var(--secondary);">-${formatPrice(discount)}</span></div>` : ''}
+                        <div class="invoice-row"><span class="ilabel">Biaya admin</span><span class="ivalue">Gratis</span></div>
+                        <div class="invoice-row" style="font-weight:700;border-top:1.5px solid var(--gray-200);margin-top:4px;padding-top:12px;"><span class="ilabel" style="color:var(--gray-800);">Total Dibayar</span><span class="ivalue" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;color:var(--primary);">${formatPrice(finalTotal)}</span></div>
+                    </div>
+
+                    <!-- PEMESAN INFO -->
+                    <div>
+                        <div style="font-size:0.72rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">Informasi Pemesan</div>
+                        <div class="invoice-row"><span class="ilabel">Nama</span><span class="ivalue">Budi Santoso</span></div>
+                        <div class="invoice-row"><span class="ilabel">Email</span><span class="ivalue">budi.santoso@example.com</span></div>
+                        <div class="invoice-row"><span class="ilabel">WhatsApp</span><span class="ivalue">+62 812-3456-7890</span></div>
+                        <div class="invoice-row"><span class="ilabel">Metode Bayar</span><span class="ivalue">Transfer BCA</span></div>
+                        <div class="invoice-row"><span class="ilabel">Tanggal Bayar</span><span class="ivalue">${dateStr}</span></div>
+                    </div>
+                </div>
+
+                <!-- INVOICE FOOTER -->
+                <div class="invoice-footer">
+                    <div style="font-size:0.875rem;color:var(--gray-700);margin-bottom:1rem;font-weight:500;">
+                        🎉 Selamat! Akses pelatihan kamu sudah aktif. Cek email untuk link akses.
+                    </div>
+                    <div style="font-size:0.8rem;color:var(--gray-500);margin-bottom:1.25rem;">
+                        Tim kami akan menghubungi via WhatsApp untuk info teknis sebelum pelatihan dimulai.
+                    </div>
+                    <div class="d-flex gap-2 justify-content-center flex-wrap">
+                        <button class="btn-invoice-action" onclick="window.print()"><i class="fas fa-download me-2"></i>Download Invoice</button>
+                        <button class="btn-invoice-action"><i class="fas fa-envelope me-2"></i>Kirim ke Email</button>
+                        <button class="btn-invoice-action btn-invoice-primary" onclick="renderHome()"><i class="fas fa-home me-2"></i>Ke Beranda</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NEXT STEPS -->
+            <div style="max-width:680px;margin:1.5rem auto 0;">
+                <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1rem;color:var(--gray-900);margin-bottom:1rem;text-align:center;">Langkah Selanjutnya</div>
+                <div class="row g-3">
+                    ${[
+                        { icon:'fas fa-envelope-open-text', color:'var(--primary)', bg:'var(--primary-light)', step:'1', title:'Cek Email', desc:'Link akses platform dan materi pra-kelas dikirim ke emailmu.' },
+                        { icon:'fab fa-whatsapp', color:'var(--green)', bg:'var(--green-light)', step:'2', title:'Grup WhatsApp', desc:'Kamu akan diundang ke grup WA kelas untuk koordinasi.' },
+                        { icon:'fas fa-laptop-code', color:'var(--purple)', bg:'var(--purple-light)', step:'3', title:'Mulai Belajar', desc:'Akses materi, ikuti sesi live, dan selesaikan project.' }
+                    ].map(s => `
+                        <div class="col-md-4">
+                            <div style="background:white;border:1px solid var(--gray-200);border-radius:var(--radius-xl);padding:1.25rem;text-align:center;">
+                                <div style="width:44px;height:44px;border-radius:50%;background:${s.bg};color:${s.color};font-size:1.1rem;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;">
+                                    <i class="${s.icon}"></i>
+                                </div>
+                                <div style="font-weight:700;font-size:0.9rem;color:var(--gray-900);margin-bottom:4px;">Langkah ${s.step}: ${s.title}</div>
+                                <div style="font-size:0.78rem;color:var(--gray-500);line-height:1.5;">${s.desc}</div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        </div>
+    `;
+    showFooter();
+}
+
+function showFooter() {
+    const footerContent = document.getElementById('footerEl').innerHTML;
+    const existing = document.getElementById('mainFooter');
+    if (existing) existing.remove();
+    const div = document.createElement('div');
+    div.id = 'mainFooter';
+    div.innerHTML = footerContent;
+    document.getElementById('pageContent').appendChild(div);
+}
+
+// INIT
+$(document).ready(function() {
+    renderHome();
+
+    $('#navSearchInput').on('keydown', function(e) {
+        if (e.key === 'Enter') doSearch();
+    });
+});
+</script>
+</body>
+</html>

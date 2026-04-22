@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Network - Portal Karir</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #1A56E8;
+            --primary-dark: #1340BF;
+            --primary-light: #EEF3FF;
+            --primary-mid: #C7D7FC;
+            --secondary: #E8306A;
+            --secondary-light: #FDE8F0;
+            --teal: #0D9488;
+            --teal-light: #CCFBF1;
+            --amber: #D97706;
+            --amber-light: #FEF3C7;
+            --green: #16A34A;
+            --green-light: #DCFCE7;
+            --gray-50: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-200: #E2E8F0;
+            --gray-300: #CBD5E1;
+            --gray-400: #94A3B8;
+            --gray-500: #64748B;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1E293B;
+            --gray-900: #0F172A;
+            --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+            --shadow-lg: 0 12px 32px rgba(0,0,0,0.12);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+        }
+
+        body {
+            background: var(--gray-50);
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            color: var(--gray-800);
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 0.875rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--primary) !important;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-pill {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--gray-100);
+            border-radius: 99px;
+            padding: 4px;
+        }
+
+        .nav-pill .nav-link {
+            font-weight: 500;
+            font-size: 0.875rem;
+            padding: 6px 16px;
+            border-radius: 99px;
+            color: var(--gray-500);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-pill .nav-link:hover { color: var(--gray-800); }
+
+        .nav-pill .nav-link.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .btn-company-mode {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 7px 16px;
+            border-radius: 99px;
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-company-mode:hover { background: var(--primary); color: white; }
+
+        .btn-company-exit {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 7px 16px;
+            border-radius: 99px;
+            border: 1.5px solid var(--gray-300);
+            color: var(--gray-500);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        /* SECTION */
+        .sec-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--gray-900);
+            letter-spacing: -0.3px;
+        }
+
+        .sec-sub { font-size: 0.875rem; color: var(--gray-500); }
+        .view-all-link { font-size: 0.8rem; font-weight: 600; color: var(--primary); cursor: pointer; text-decoration: none; }
+
+        /* ALUMNI CARDS */
+        .alumni-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-200);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .alumni-card:hover { border-color: var(--primary-mid); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+        .alumni-avatar {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 2px solid var(--gray-200);
+        }
+
+        .alumni-name { font-weight: 600; font-size: 0.9rem; color: var(--gray-900); margin-bottom: 2px; }
+        .alumni-sub { font-size: 0.775rem; color: var(--gray-500); margin-bottom: 5px; line-height: 1.3; }
+
+        .training-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 3px 8px;
+            border-radius: 99px;
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* JOB CARDS */
+        .job-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-200);
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .job-card:hover { border-color: var(--primary-mid); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+        .company-logo-box {
+            width: 36px; height: 36px;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .logo-blue { background: var(--primary-light); color: var(--primary); }
+        .logo-teal { background: var(--teal-light); color: var(--teal); }
+        .logo-purple { background: #EDE9FE; color: #6D28D9; }
+        .logo-amber { background: var(--amber-light); color: var(--amber); }
+        .logo-pink { background: var(--secondary-light); color: var(--secondary); }
+
+        .company-name-sm { font-size: 0.78rem; color: var(--gray-500); }
+        .posted-time { font-size: 0.72rem; color: var(--gray-400); }
+
+        .job-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--gray-900);
+            margin: 8px 0 6px;
+            line-height: 1.3;
+        }
+
+        .job-desc {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            line-height: 1.5;
+            margin-bottom: 10px;
+            flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 3px 9px;
+            border-radius: 99px;
+            margin: 2px;
+        }
+
+        .tag-gray { background: var(--gray-100); color: var(--gray-600); }
+        .tag-green { background: var(--green-light); color: var(--green); }
+        .tag-blue { background: var(--primary-light); color: var(--primary); }
+        .tag-amber { background: var(--amber-light); color: var(--amber); }
+
+        .job-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .applicant-text { font-size: 0.75rem; color: var(--gray-500); }
+        .applicant-text strong { color: var(--gray-700); }
+
+        .btn-apply-sm {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 99px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-apply-sm:hover { background: var(--primary-dark); }
+
+        /* PROFILE */
+        .profile-cover {
+            height: 140px;
+            background: linear-gradient(135deg, var(--primary) 0%, #3B6EF5 50%, var(--secondary) 100%);
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .profile-avatar-lg {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+            margin-top: -50px;
+            margin-left: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .section-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-200);
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-icon {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            background: var(--primary-light);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .section-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--gray-900);
+        }
+
+        .training-item-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--gray-100);
+            font-size: 0.875rem;
+        }
+
+        .training-dot { width: 7px; height: 7px; background: var(--primary); border-radius: 50%; flex-shrink: 0; }
+
+        .btn-cv {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 99px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-cv:hover { background: var(--primary-dark); }
+
+        .btn-outline-custom {
+            background: transparent;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+            padding: 9px 24px;
+            border-radius: 99px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        /* FORMS */
+        .form-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gray-200);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label-custom {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--gray-700);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .form-control-custom {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            color: var(--gray-800);
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--gray-50);
+        }
+
+        .form-control-custom:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(26,86,232,0.1);
+        }
+
+        textarea.form-control-custom { resize: vertical; min-height: 100px; }
+
+        .btn-save {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-save:hover { background: var(--primary-dark); }
+
+        /* JOB DETAIL */
+        .job-detail-header {
+            background: white;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .job-detail-banner {
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary-light) 100%);
+        }
+
+        .job-detail-body { padding: 1.25rem; }
+
+        .job-detail-logo {
+            width: 60px; height: 60px;
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; font-weight: 800;
+            margin-top: -30px;
+            border: 3px solid white;
+        }
+
+        .job-detail-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--gray-900);
+            letter-spacing: -0.3px;
+        }
+
+        .apply-cta-box {
+            background: var(--primary-light);
+            border: 1.5px solid var(--primary-mid);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-apply-big {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 13px 32px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .btn-apply-big:hover { background: var(--primary-dark); }
+
+        .btn-save-job {
+            background: white;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+            padding: 13px 32px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .req-list { list-style: none; padding: 0; }
+        .req-list li { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; font-size: 0.875rem; color: var(--gray-700); }
+        .req-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); flex-shrink: 0; margin-top: 6px; }
+
+        /* COMPANY */
+        .company-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 99px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-200);
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 2rem;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .stat-label { font-size: 0.8rem; color: var(--gray-500); margin-top: 2px; }
+
+        .posted-job-row {
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-200);
+            padding: 1rem 1.25rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.2s;
+        }
+
+        .posted-job-row:hover { border-color: var(--gray-300); box-shadow: var(--shadow-sm); }
+
+        .status-badge { font-size: 0.7rem; font-weight: 600; padding: 3px 10px; border-radius: 99px; }
+        .status-active { background: var(--green-light); color: var(--green); }
+        .status-draft { background: var(--amber-light); color: var(--amber); }
+        .status-closed { background: var(--gray-100); color: var(--gray-500); }
+
+        .btn-action-sm {
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 5px 12px;
+            border-radius: 99px;
+            border: 1px solid var(--gray-300);
+            background: transparent;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-action-sm:hover { background: var(--gray-100); }
+        .btn-danger-sm { border-color: #FCA5A5; color: #DC2626; }
+        .btn-danger-sm:hover { background: #FEF2F2; }
+        .btn-primary-sm { border-color: var(--primary-mid); color: var(--primary); }
+        .btn-primary-sm:hover { background: var(--primary-light); }
+
+        .applicant-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--gray-100); }
+        .applicant-row:last-child { border-bottom: none; }
+        .app-status-badge { font-size: 0.7rem; font-weight: 600; padding: 3px 10px; border-radius: 99px; margin-left: auto; }
+        .app-new { background: var(--primary-light); color: var(--primary); }
+        .app-review { background: var(--amber-light); color: var(--amber); }
+        .app-shortlist { background: var(--green-light); color: var(--green); }
+
+        /* COMPANY FORM */
+        .form-section-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gray-200);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-section-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .toggle-opt {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 99px;
+            border: 1.5px solid var(--gray-200);
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 3px;
+            background: white;
+        }
+
+        .toggle-opt.selected { background: var(--primary-light); color: var(--primary); border-color: var(--primary-mid); }
+
+        .btn-post-job {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 13px 36px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-post-job:hover { background: var(--primary-dark); }
+
+        .btn-draft {
+            background: transparent;
+            color: var(--gray-600);
+            border: 1.5px solid var(--gray-300);
+            padding: 13px 36px;
+            border-radius: 99px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        /* MISC */
+        .hero-stat {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: var(--radius-lg);
+            padding: 1rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero-stat-num { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.75rem; display: block; }
+        .hero-stat-label { font-size: 0.8rem; opacity: 0.8; }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            background: white;
+            border: 1px solid var(--gray-200);
+            padding: 7px 16px;
+            border-radius: 99px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 1.25rem;
+        }
+
+        .back-btn:hover { color: var(--primary); border-color: var(--primary-mid); }
+
+        .filter-chip {
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 99px;
+            border: 1px solid var(--gray-200);
+            background: white;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .filter-chip:hover:not(.active) { border-color: var(--primary-mid); color: var(--primary); }
+
+        .what-sent-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--gray-700); padding: 4px 0; }
+
+        .check-icon {
+            width: 18px; height: 18px;
+            background: var(--green-light);
+            color: var(--green);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        .pagination-wrap { display: flex; justify-content: center; gap: 6px; margin-top: 2rem; }
+        .page-btn {
+            width: 36px; height: 36px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 8px;
+            border: 1px solid var(--gray-200);
+            background: white;
+            color: var(--gray-600);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .page-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .page-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        @media (max-width: 768px) {
+            .nav-pill { display: none !important; }
+            .profile-avatar-lg { width: 75px; height: 75px; margin-top: -38px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container d-flex align-items-center justify-content-between gap-3 flex-wrap">
+        <a class="navbar-brand" href="#">AlumniNet<span style="color:var(--secondary);">.</span></a>
+
+        <!-- Alumni Nav -->
+        <div class="nav-pill d-none d-md-flex" id="alumniNavPill">
+            <a href="#" class="nav-link active" id="navHomeLink"><i class="fas fa-home me-1"></i>Beranda</a>
+            <a href="#" class="nav-link" id="navAlumniLink"><i class="fas fa-users me-1"></i>Alumni</a>
+            <a href="#" class="nav-link" id="navLowonganLink"><i class="fas fa-briefcase me-1"></i>Lowongan</a>
+            <a href="#" class="nav-link" id="navEditLink"><i class="fas fa-user-edit me-1"></i>Edit Profil</a>
+        </div>
+        <div id="alumniNavRight">
+            <button class="btn-company-mode" id="btnToCompanyMode">
+                <i class="fas fa-building me-1"></i>Masuk sebagai Perusahaan
+            </button>
+        </div>
+
+        <!-- Company Nav (hidden by default) -->
+        <div class="nav-pill d-none" id="companyNavPill">
+            <a href="#" class="nav-link active" id="navCompanyDashboard"><i class="fas fa-chart-bar me-1"></i>Dashboard</a>
+            <a href="#" class="nav-link" id="navCompanyPosts"><i class="fas fa-list me-1"></i>Lowongan Saya</a>
+            <a href="#" class="nav-link" id="navCompanyNew"><i class="fas fa-plus me-1"></i>Buat Lowongan</a>
+        </div>
+        <div id="companyNavRight" class="d-none">
+            <button class="btn-company-exit" id="btnExitCompanyMode">
+                <i class="fas fa-sign-out-alt me-1"></i>Kembali ke Alumni
+            </button>
+        </div>
+    </div>
+</nav>
+
+<main id="pageContent"></main>
+
+<script>
+// ======================== DATA ========================
+const currentUserId = 2;
+const ITEMS_PER_PAGE = 9;
+
+const alumniData = [
+    { id:1, name:"Budi Santoso", photo:"https://randomuser.me/api/portraits/men/32.jpg", headline:"Fullstack Developer", totalTrainings:5, joinedAt:"2025-03-10", latestTraining:"React JS Mastery", bio:"Lulusan Data Science dan Web Dev. Passionate tentang membangun aplikasi berdampak sosial.", phone:"+62 812-3456-7890", email:"budi.santoso@example.com", cvPath:"cv/budi_cv.pdf", isPublic:true, trainingsList:["Data Science Bootcamp","React JS Mastery","Backend with Laravel","UI/UX Design Fundamentals","Python for Data Analytics"] },
+    { id:2, name:"Sarah Wijaya", photo:"https://randomuser.me/api/portraits/women/68.jpg", headline:"Product Manager", totalTrainings:3, joinedAt:"2025-03-08", latestTraining:"Product Management", bio:"Ex-software engineer yang sekarang fokus ke manajemen produk.", phone:"+62 878-1234-5678", email:"sarah.wijaya@example.com", cvPath:"cv/sarah_cv.pdf", isPublic:true, trainingsList:["Product Management","Agile Scrum Master","Digital Marketing Strategy"] },
+    { id:3, name:"Dewi Lestari", photo:"https://randomuser.me/api/portraits/women/90.jpg", headline:"Digital Marketing Specialist", totalTrainings:2, joinedAt:"2025-03-05", latestTraining:"Social Media Strategy", bio:"Suka content creation & SEO. Siap kolaborasi.", phone:"+62 856-1234-5678", email:"dewi.lestari@example.com", cvPath:null, isPublic:true, trainingsList:["Social Media Strategy","Google Ads Certification"] },
+    { id:4, name:"Andre Hakim", photo:"https://randomuser.me/api/portraits/men/45.jpg", headline:"UI/UX Designer", totalTrainings:4, joinedAt:"2025-03-01", latestTraining:"UI/UX Design", bio:"Mendesain pengalaman digital yang human-centered.", phone:"+62 813-9876-5432", email:"andre.hakim@example.com", cvPath:"cv/andre_cv.pdf", isPublic:true, trainingsList:["UI/UX Design","Figma Masterclass","Design Thinking","User Research"] },
+    { id:5, name:"Maya Sari", photo:"https://randomuser.me/api/portraits/women/45.jpg", headline:"Data Analyst", totalTrainings:3, joinedAt:"2025-02-28", latestTraining:"Data Analytics", bio:"Mengubah data menjadi insight bisnis.", phone:"+62 821-4567-8901", email:"maya.sari@example.com", cvPath:"cv/maya_cv.pdf", isPublic:true, trainingsList:["Data Analytics","Python for Data Science","SQL for Data Analysis"] },
+    { id:6, name:"Rizki Firmansyah", photo:"https://randomuser.me/api/portraits/men/52.jpg", headline:"Cloud Engineer", totalTrainings:4, joinedAt:"2025-02-25", latestTraining:"AWS Cloud Practitioner", bio:"Membangun infrastruktur cloud yang scalable dan reliable.", phone:"+62 811-2233-4455", email:"rizki.f@example.com", cvPath:"cv/rizki_cv.pdf", isPublic:true, trainingsList:["AWS Cloud Practitioner","Docker & Kubernetes","Linux Administration","DevOps Fundamentals"] },
+    { id:7, name:"Nadia Putri", photo:"https://randomuser.me/api/portraits/women/32.jpg", headline:"Digital Marketer", totalTrainings:3, joinedAt:"2025-02-22", latestTraining:"SEO Optimization", bio:"Spesialis SEO dan Content Marketing.", phone:"+62 812-9876-5432", email:"nadia.putri@example.com", cvPath:null, isPublic:true, trainingsList:["SEO Optimization","Content Marketing","Google Analytics"] },
+    { id:8, name:"Dimas Prasetyo", photo:"https://randomuser.me/api/portraits/men/68.jpg", headline:"Mobile Developer", totalTrainings:3, joinedAt:"2025-02-18", latestTraining:"Flutter Development", bio:"Mengembangkan aplikasi mobile multiplatform.", phone:"+62 853-1234-5678", email:"dimas.p@example.com", cvPath:"cv/dimas_cv.pdf", isPublic:true, trainingsList:["Flutter Development","Kotlin Android","iOS Development"] },
+    { id:9, name:"Rina Anggraini", photo:"https://randomuser.me/api/portraits/women/56.jpg", headline:"Business Analyst", totalTrainings:4, joinedAt:"2025-02-15", latestTraining:"Business Process Modeling", bio:"Mengoptimalkan proses bisnis.", phone:"+62 877-6543-2109", email:"rina.anggraini@example.com", cvPath:"cv/rina_cv.pdf", isPublic:true, trainingsList:["Business Process Modeling","Agile Methodologies","Data Visualization","Requirements Gathering"] },
+    { id:10, name:"Fajar Nugroho", photo:"https://randomuser.me/api/portraits/men/91.jpg", headline:"DevOps Engineer", totalTrainings:3, joinedAt:"2025-02-12", latestTraining:"CI/CD Pipeline", bio:"Mengotomatiskan deployment dan monitoring.", phone:"+62 851-2345-6789", email:"fajar.n@example.com", cvPath:"cv/fajar_cv.pdf", isPublic:true, trainingsList:["CI/CD Pipeline","Docker","Jenkins"] },
+    { id:11, name:"Lina Marlina", photo:"https://randomuser.me/api/portraits/women/74.jpg", headline:"Content Creator", totalTrainings:2, joinedAt:"2025-02-10", latestTraining:"Video Production", bio:"Membuat konten kreatif untuk media sosial.", phone:"+62 896-1234-5678", email:"lina.marlina@example.com", cvPath:null, isPublic:true, trainingsList:["Video Production","Copywriting"] },
+    { id:12, name:"Hendra Wijaya", photo:"https://randomuser.me/api/portraits/men/22.jpg", headline:"IT Support", totalTrainings:3, joinedAt:"2025-02-08", latestTraining:"Network Security", bio:"Mengelola infrastruktur IT perusahaan.", phone:"+62 812-555-8888", email:"hendra.w@example.com", cvPath:"cv/hendra_cv.pdf", isPublic:true, trainingsList:["Network Security","Hardware Maintenance","ITIL Framework"] },
+    { id:13, name:"Putri Maharani", photo:"https://randomuser.me/api/portraits/women/12.jpg", headline:"HR Specialist", totalTrainings:2, joinedAt:"2025-02-05", latestTraining:"HR Management", bio:"Mengelola rekrutmen dan pengembangan SDM.", phone:"+62 822-3456-7890", email:"putri.m@example.com", cvPath:null, isPublic:true, trainingsList:["HR Management","Talent Acquisition"] },
+    { id:14, name:"Agus Salim", photo:"https://randomuser.me/api/portraits/men/38.jpg", headline:"Security Analyst", totalTrainings:3, joinedAt:"2025-02-01", latestTraining:"Cyber Security", bio:"Melindungi sistem dari ancaman siber.", phone:"+62 813-222-4444", email:"agus.salim@example.com", cvPath:"cv/agus_cv.pdf", isPublic:true, trainingsList:["Cyber Security","Ethical Hacking","Security Operations"] },
+    { id:15, name:"Siti Nurhaliza", photo:"https://randomuser.me/api/portraits/women/88.jpg", headline:"Graphic Designer", totalTrainings:3, joinedAt:"2025-01-28", latestTraining:"Adobe Illustrator", bio:"Menciptakan visual branding yang menarik.", phone:"+62 878-9876-5432", email:"siti.n@example.com", cvPath:"cv/siti_cv.pdf", isPublic:true, trainingsList:["Adobe Illustrator","Photoshop Mastery","Brand Identity"] },
+    { id:16, name:"Rahmat Hidayat", photo:"https://randomuser.me/api/portraits/men/75.jpg", headline:"Game Developer", totalTrainings:2, joinedAt:"2025-01-25", latestTraining:"Unity Game Development", bio:"Mengembangkan game mobile yang engaging.", phone:"+62 896-555-7777", email:"rahmat.h@example.com", cvPath:null, isPublic:true, trainingsList:["Unity Game Development","C# Programming"] }
+];
+
+const jobData = [
+    { id:1, companyName:"TechCorp Indonesia", companyInitial:"TC", companyColor:"logo-blue", title:"Frontend Developer (React JS)", type:"Full-time", mode:"Remote", location:"Jakarta", salary:"Rp 8–12 jt/bln", desc:"Mencari lulusan pelatihan React JS untuk bergabung sebagai Frontend Developer. Diutamakan yang pernah mengambil pelatihan web development dan memiliki portofolio.", postedAt:"2025-03-10", deadline:"2025-04-30", applicants:14, preferred:["React JS Mastery","Backend with Laravel","UI/UX Design Fundamentals"], requirements:["Pernah mengikuti pelatihan React JS atau setara","Memiliki minimal 1 project portfolio berbasis React","Memahami HTML, CSS, JavaScript ES6+","Familiar dengan Git dan workflow kolaborasi","Diutamakan yang memiliki pengalaman dengan REST API"], responsibilities:["Mengembangkan UI komponen menggunakan React JS","Berkolaborasi dengan tim design untuk implementasi pixel-perfect","Menulis unit test dan melakukan code review","Mengoptimalkan performa aplikasi front-end"] },
+    { id:2, companyName:"Digital Growth Agency", companyInitial:"DG", companyColor:"logo-teal", title:"Digital Marketing Specialist", type:"Kontrak", mode:"Hybrid", location:"Bandung", salary:"Rp 5–7 jt/bln", desc:"Butuh fresh talent lulusan pelatihan SEO, Google Ads, atau Social Media untuk kampanye klien kami yang terus berkembang.", postedAt:"2025-03-08", deadline:"2025-04-25", applicants:8, preferred:["SEO Optimization","Google Analytics","Digital Marketing Strategy"], requirements:["Pernah mengikuti pelatihan Digital Marketing atau SEO","Familiar dengan Google Ads dan Meta Ads","Mampu membuat laporan performa kampanye"], responsibilities:["Mengelola kampanye iklan digital klien","Membuat laporan analytics mingguan","Riset keyword dan optimasi SEO konten"] },
+    { id:3, companyName:"DataSync Solutions", companyInitial:"DS", companyColor:"logo-purple", title:"Data Analyst Intern", type:"Magang", mode:"Remote", location:"Surabaya", salary:"Uang saku Rp 3 jt", desc:"Buka magang 3 bulan untuk alumni pelatihan Python, SQL, atau Data Analytics. Ada peluang absorb menjadi karyawan tetap setelah magang.", postedAt:"2025-03-06", deadline:"2025-04-20", applicants:21, preferred:["Data Analytics","Python for Data Science","SQL for Data Analysis"], requirements:["Alumni pelatihan Data Analytics, Python, atau SQL","Kemampuan dasar statistik dan visualisasi data"], responsibilities:["Membantu analisis dataset klien","Membuat dashboard visualisasi data","Mendukung tim dalam menyiapkan laporan bulanan"] },
+    { id:4, companyName:"Kreasi Media Studio", companyInitial:"KM", companyColor:"logo-amber", title:"Graphic Designer & Video Editor", type:"Part-time", mode:"WFH", location:"Yogyakarta", salary:"Per-project", desc:"Studio kreatif mencari alumni pelatihan desain atau video production untuk project mingguan. Fleksibel dan cocok sebagai side income.", postedAt:"2025-03-04", deadline:"2025-05-01", applicants:6, preferred:["Adobe Illustrator","Photoshop Mastery","Video Production"], requirements:["Pernah mengikuti pelatihan desain grafis atau video","Portofolio karya desain atau video editing"], responsibilities:["Membuat aset visual untuk media sosial klien","Mengedit konten video pendek (reels, TikTok)"] },
+    { id:5, companyName:"CloudBase Tech", companyInitial:"CB", companyColor:"logo-teal", title:"Junior Cloud Engineer", type:"Full-time", mode:"Hybrid", location:"Jakarta", salary:"Rp 6–9 jt/bln", desc:"Bergabunglah dengan tim cloud kami. Mencari alumni yang antusias di bidang cloud computing, DevOps, dan infrastruktur modern.", postedAt:"2025-03-02", deadline:"2025-04-28", applicants:11, preferred:["AWS Cloud Practitioner","Docker & Kubernetes","DevOps Fundamentals"], requirements:["Pernah mengikuti pelatihan cloud computing","Pemahaman dasar Linux dan networking"], responsibilities:["Mengelola dan monitoring infrastruktur cloud","Membantu implementasi CI/CD pipeline"] },
+    { id:6, companyName:"StartupHub ID", companyInitial:"SH", companyColor:"logo-pink", title:"Product Manager Junior", type:"Full-time", mode:"On-site", location:"Jakarta", salary:"Rp 7–10 jt/bln", desc:"Startup teknologi kami mencari product manager junior yang energik. Latar belakang dari pelatihan product management atau agile sangat diutamakan.", postedAt:"2025-02-28", deadline:"2025-04-15", applicants:9, preferred:["Product Management","Agile Scrum Master"], requirements:["Pernah mengikuti pelatihan Product Management atau Agile","Kemampuan analisis kebutuhan pengguna"], responsibilities:["Mendefinisikan roadmap produk bersama tim","Menulis product requirement document (PRD)"] }
+];
+
+function formatDate(d) {
+    return new Date(d).toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+}
+
+function formatRelDate(d) {
+    const diff = Math.ceil(Math.abs(new Date() - new Date(d)) / 86400000);
+    if (diff <= 1) return 'Hari ini';
+    if (diff <= 7) return diff + ' hari lalu';
+    if (diff <= 30) return Math.floor(diff/7) + ' minggu lalu';
+    return formatDate(d);
+}
+
+function setActiveNav(id) {
+    document.querySelectorAll('#alumniNavPill .nav-link').forEach(l => l.classList.remove('active'));
+    if (id) { const el = document.getElementById(id); if (el) el.classList.add('active'); }
+}
+
+function setActiveCompanyNav(id) {
+    document.querySelectorAll('#companyNavPill .nav-link').forEach(l => l.classList.remove('active'));
+    if (id) { const el = document.getElementById(id); if (el) el.classList.add('active'); }
+}
+
+// ======================== ALUMNI PAGES ========================
+
+function renderHomepage() {
+    const sorted = [...alumniData].sort((a,b) => new Date(b.joinedAt)-new Date(a.joinedAt)).slice(0,6);
+    const recentJobs = jobData.slice(0,4);
+
+    const alumniCards = sorted.map(al => `
+        <div class="col-md-6 col-lg-4">
+            <div class="alumni-card" onclick="renderProfileDetail(${al.id})">
+                <img src="${al.photo}" class="alumni-avatar" alt="${al.name}">
+                <div>
+                    <div class="alumni-name">${al.name}</div>
+                    <div class="alumni-sub">${al.headline}</div>
+                    <span class="training-chip"><i class="fas fa-book-open" style="font-size:0.6rem;"></i> ${al.totalTrainings} Pelatihan</span>
+                    <span class="training-chip" style="background:var(--gray-100);color:var(--gray-500);margin-left:3px;"><i class="fas fa-clock" style="font-size:0.6rem;"></i> ${formatRelDate(al.joinedAt)}</span>
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    const jobCards = recentJobs.map(j => `
+        <div class="col-md-6">
+            <div class="job-card" onclick="renderJobDetail(${j.id})">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <div class="company-logo-box ${j.companyColor}">${j.companyInitial}</div>
+                    <div>
+                        <div class="company-name-sm" style="font-weight:600;color:var(--gray-700);">${j.companyName}</div>
+                        <div class="posted-time">${formatRelDate(j.postedAt)}</div>
+                    </div>
+                </div>
+                <div class="job-title">${j.title}</div>
+                <div class="job-desc">${j.desc}</div>
+                <div class="mb-1">
+                    <span class="tag tag-green">${j.type}</span>
+                    <span class="tag tag-blue">${j.mode}</span>
+                    <span class="tag tag-gray">${j.location}</span>
+                    <span class="tag tag-amber">${j.salary}</span>
+                </div>
+                <div class="job-footer">
+                    <span class="applicant-text"><strong>${j.applicants}</strong> pelamar alumni</span>
+                    <button class="btn-apply-sm" onclick="event.stopPropagation();renderJobDetail(${j.id})">Lihat & Apply →</button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    document.getElementById('pageContent').innerHTML = `
+        <div style="background:linear-gradient(135deg,var(--primary) 0%,#3B6EF5 60%,var(--secondary) 100%);color:white;padding:2.5rem 0;margin-bottom:2rem;">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-6">
+                        <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:2rem;letter-spacing:-0.5px;margin-bottom:0.5rem;">Selamat Datang, Alumni! 🎓</h1>
+                        <p style="opacity:0.85;font-size:1rem;margin:0;">Temukan peluang karir dari mitra terpercaya dan terhubung dengan sesama alumni.</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="row g-3">
+                            <div class="col-4"><div class="hero-stat"><span class="hero-stat-num">${alumniData.length}</span><span class="hero-stat-label">Alumni Aktif</span></div></div>
+                            <div class="col-4"><div class="hero-stat"><span class="hero-stat-num">${jobData.length}</span><span class="hero-stat-label">Lowongan Aktif</span></div></div>
+                            <div class="col-4"><div class="hero-stat"><span class="hero-stat-num">12</span><span class="hero-stat-label">Mitra Perusahaan</span></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container pb-5">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <div class="sec-title">Alumni Terbaru</div>
+                    <div class="sec-sub">Bergabung dalam waktu dekat</div>
+                </div>
+                <a class="view-all-link" onclick="renderAlumniList(1)">Lihat semua →</a>
+            </div>
+            <div class="row g-3 mb-4">${alumniCards}</div>
+
+            <hr style="border-color:var(--gray-200);margin:2rem 0;">
+
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <div class="sec-title"><i class="fas fa-briefcase me-2" style="color:var(--primary);font-size:1rem;"></i>Lowongan dari Mitra Perusahaan</div>
+                    <div class="sec-sub">${jobData.length} posisi tersedia — khusus alumni jaringan ini</div>
+                </div>
+                <a class="view-all-link" onclick="renderJobList()">Lihat semua →</a>
+            </div>
+            <div class="row g-3">${jobCards}</div>
+        </div>
+    `;
+    setActiveNav('navHomeLink');
+}
+
+function renderAlumniList(page) {
+    page = page || 1;
+    const sorted = [...alumniData].sort((a,b) => new Date(b.joinedAt)-new Date(a.joinedAt));
+    const total = sorted.length;
+    const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
+    page = Math.max(1, Math.min(page, totalPages));
+    const items = sorted.slice((page-1)*ITEMS_PER_PAGE, page*ITEMS_PER_PAGE);
+
+    const cards = items.map(al => `
+        <div class="col-md-6 col-lg-4">
+            <div class="alumni-card" onclick="renderProfileDetail(${al.id})" style="flex-direction:column;align-items:flex-start;padding:1.25rem;">
+                <div class="d-flex align-items-center gap-3 mb-2">
+                    <img src="${al.photo}" class="alumni-avatar" alt="${al.name}">
+                    <div>
+                        <div class="alumni-name">${al.name}</div>
+                        <div class="alumni-sub">${al.headline}</div>
+                    </div>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <span class="training-chip"><i class="fas fa-book-open" style="font-size:0.6rem;"></i> ${al.totalTrainings} Pelatihan</span>
+                    <span class="training-chip" style="background:var(--gray-100);color:var(--gray-500);"><i class="fas fa-clock" style="font-size:0.6rem;"></i> ${formatRelDate(al.joinedAt)}</span>
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    let pagination = '';
+    if (totalPages > 1) {
+        pagination = '<div class="pagination-wrap">';
+        if (page > 1) pagination += '<button class="page-btn" onclick="renderAlumniList(' + (page-1) + ')"><i class="fas fa-chevron-left" style="font-size:0.7rem;"></i></button>';
+        for (let i = Math.max(1,page-2); i <= Math.min(totalPages,page+2); i++) {
+            pagination += '<button class="page-btn ' + (i===page?'active':'') + '" onclick="renderAlumniList(' + i + ')">' + i + '</button>';
+        }
+        if (page < totalPages) pagination += '<button class="page-btn" onclick="renderAlumniList(' + (page+1) + ')"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i></button>';
+        pagination += '</div>';
+    }
+
+    document.getElementById('pageContent').innerHTML = `
+        <div class="container py-4">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <div>
+                    <div class="sec-title">Direktori Alumni</div>
+                    <div class="sec-sub">${total} alumni telah menyelesaikan pelatihan</div>
+                </div>
+                <span style="font-size:0.8rem;color:var(--gray-500);">Hal. ${page} dari ${totalPages}</span>
+            </div>
+            <div class="row g-3">${cards}</div>
+            ${pagination}
+        </div>
+    `;
+    setActiveNav('navAlumniLink');
+}
+
+function renderJobList() {
+    const cards = jobData.map(j => `
+        <div class="col-md-6 col-lg-4">
+            <div class="job-card" onclick="renderJobDetail(${j.id})">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <div class="company-logo-box ${j.companyColor}">${j.companyInitial}</div>
+                    <div>
+                        <div class="company-name-sm" style="font-weight:600;color:var(--gray-700);">${j.companyName}</div>
+                        <div class="posted-time">${formatRelDate(j.postedAt)}</div>
+                    </div>
+                </div>
+                <div class="job-title">${j.title}</div>
+                <div class="job-desc">${j.desc}</div>
+                <div class="mb-1">
+                    <span class="tag tag-green">${j.type}</span>
+                    <span class="tag tag-blue">${j.mode}</span>
+                    <span class="tag tag-gray">${j.location}</span>
+                    <span class="tag tag-amber">${j.salary}</span>
+                </div>
+                <div class="job-footer">
+                    <span class="applicant-text"><strong>${j.applicants}</strong> pelamar</span>
+                    <button class="btn-apply-sm">Lihat Detail →</button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    document.getElementById('pageContent').innerHTML = `
+        <div class="container py-4">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <div>
+                    <div class="sec-title"><i class="fas fa-briefcase me-2" style="color:var(--primary);font-size:1rem;"></i>Semua Lowongan</div>
+                    <div class="sec-sub">${jobData.length} posisi tersedia dari mitra perusahaan</div>
+                </div>
+            </div>
+            <div class="d-flex gap-2 flex-wrap mb-4" id="filterBar">
+                <button class="filter-chip active" onclick="setFilter(this)">Semua</button>
+                <button class="filter-chip" onclick="setFilter(this)">Full-time</button>
+                <button class="filter-chip" onclick="setFilter(this)">Part-time</button>
+                <button class="filter-chip" onclick="setFilter(this)">Magang</button>
+                <button class="filter-chip" onclick="setFilter(this)">Remote</button>
+                <button class="filter-chip" onclick="setFilter(this)">Hybrid</button>
+            </div>
+            <div class="row g-3">${cards}</div>
+        </div>
+    `;
+    setActiveNav('navLowonganLink');
+}
+
+function setFilter(el) {
+    document.querySelectorAll('#filterBar .filter-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+}
+
+function renderJobDetail(jobId) {
+    const job = jobData.find(j => j.id === jobId);
+    if (!job) { renderHomepage(); return; }
+
+    const reqList = job.requirements.map(r => '<li><span class="req-dot"></span>' + r + '</li>').join('');
+    const respList = job.responsibilities.map(r => '<li><span class="req-dot"></span>' + r + '</li>').join('');
+    const prefTags = job.preferred.map(p => '<span class="tag tag-blue">' + p + '</span>').join('');
+
+    document.getElementById('pageContent').innerHTML = `
+        <div class="container py-4">
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <button class="back-btn" onclick="renderJobList()">
+                        <i class="fas fa-arrow-left" style="font-size:0.7rem;"></i> Kembali ke Lowongan
+                    </button>
+                    <div class="job-detail-header">
+                        <div class="job-detail-banner"></div>
+                        <div class="job-detail-body">
+                            <div class="company-logo-box ${job.companyColor} job-detail-logo">${job.companyInitial}</div>
+                            <div style="margin-top:12px;">
+                                <div class="job-detail-title">${job.title}</div>
+                                <div style="font-size:0.9rem;color:var(--gray-500);margin-top:4px;">${job.companyName} · ${job.location}</div>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap mt-3">
+                                <span class="tag tag-green">${job.type}</span>
+                                <span class="tag tag-blue">${job.mode}</span>
+                                <span class="tag tag-gray">${job.location}</span>
+                                <span class="tag tag-amber" style="font-weight:700;">${job.salary}</span>
+                                <span class="tag tag-gray"><i class="fas fa-calendar-alt me-1"></i>Deadline: ${formatDate(job.deadline)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="section-card">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="section-icon"><i class="fas fa-align-left"></i></div>
+                            <div class="section-heading">Deskripsi Pekerjaan</div>
+                        </div>
+                        <p style="font-size:0.9rem;color:var(--gray-600);line-height:1.7;margin:0;">${job.desc}</p>
+                    </div>
+                    <div class="section-card">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="section-icon"><i class="fas fa-tasks"></i></div>
+                            <div class="section-heading">Tanggung Jawab</div>
+                        </div>
+                        <ul class="req-list">${respList}</ul>
+                    </div>
+                    <div class="section-card">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="section-icon"><i class="fas fa-clipboard-check"></i></div>
+                            <div class="section-heading">Kualifikasi & Persyaratan</div>
+                        </div>
+                        <ul class="req-list">${reqList}</ul>
+                    </div>
+                    <div class="section-card">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="section-icon"><i class="fas fa-graduation-cap"></i></div>
+                            <div class="section-heading">Pelatihan yang Diutamakan</div>
+                        </div>
+                        <div class="d-flex gap-2 flex-wrap">${prefTags}</div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div style="position:sticky;top:88px;">
+                        <div class="apply-cta-box">
+                            <div style="font-size:1.5rem;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;color:var(--primary);">${job.applicants} Alumni Melamar</div>
+                            <div style="font-size:0.8rem;color:var(--primary);margin-bottom:1rem;opacity:0.8;">Dari pelatihan yang relevan</div>
+                            <button class="btn-apply-big" onclick="alert('Lamaran berhasil dikirim ke ${job.companyName}!\\n\\nProfil, riwayat pelatihan, dan CV Anda telah terkirim. Tim HR akan menghubungi via WhatsApp/Email.')">
+                                <i class="fas fa-paper-plane me-2"></i>Apply Sekarang
+                            </button>
+                            <button class="btn-save-job"><i class="fas fa-bookmark me-2"></i>Simpan Lowongan</button>
+                        </div>
+                        <div class="section-card">
+                            <div class="section-heading mb-3">Yang Akan Dikirim ke Perusahaan</div>
+                            <div style="background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:1rem;">
+                                <div class="what-sent-item"><div class="check-icon"><i class="fas fa-check"></i></div> Profil & foto alumni</div>
+                                <div class="what-sent-item"><div class="check-icon"><i class="fas fa-check"></i></div> Riwayat pelatihan</div>
+                                <div class="what-sent-item"><div class="check-icon"><i class="fas fa-check"></i></div> CV (jika sudah diupload)</div>
+                                <div class="what-sent-item"><div class="check-icon"><i class="fas fa-check"></i></div> Kontak WhatsApp & Email</div>
+                            </div>
+                            <p style="font-size:0.78rem;color:var(--gray-400);margin-top:10px;margin-bottom:0;"><i class="fas fa-lock me-1"></i>Data hanya dikirim saat kamu klik Apply</p>
+                        </div>
+                        <div class="section-card">
+                            <div class="section-heading mb-2">Tentang ${job.companyName}</div>
+                            <div style="font-size:0.85rem;color:var(--gray-500);line-height:1.6;">Perusahaan mitra terpercaya yang berkomitmen merekrut talenta dari jaringan alumni.</div>
+                            <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--gray-100);">
+                                <span class="tag tag-gray"><i class="fas fa-calendar me-1"></i>Posting: ${formatRelDate(job.postedAt)}</span>
+                                <span class="tag tag-gray" style="margin-left:4px;"><i class="fas fa-hourglass-half me-1"></i>Tutup: ${formatDate(job.deadline)}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    setActiveNav('navLowonganLink');
+}
+
+function renderProfileDetail(userId) {
+    const al = alumniData.find(a => a.id === userId);
+    if (!al) { renderHomepage(); return; }
+
+    const trainings = al.trainingsList.map(t => '<div class="training-item-row"><div class="training-dot"></div><span>' + t + '</span></div>').join('');
+    const cvBtn = al.cvPath
+        ? '<button class="btn-cv" onclick="alert(\'Download CV: ' + al.cvPath + '\')"><i class="fas fa-download me-2"></i>Unduh CV</button>'
+        : '<button class="btn-cv" style="background:var(--gray-300);cursor:not-allowed;" disabled><i class="fas fa-ban me-2"></i>CV Belum Tersedia</button>';
+
+    document.getElementById('pageContent').innerHTML = `
+        <div class="container py-4">
+            <button class="back-btn" onclick="renderHomepage()"><i class="fas fa-arrow-left" style="font-size:0.7rem;"></i> Kembali ke Beranda</button>
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="profile-card">
+                        <div class="profile-cover"></div>
+                        <div class="px-4 pb-4">
+                            <img src="${al.photo}" class="profile-avatar-lg" alt="${al.name}">
+                            <div style="margin-top:12px;">
+                                <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:-0.3px;">${al.name}</h2>
+                                <div style="color:var(--gray-500);font-size:0.9rem;margin-bottom:12px;">${al.headline}</div>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <span class="training-chip"><i class="fas fa-calendar-alt" style="font-size:0.6rem;"></i> Alumni sejak ${formatDate(al.joinedAt)}</span>
+                                    <span class="training-chip"><i class="fas fa-book-open" style="font-size:0.6rem;"></i> ${al.totalTrainings} Pelatihan Diselesaikan</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="section-card">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="section-icon"><i class="fas fa-user-circle"></i></div>
+                            <div class="section-heading">Tentang Saya</div>
+                        </div>
+                        <p style="font-size:0.9rem;color:var(--gray-600);line-height:1.7;margin:0;">${al.bio || 'Belum mengisi bio.'}</p>
+                    </div>
+                    <div class="section-card">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="section-icon"><i class="fas fa-address-card"></i></div>
+                            <div class="section-heading">Informasi Kontak</div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div style="width:36px;height:36px;border-radius:10px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;color:#16A34A;font-size:1rem;"><i class="fab fa-whatsapp"></i></div>
+                                    <div>
+                                        <div style="font-size:0.75rem;color:var(--gray-400);">WhatsApp</div>
+                                        <div style="font-size:0.9rem;font-weight:600;">${al.phone || '-'}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div style="width:36px;height:36px;border-radius:10px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:0.9rem;"><i class="fas fa-envelope"></i></div>
+                                    <div>
+                                        <div style="font-size:0.75rem;color:var(--gray-400);">Email</div>
+                                        <div style="font-size:0.9rem;font-weight:600;">${al.email || '-'}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top:1rem;">${cvBtn}</div>
+                    </div>
+                    <div class="section-card">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="section-icon"><i class="fas fa-chalkboard-user"></i></div>
+                            <div class="section-heading">Riwayat Pelatihan</div>
+                        </div>
+                        ${trainings}
+                    </div>
+                    <div class="d-flex gap-3 mt-3">
+                        <button class="btn-outline-custom" onclick="renderHomepage()"><i class="fas fa-arrow-left me-2"></i>Beranda</button>
+                        ${userId === currentUserId ? '<button class="btn-cv" onclick="renderEditProfile()"><i class="fas fa-edit me-2"></i>Edit Profil Saya</button>' : ''}
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div style="position:sticky;top:88px;">
+                        <div class="section-card">
+                            <div class="section-heading mb-3">Lowongan Cocok</div>
+                            ${jobData.slice(0,3).map(j => `
+                                <div onclick="renderJobDetail(${j.id})" style="padding:10px 0;border-bottom:1px solid var(--gray-100);cursor:pointer;" class="d-flex align-items-start gap-2">
+                                    <div class="company-logo-box ${j.companyColor}" style="margin-top:2px;">${j.companyInitial}</div>
+                                    <div>
+                                        <div style="font-size:0.85rem;font-weight:600;color:var(--gray-800);">${j.title}</div>
+                                        <div style="font-size:0.75rem;color:var(--gray-500);">${j.companyName}</div>
+                                        <span class="tag tag-gray" style="margin-top:4px;">${j.type}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    setActiveNav('');
+}
+
+function renderEditProfile() {
+    const al = alumniData.find(a => a.id === currentUserId);
+    if (!al) { renderHomepage(); return; }
+
+    document.getElementById('pageContent').innerHTML = `
+        <div class="container py-4">
+            <button class="back-btn" onclick="renderProfileDetail(${currentUserId})"><i class="fas fa-arrow-left" style="font-size:0.7rem;"></i> Kembali ke Profil</button>
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+                    <div class="form-card">
+                        <div class="d-flex align-items-center gap-2 mb-4">
+                            <div class="section-icon"><i class="fas fa-user-edit"></i></div>
+                            <h4 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;margin:0;">Edit Profil Alumni</h4>
+                        </div>
+                        <form id="editForm">
+                            <div class="mb-3">
+                                <label class="form-label-custom">Headline</label>
+                                <input class="form-control-custom" type="text" id="fHeadline" value="${al.headline || ''}" placeholder="cth: Data Scientist | Alumni 5 Pelatihan">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label-custom">Bio</label>
+                                <textarea class="form-control-custom" id="fBio" rows="4">${al.bio || ''}</textarea>
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label-custom">Nomor WhatsApp</label>
+                                    <input class="form-control-custom" type="text" id="fPhone" value="${al.phone || ''}" placeholder="+62 812-3456-7890">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label-custom">Email Kontak</label>
+                                    <input class="form-control-custom" type="email" id="fEmail" value="${al.email || ''}" placeholder="email@example.com">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label-custom">Upload CV</label>
+                                <input class="form-control-custom" type="file" id="fCV" accept=".pdf,.doc,.docx">
+                                ${al.cvPath ? '<div style="font-size:0.8rem;color:var(--green);margin-top:6px;"><i class="fas fa-check-circle me-1"></i>CV saat ini: ' + al.cvPath + '</div>' : ''}
+                            </div>
+                            <div class="mb-4 d-flex align-items-center gap-3">
+                                <div class="form-check form-switch mb-0">
+                                    <input class="form-check-input" type="checkbox" id="fPublic" ${al.isPublic ? 'checked' : ''}>
+                                    <label class="form-check-label" for="fPublic" style="font-size:0.9rem;font-weight:500;">Tampilkan profil ke publik</label>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <button type="submit" class="btn-save">Simpan Perubahan</button>
+                                <button type="button" class="btn-draft" onclick="renderHomepage()">Batal</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    setActiveNav('navEditLink');
+
+    document.getElementById('editForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const file = document.getElementById('fCV').files[0];
+        if (file && file.size > 5*1024*1024) { alert('File CV maksimal 5MB'); return; }
+        al.headline = document.getElementById('fHeadline').value.trim() || al.headline;
+        al.bio = document.getElementById('fBio').value.trim() || al.bio;
+        al.phone = document.getElementById('fPhone').value.trim() || al.phone;
+        al.email = document.getElementById('fEmail').value.trim() || al.email;
+        al.isPublic = document.getElementById('fPublic').checked;
+        if (file) al.cvPath = 'cv/' + file.name;
+        alert('Profil berhasil diperbarui!');
+        renderProfileDetail(currentUserId);
+    });
+}
+
+// ======================== COMPANY PAGES ========================
+
+function switchToCompanyMode() {
+    document.getElementById('alumniNavPill').classList.add('d-none');
+    document.getElementById('alumniNavRight').classList.add('d-none');
+    document.getElementById('companyNavPill').classList.remove('d-none');
+    document.getElementById('companyNavRight').classList.remove('d-none');
+    renderCompanyDashboard();
+}
+
+function switchToAlumniMode() {
+    document.getElementById('alumniNavPill').classList.remove('d-none');
+    document.getElementById('alumniNavRight').classList.remove('d-none');
+    document.getElementById('companyNavPill').classList.add('d-none');
+    document.getElementById('companyNavRight').classList.add('d-none');
+    renderHomepage();
+}
+
+function companyBanner(title, sub) {
+    return '<div style="background:linear-gradient(135deg,var(--gray-900) 0%,var(--gray-800) 100%);color:white;padding:2rem 0;margin-bottom:2rem;"><div class="container"><div class="company-badge"><i class="fas fa-building" style="font-size:0.65rem;"></i> Akun Mitra Perusahaan</div><h1 style="font-family:Plus Jakarta Sans,sans-serif;font-weight:800;font-size:1.75rem;letter-spacing:-0.5px;margin-bottom:0.25rem;">' + title + '</h1><p style="opacity:0.6;font-size:0.9rem;margin:0;">' + sub + '</p></div></div>';
+}
+
+function renderCompanyDashboard() {
+    document.getElementById('pageContent').innerHTML = companyBanner('Dashboard Perusahaan', 'TechCorp Indonesia · Mitra sejak Januari 2025') + `
+        <div class="container pb-5">
+            <div class="row g-3 mb-4">
+                <div class="col-4"><div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Lowongan Aktif</div></div></div>
+                <div class="col-4"><div class="stat-card"><div class="stat-num">43</div><div class="stat-label">Total Pelamar</div></div></div>
+                <div class="col-4"><div class="stat-card"><div class="stat-num">7</div><div class="stat-label">Shortlisted</div></div></div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div class="sec-title">Postingan Lowongan</div>
+                <button class="btn-apply-sm" onclick="renderCompanyNewPost()"><i class="fas fa-plus me-1"></i>Buat Lowongan Baru</button>
+            </div>
+            <div class="d-flex gap-2 mb-3" id="companyFilter">
+                <button class="filter-chip active" onclick="setCompanyFilter(this)">Semua</button>
+                <button class="filter-chip" onclick="setCompanyFilter(this)">Aktif</button>
+                <button class="filter-chip" onclick="setCompanyFilter(this)">Draft</button>
+                <button class="filter-chip" onclick="setCompanyFilter(this)">Ditutup</button>
+            </div>
+            <div class="posted-job-row">
+                <div class="company-logo-box logo-blue">FE</div>
+                <div class="flex-grow-1">
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <span style="font-size:0.9rem;font-weight:600;color:var(--gray-900);">Frontend Developer (React JS)</span>
+                        <span class="status-badge status-active">Aktif</span>
+                    </div>
+                    <div style="font-size:0.8rem;color:var(--gray-500);margin-top:2px;">Full-time · Remote · Jakarta · Rp 8–12 jt</div>
+                    <div style="font-size:0.78rem;color:var(--gray-400);margin-top:2px;">14 pelamar · Deadline: 30 Apr 2025</div>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <button class="btn-action-sm btn-primary-sm" onclick="renderCompanyApplicants()">Lihat Pelamar</button>
+                    <button class="btn-action-sm">Edit</button>
+                    <button class="btn-action-sm btn-danger-sm">Tutup</button>
+                </div>
+            </div>
+            <div class="posted-job-row">
+                <div class="company-logo-box logo-teal">DM</div>
+                <div class="flex-grow-1">
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <span style="font-size:0.9rem;font-weight:600;color:var(--gray-900);">Digital Marketing Specialist</span>
+                        <span class="status-badge status-active">Aktif</span>
+                    </div>
+                    <div style="font-size:0.8rem;color:var(--gray-500);margin-top:2px;">Kontrak · Hybrid · Bandung · Rp 5–7 jt</div>
+                    <div style="font-size:0.78rem;color:var(--gray-400);margin-top:2px;">8 pelamar · Deadline: 25 Apr 2025</div>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <button class="btn-action-sm btn-primary-sm">Lihat Pelamar</button>
+                    <button class="btn-action-sm">Edit</button>
+                    <button class="btn-action-sm btn-danger-sm">Tutup</button>
+                </div>
+            </div>
+            <div class="posted-job-row">
+                <div class="company-logo-box" style="background:var(--gray-100);color:var(--gray-500);">UX</div>
+                <div class="flex-grow-1">
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <span style="font-size:0.9rem;font-weight:600;color:var(--gray-900);">UI/UX Designer Junior</span>
+                        <span class="status-badge status-draft">Draft</span>
+                    </div>
+                    <div style="font-size:0.8rem;color:var(--gray-500);margin-top:2px;">Full-time · On-site · Surabaya</div>
+                    <div style="font-size:0.78rem;color:var(--gray-400);margin-top:2px;">Belum dipublikasikan</div>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <button class="btn-action-sm btn-primary-sm">Publish</button>
+                    <button class="btn-action-sm">Edit</button>
+                    <button class="btn-action-sm btn-danger-sm">Hapus</button>
+                </div>
+            </div>
+            <div class="posted-job-row">
+                <div class="company-logo-box" style="background:var(--gray-100);color:var(--gray-400);">DA</div>
+                <div class="flex-grow-1">
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <span style="font-size:0.9rem;font-weight:600;color:var(--gray-400);">Data Analyst Junior</span>
+                        <span class="status-badge status-closed">Ditutup</span>
+                    </div>
+                    <div style="font-size:0.8rem;color:var(--gray-400);margin-top:2px;">Full-time · Remote · Jakarta</div>
+                    <div style="font-size:0.78rem;color:var(--gray-400);margin-top:2px;">32 pelamar · Ditutup: 1 Mar 2025</div>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <button class="btn-action-sm">Lihat Arsip</button>
+                    <button class="btn-action-sm btn-primary-sm">Buka Kembali</button>
+                </div>
+            </div>
+        </div>
+    `;
+    setActiveCompanyNav('navCompanyDashboard');
+}
+
+function setCompanyFilter(el) {
+    document.querySelectorAll('#companyFilter .filter-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+}
+
+function renderCompanyNewPost() {
+    document.getElementById('pageContent').innerHTML = companyBanner('Buat Lowongan Baru', 'Lowongan akan ditampilkan kepada seluruh alumni jaringan') + `
+        <div class="container pb-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <button class="back-btn" onclick="renderCompanyDashboard()"><i class="fas fa-arrow-left" style="font-size:0.7rem;"></i> Kembali ke Dashboard</button>
+                    <form id="jobPostForm">
+                        <div class="form-section-card">
+                            <div class="form-section-title">Informasi Posisi</div>
+                            <div class="mb-3">
+                                <label class="form-label-custom">Judul Posisi *</label>
+                                <input class="form-control-custom" type="text" id="jTitle" placeholder="cth: Frontend Developer (React JS)">
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label-custom">Tipe Pekerjaan *</label>
+                                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;" id="typeGroup">
+                                        <button type="button" class="toggle-opt selected" onclick="selectToggle(this,'typeGroup')">Full-time</button>
+                                        <button type="button" class="toggle-opt" onclick="selectToggle(this,'typeGroup')">Part-time</button>
+                                        <button type="button" class="toggle-opt" onclick="selectToggle(this,'typeGroup')">Magang</button>
+                                        <button type="button" class="toggle-opt" onclick="selectToggle(this,'typeGroup')">Kontrak</button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label-custom">Mode Kerja *</label>
+                                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;" id="modeGroup">
+                                        <button type="button" class="toggle-opt selected" onclick="selectToggle(this,'modeGroup')">Remote</button>
+                                        <button type="button" class="toggle-opt" onclick="selectToggle(this,'modeGroup')">Hybrid</button>
+                                        <button type="button" class="toggle-opt" onclick="selectToggle(this,'modeGroup')">On-site</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row g-3 mt-1">
+                                <div class="col-md-6">
+                                    <label class="form-label-custom">Kota / Lokasi *</label>
+                                    <input class="form-control-custom" type="text" id="jLocation" placeholder="cth: Jakarta">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label-custom">Range Gaji (opsional)</label>
+                                    <input class="form-control-custom" type="text" id="jSalary" placeholder="cth: Rp 8–12 jt/bln">
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <label class="form-label-custom">Batas Waktu Pendaftaran *</label>
+                                <input class="form-control-custom" type="date" id="jDeadline">
+                            </div>
+                        </div>
+                        <div class="form-section-card">
+                            <div class="form-section-title">Detail Lowongan</div>
+                            <div class="mb-3">
+                                <label class="form-label-custom">Deskripsi & Tanggung Jawab *</label>
+                                <textarea class="form-control-custom" id="jDesc" rows="5" placeholder="Jelaskan detail pekerjaan, tanggung jawab, keuntungan bergabung, dan budaya tim..."></textarea>
+                            </div>
+                            <div>
+                                <label class="form-label-custom">Persyaratan & Kualifikasi *</label>
+                                <textarea class="form-control-custom" id="jReq" rows="4" placeholder="Kualifikasi yang dicari, cth: Pernah mengikuti pelatihan React JS, memiliki minimal 1 project..."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-section-card">
+                            <div class="form-section-title">Targeting Alumni</div>
+                            <label class="form-label-custom">Pelatihan yang Diutamakan</label>
+                            <p style="font-size:0.8rem;color:var(--gray-400);margin-bottom:10px;">Alumni dengan pelatihan ini akan mendapat notifikasi khusus.</p>
+                            <div style="display:flex;flex-wrap:wrap;gap:4px;" id="prefGroup">
+                                <button type="button" class="toggle-opt" onclick="toggleMulti(this)">React JS Mastery</button>
+                                <button type="button" class="toggle-opt" onclick="toggleMulti(this)">Python for Data Science</button>
+                                <button type="button" class="toggle-opt" onclick="toggleMulti(this)">UI/UX Design</button>
+                                <button type="button" class="toggle-opt" onclick="toggleMulti(this)">Data Analytics</button>
+                                <button type="button" class="toggle-opt" onclick="toggleMulti(this)">Digital Marketing</button>
+                                <button type="button" class="toggle-opt" onclick="toggleMulti(this)">Backend with Laravel</button>
+                                <button type="button" class="toggle-opt" onclick="toggleMulti(this)">AWS Cloud</button>
+                                <button type="button" class="toggle-opt" onclick="toggleMulti(this)">Flutter Development</button>
+                                <button type="button" class="toggle-opt" onclick="toggleMulti(this)">Cyber Security</button>
+                                <button type="button" class="toggle-opt" onclick="toggleMulti(this)">Agile Scrum</button>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <button type="submit" class="btn-post-job"><i class="fas fa-paper-plane me-2"></i>Publikasikan Lowongan</button>
+                            <button type="button" class="btn-draft" onclick="alert('Tersimpan sebagai draft.')">Simpan Draft</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    `;
+    setActiveCompanyNav('navCompanyNew');
+
+    document.getElementById('jobPostForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const title = document.getElementById('jTitle').value.trim();
+        const loc = document.getElementById('jLocation').value.trim();
+        const desc = document.getElementById('jDesc').value.trim();
+        const req = document.getElementById('jReq').value.trim();
+        if (!title || !loc || !desc || !req) { alert('Harap isi semua field wajib (*)'); return; }
+        alert('Lowongan "' + title + '" berhasil dipublikasikan!\n\nLowongan kini tampil di feed alumni dan halaman Lowongan.');
+        renderCompanyDashboard();
+    });
+}
+
+function renderCompanyApplicants() {
+    const applicants = [
+        { name:'Budi Santoso', role:'Fullstack Developer · 5 Pelatihan', photo:'https://randomuser.me/api/portraits/men/32.jpg', status:'new', match:'React JS, Backend Laravel', id:1 },
+        { name:'Rizki Firmansyah', role:'Cloud Engineer · 4 Pelatihan', photo:'https://randomuser.me/api/portraits/men/52.jpg', status:'review', match:'DevOps, Docker', id:6 },
+        { name:'Dimas Prasetyo', role:'Mobile Developer · 3 Pelatihan', photo:'https://randomuser.me/api/portraits/men/68.jpg', status:'shortlist', match:'Flutter, iOS', id:8 },
+        { name:'Maya Sari', role:'Data Analyst · 3 Pelatihan', photo:'https://randomuser.me/api/portraits/women/45.jpg', status:'new', match:'Python, SQL', id:5 },
+        { name:'Andre Hakim', role:'UI/UX Designer · 4 Pelatihan', photo:'https://randomuser.me/api/portraits/men/45.jpg', status:'review', match:'UI/UX, Figma', id:4 }
+    ];
+
+    const statusLabel = { new:'Baru', review:'Ditinjau', shortlist:'Shortlist' };
+    const statusClass = { new:'app-new', review:'app-review', shortlist:'app-shortlist' };
+
+    const rows = applicants.map(a => `
+        <div class="applicant-row">
+            <img src="${a.photo}" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--gray-200);" alt="${a.name}">
+            <div class="flex-grow-1">
+                <div style="font-size:0.9rem;font-weight:600;color:var(--gray-900);">${a.name}</div>
+                <div style="font-size:0.78rem;color:var(--gray-500);">${a.role}</div>
+                <div style="font-size:0.75rem;color:var(--primary);margin-top:2px;"><i class="fas fa-check-circle me-1"></i>Pelatihan relevan: ${a.match}</div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn-action-sm" onclick="switchToAlumniMode();renderProfileDetail(${a.id})">Lihat Profil</button>
+                <span class="app-status-badge ${statusClass[a.status]}">${statusLabel[a.status]}</span>
+            </div>
+        </div>
+    `).join('');
+
+    document.getElementById('pageContent').innerHTML = companyBanner('Pelamar — Frontend Developer', 'TechCorp Indonesia · 14 pelamar diterima') + `
+        <div class="container pb-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <button class="back-btn" onclick="renderCompanyDashboard()"><i class="fas fa-arrow-left" style="font-size:0.7rem;"></i> Kembali ke Dashboard</button>
+                    <div class="d-flex gap-2 mb-3 flex-wrap" id="appFilter">
+                        <button class="filter-chip active" onclick="setAppFilter(this)">Semua (14)</button>
+                        <button class="filter-chip" onclick="setAppFilter(this)">Baru (5)</button>
+                        <button class="filter-chip" onclick="setAppFilter(this)">Ditinjau (4)</button>
+                        <button class="filter-chip" onclick="setAppFilter(this)">Shortlist (3)</button>
+                        <button class="filter-chip" onclick="setAppFilter(this)">Ditolak (2)</button>
+                    </div>
+                    <div class="section-card">${rows}</div>
+                </div>
+            </div>
+        </div>
+    `;
+    setActiveCompanyNav('navCompanyPosts');
+}
+
+function setAppFilter(el) {
+    document.querySelectorAll('#appFilter .filter-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+}
+
+function selectToggle(btn, groupId) {
+    document.querySelectorAll('#' + groupId + ' .toggle-opt').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+}
+
+function toggleMulti(btn) { btn.classList.toggle('selected'); }
+
+// ======================== INIT ========================
+document.addEventListener('DOMContentLoaded', function() {
+    renderHomepage();
+
+    document.getElementById('navHomeLink').addEventListener('click', function(e) { e.preventDefault(); renderHomepage(); });
+    document.getElementById('navAlumniLink').addEventListener('click', function(e) { e.preventDefault(); renderAlumniList(1); });
+    document.getElementById('navLowonganLink').addEventListener('click', function(e) { e.preventDefault(); renderJobList(); });
+    document.getElementById('navEditLink').addEventListener('click', function(e) { e.preventDefault(); renderEditProfile(); });
+    document.getElementById('btnToCompanyMode').addEventListener('click', switchToCompanyMode);
+    document.getElementById('btnExitCompanyMode').addEventListener('click', switchToAlumniMode);
+    document.getElementById('navCompanyDashboard').addEventListener('click', function(e) { e.preventDefault(); renderCompanyDashboard(); });
+    document.getElementById('navCompanyPosts').addEventListener('click', function(e) { e.preventDefault(); renderCompanyApplicants(); });
+    document.getElementById('navCompanyNew').addEventListener('click', function(e) { e.preventDefault(); renderCompanyNewPost(); });
+});
+</script>
+</body>
+</html>

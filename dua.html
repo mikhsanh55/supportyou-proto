@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SupportYou - Strategic Learning Events</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2196F3;
+            --primary-dark: #0b5ed7;
+            --primary-light: #e3f2fd;
+            --secondary: #F239A4;
+            --secondary-light: #fce4ec;
+            --gray-50: #fafafa;
+            --gray-100: #f5f5f5;
+            --gray-200: #eeeeee;
+            --gray-300: #e0e0e0;
+            --gray-400: #bdbdbd;
+            --gray-500: #9e9e9e;
+            --gray-600: #757575;
+            --gray-700: #616161;
+            --gray-800: #424242;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #f0f2f5 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--gray-800);
+            min-height: 100vh;
+        }
+        
+        /* Navbar Modern */
+        .navbar {
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 0.75rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent !important;
+            letter-spacing: -0.5px;
+        }
+        
+        .navbar-brand i {
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            color: var(--primary);
+            margin-right: 8px;
+        }
+        
+        .nav-custom {
+            gap: 0.5rem;
+        }
+        
+        .nav-custom .nav-link {
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            color: var(--gray-600);
+            transition: all 0.2s ease;
+        }
+        
+        .nav-custom .nav-link:hover {
+            background-color: var(--gray-100);
+            color: var(--primary);
+        }
+        
+        .nav-custom .nav-link.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white !important;
+            box-shadow: 0 2px 8px rgba(33,150,243,0.3);
+        }
+        
+        /* Badge Labels untuk positioning premium */
+        .event-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        
+        .badge-lead {
+            background: linear-gradient(135deg, #FF6B6B, #EE5A24);
+            color: white;
+        }
+        
+        .badge-skill {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .badge-brand {
+            background: linear-gradient(135deg, var(--secondary), #d81b8a);
+            color: white;
+        }
+        
+        /* Event Card */
+        .event-card {
+            background: white;
+            border: none;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            height: 100%;
+            position: relative;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .event-card-curated {
+            border-top: 4px solid var(--primary);
+        }
+        
+        .event-image {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .event-label {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+        }
+        
+        .event-body {
+            padding: 1.25rem;
+        }
+        
+        .event-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+        
+        .event-meta {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            margin-bottom: 0.75rem;
+        }
+        
+        .event-outcome {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+        
+        /* Section Header */
+        .section-header {
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-title {
+            font-weight: 700;
+            font-size: 1.75rem;
+            letter-spacing: -0.02em;
+        }
+        
+        /* Form Styles */
+        .form-control, .form-select {
+            border-radius: 12px;
+            border: 1px solid var(--gray-300);
+            padding: 0.75rem 1rem;
+            transition: all 0.2s;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(33,150,243,0.1);
+        }
+        
+        .form-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Section Card */
+        .section-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        /* Alert / Notification */
+        .alert-custom {
+            border-radius: var(--radius-lg);
+            border: none;
+            padding: 1rem 1.25rem;
+        }
+        
+        /* Button */
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(33,150,243,0.4);
+        }
+        
+        .btn-outline-primary-custom {
+            border: 2px solid var(--primary);
+            background: transparent;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: var(--primary);
+            transition: all 0.2s;
+        }
+        
+        .btn-outline-primary-custom:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Social Proof */
+        .testimonial-card {
+            background: var(--gray-50);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            border: 1px solid var(--gray-200);
+        }
+        
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .rating-stars {
+            color: #FFB800;
+            font-size: 0.8rem;
+        }
+        
+        /* Kurasi Criteria List */
+        .criteria-list {
+            background: var(--primary-light);
+            border-radius: var(--radius-lg);
+            padding: 1rem;
+        }
+        
+        .criteria-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .criteria-item i {
+            color: var(--primary);
+            width: 20px;
+        }
+        
+        /* Dashboard Stats */
+        .stat-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background: #FFF3E0;
+            color: #F57C00;
+        }
+        
+        .status-approved {
+            background: #E8F5E9;
+            color: #4CAF50;
+        }
+        
+        .status-rejected {
+            background: #FFEBEE;
+            color: #F44336;
+        }
+        
+        @media (max-width: 768px) {
+            .section-card {
+                padding: 1.25rem;
+            }
+            .section-title {
+                font-size: 1.35rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-chalkboard-user"></i> SupportYou
+        </a>
+        <div class="nav-custom d-flex align-items-center">
+            <a href="#" class="nav-link" id="navHomeLink">
+                <i class="fas fa-home me-1"></i> Beranda
+            </a>
+            <a href="#" class="nav-link" id="navEventsLink">
+                <i class="fas fa-calendar-alt me-1"></i> Events
+            </a>
+            <a href="#" class="nav-link" id="navPartnerLink">
+                <i class="fas fa-handshake me-1"></i> Jadi Mitra
+            </a>
+            <a href="#" class="nav-link" id="navDashboardLink">
+                <i class="fas fa-tachometer-alt me-1"></i> Dashboard
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<main class="container my-4 py-3" id="pageContent">
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-3 text-muted">Memuat konten...</p>
+    </div>
+</main>
+
+<script>
+    // ======================== DATA SIMULASI ========================
+    
+    // Data Events
+    let eventsData = [
+        {
+            id: 1,
+            title: "Digital Marketing Strategy Bootcamp",
+            type: "skill_builder",
+            category: "learning",
+            image: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=400&h=300&fit=crop",
+            date: "15-16 Mei 2026",
+            location: "Online via Zoom",
+            price: "Rp 499.000",
+            outcome: "Mampu menyusun strategi marketing digital end-to-end dan mengukur ROI kampanye",
+            targetAudience: "Marketing junior, brand owner, fresh graduate yang ingin karir di digital marketing",
+            experience: "Workshop interaktif, live case study, akses ke template siap pakai, sesi mentoring",
+            speaker: "Andi Wijaya - Head of Digital Marketing, Unilever Indonesia",
+            speakerCredibility: "10+ tahun experience, telah melatih 500+ marketer, mantan digital lead di Tokopedia",
+            socialProof: [
+                { name: "Sarah Dewi", role: "Marketing Manager", text: "Materi sangat aplikatif, langsung bisa dipraktekkan!", rating: 5 },
+                { name: "Rizki Fadillah", role: "Brand Owner", text: "Dapet insight baru soal customer acquisition", rating: 5 }
+            ],
+            isCurated: true,
+            curatedLabel: "Lead Generator"
+        },
+        {
+            id: 2,
+            title: "Data Analytics for Business Decision",
+            type: "skill_builder",
+            category: "learning",
+            image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop",
+            date: "22-23 Mei 2026",
+            location: "Hybrid (Online + Onsite Jakarta)",
+            price: "Rp 699.000",
+            outcome: "Mampu membaca data, membuat visualisasi, dan mengambil keputusan bisnis berbasis data",
+            targetAudience: "Business analyst, product manager, operational lead, entrepreneur",
+            experience: "Hands-on dengan Excel & Looker Studio, studi kasus riil, akses dataset latihan",
+            speaker: "Dr. Maya Sari - Data Science Lead, Gojek",
+            speakerCredibility: "PhD in Data Science dari UI, speaker di berbagai konferensi data internasional",
+            socialProof: [
+                { name: "Budi Santoso", role: "Product Manager", text: "Langsung upgrade skill analisis data saya!", rating: 5 }
+            ],
+            isCurated: true,
+            curatedLabel: "Skill Builder"
+        },
+        {
+            id: 3,
+            title: "Brand Growth Strategy Workshop",
+            type: "brand_growth",
+            category: "brand",
+            image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=300&fit=crop",
+            date: "5-6 Juni 2026",
+            location: "Onsite - Jakarta",
+            price: "Rp 1.299.000",
+            outcome: "Memiliki framework brand strategy dan actionable growth plan untuk brand Anda",
+            targetAudience: "Brand manager, founder, marketing head",
+            experience: "Sesi case study brand ternama, brainstorming session, networking dengan brand owner lain",
+            speaker: "Rina Anggraini - Brand Strategist, ex-Nike & Unilever",
+            speakerCredibility: "Membantu 20+ brand scale dari 0 ke 10M+ revenue",
+            socialProof: [],
+            isCurated: true,
+            curatedLabel: "Brand Growth"
+        },
+        {
+            id: 4,
+            title: "Public Speaking & Communication",
+            type: "general",
+            category: "learning",
+            image: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=400&h=300&fit=crop",
+            date: "10-11 Juni 2026",
+            location: "Online",
+            price: "Rp 299.000",
+            outcome: "Mampu berbicara di depan umum dengan percaya diri",
+            targetAudience: "Umum, fresh graduate, profesional",
+            experience: "Latihan langsung, feedback personal, rekaman sesi",
+            speaker: "Budi Santoso - Public Speaking Coach",
+            speakerCredibility: "Certified coach dengan 5 tahun pengalaman",
+            socialProof: [],
+            isCurated: false,
+            curatedLabel: null
+        }
+    ];
+    
+    // Data Pengajuan Mitra
+    let partnerApplications = [
+        {
+            id: 1,
+            name: "Andi Wijaya",
+            phone: "08123456789",
+            email: "andi@example.com",
+            idCard: "ID-001",
+            portfolio: "https://linkedin.com/in/andi",
+            experience: "10 tahun di digital marketing, pernah jadi trainer di 5+ perusahaan",
+            proposedClass: "Digital Marketing untuk UMKM",
+            targetAudience: "Owner UMKM",
+            status: "approved",
+            submittedAt: "2026-03-01"
+        },
+        {
+            id: 2,
+            name: "Sarah Dewi",
+            phone: "08987654321",
+            email: "sarah@example.com",
+            idCard: "ID-002",
+            portfolio: "https://sarah.com/portfolio",
+            experience: "Senior data analyst, sudah handle 3 tim",
+            proposedClass: "Data Visualization for Beginners",
+            targetAudience: "Analyst junior",
+            status: "pending",
+            submittedAt: "2026-04-01"
+        }
+    ];
+    
+    let currentUserId = 1;
+    let currentPartnerStatus = "pending"; // pending, approved, rejected, atau null jika belum daftar
+    
+    // Helper
+    function formatCurrency(amount) {
+        return "Rp " + amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+    
+    // ======================== RENDER FUNCTIONS ========================
+    
+    // Halaman Beranda - Menampilkan Hero & Featured Events
+    function renderHomepage() {
+        let curatedEvents = eventsData.filter(e => e.isCurated === true).slice(0, 3);
+        
+        let html = `
+            <!-- Hero Section -->
+            <div class="section-card text-center" style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white;">
+                <h1 class="display-5 fw-bold mb-3">Strategic Learning Events</h1>
+                <p class="lead mb-4 opacity-90">Bukan sekadar kelas. Kami mengkurasi event yang dirancang untuk menghasilkan dampak nyata bagi karir dan bisnis Anda.</p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="#" class="btn btn-light px-4 py-2 fw-semibold" id="heroEventsBtn">
+                        <i class="fas fa-calendar-alt me-2"></i>Lihat Event Kurasi
+                    </a>
+                    <a href="#" class="btn btn-outline-light px-4 py-2 fw-semibold" id="heroPartnerBtn">
+                        <i class="fas fa-chalkboard-user me-2"></i>Jadi Trainer Mitra
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Kurasi Criteria Preview -->
+            <div class="section-card">
+                <div class="text-center mb-4">
+                    <span class="event-badge" style="background: var(--primary-light); color: var(--primary);">
+                        <i class="fas fa-check-circle"></i> Kurasi Strategis SupportYou
+                    </span>
+                    <h3 class="section-title mt-3">Setiap event yang kami tampilkan lolos kurasi ketat</h3>
+                    <p class="text-muted">Kami hanya mengkurasi event yang memiliki nilai strategis bagi brand dan peserta</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="criteria-list">
+                            <div class="criteria-item"><i class="fas fa-chart-line"></i> Relevansi dengan industri</div>
+                            <div class="criteria-item"><i class="fas fa-certificate"></i> Outcome: skill atau network</div>
+                            <div class="criteria-item"><i class="fas fa-users"></i> Experience design</div>
+                            <div class="criteria-item"><i class="fas fa-chart-simple"></i> Potensi branding impact</div>
+                            <div class="criteria-item"><i class="fas fa-microphone"></i> Kredibilitas pembicara</div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="bg-light p-3 rounded-3" style="background: var(--gray-50);">
+                            <i class="fas fa-quote-left me-2" style="color: var(--primary);"></i>
+                            <span class="fw-medium">"SupportYou hanya mengkurasi event yang memiliki nilai strategis bagi brand, experience yang dirancang untuk menghasilkan dampak"</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Featured Curated Events -->
+            <div class="section-card">
+                <div class="section-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <h3 class="section-title mb-1">
+                            <i class="fas fa-star me-2" style="color: var(--secondary);"></i>Event Kurasi Pilihan
+                        </h3>
+                        <p class="text-muted">Event yang sudah melalui kurasi strategis SupportYou</p>
+                    </div>
+                    <a href="#" class="btn btn-outline-primary-custom" id="viewAllEventsBtn">
+                        Lihat Semua <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+                <div class="row g-4">
+        `;
+        
+        curatedEvents.forEach(event => {
+            let badgeClass = event.curatedLabel === "Lead Generator" ? "badge-lead" : (event.curatedLabel === "Skill Builder" ? "badge-skill" : "badge-brand");
+            html += `
+                <div class="col-md-6 col-lg-4">
+                    <div class="event-card event-card-curated" data-id="${event.id}">
+                        <div class="event-image" style="background-image: url('${event.image}');">
+                            <div class="event-label">
+                                <span class="event-badge ${badgeClass}">
+                                    <i class="fas fa-certificate"></i> ${event.curatedLabel}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="event-body">
+                            <h5 class="event-title">${event.title}</h5>
+                            <div class="event-meta">
+                                <i class="fas fa-calendar-alt me-1"></i> ${event.date} &nbsp;|&nbsp;
+                                <i class="fas fa-map-marker-alt me-1"></i> ${event.location}
+                            </div>
+                            <div class="event-outcome">
+                                <i class="fas fa-graduation-cap me-1" style="color: var(--primary);"></i> ${event.outcome.substring(0, 80)}...
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="fw-bold text-primary">${event.price}</span>
+                                <button class="btn btn-sm btn-primary-custom detail-event-btn" data-id="${event.id}">Lihat Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        html += `
+                </div>
+            </div>
+        `;
+        
+        $('#pageContent').html(html);
+        
+        $('.event-card, .detail-event-btn').on('click', function() {
+            let id = $(this).closest('.event-card').data('id') || $(this).data('id');
+            if (id) renderEventDetail(id);
+        });
+        
+        $('#heroEventsBtn, #viewAllEventsBtn').on('click', function(e) {
+            e.preventDefault();
+            renderEventsList();
+        });
+        
+        $('#heroPartnerBtn').on('click', function(e) {
+            e.preventDefault();
+            renderPartnerForm();
+        });
+    }
+    
+    // Halaman Event Detail (dengan semua elemen CONSIDERATION)
+    function renderEventDetail(eventId) {
+        let event = eventsData.find(e => e.id === eventId);
+        if (!event) {
+            renderHomepage();
+            return;
+        }
+        
+        let socialProofHtml = '';
+        if (event.socialProof && event.socialProof.length > 0) {
+            socialProofHtml = '<h5 class="fw-bold mb-3"><i class="fas fa-comment-dots me-2" style="color: var(--secondary);"></i>Apa Kata Peserta Sebelumnya</h5><div class="row g-3">';
+            event.socialProof.forEach(sp => {
+                let stars = '★'.repeat(sp.rating) + '☆'.repeat(5-sp.rating);
+                socialProofHtml += `
+                    <div class="col-md-6">
+                        <div class="testimonial-card">
+                            <div class="d-flex gap-3 align-items-start">
+                                <div class="flex-shrink-0">
+                                    <div class="testimonial-avatar bg-secondary-light d-flex align-items-center justify-content-center">
+                                        <i class="fas fa-user fa-lg" style="color: var(--secondary);"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="rating-stars mb-1">${stars}</div>
+                                    <p class="mb-2 fst-italic">"${sp.text}"</p>
+                                    <small class="fw-semibold">${sp.name}</small><br>
+                                    <small class="text-muted">${sp.role}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            socialProofHtml += '</div>';
+        } else {
+            socialProofHtml = '<div class="alert alert-light text-center">Belum ada ulasan untuk event ini</div>';
+        }
+        
+        let html = `
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="section-card">
+                        <div class="mb-3">
+                            ${event.isCurated ? `<span class="event-badge ${event.curatedLabel === 'Lead Generator' ? 'badge-lead' : (event.curatedLabel === 'Skill Builder' ? 'badge-skill' : 'badge-brand')} mb-3 d-inline-flex">
+                                <i class="fas fa-certificate"></i> Event Kurasi: ${event.curatedLabel}
+                            </span>` : ''}
+                            <h1 class="fw-bold mb-2">${event.title}</h1>
+                            <div class="event-meta mb-3">
+                                <i class="fas fa-calendar-alt me-2"></i>${event.date}
+                                <i class="fas fa-map-marker-alt ms-3 me-2"></i>${event.location}
+                            </div>
+                        </div>
+                        
+                        <!-- OUTCOME -->
+                        <div class="mb-4 p-3" style="background: var(--primary-light); border-radius: var(--radius-lg);">
+                            <h5 class="fw-bold mb-2"><i class="fas fa-trophy me-2" style="color: var(--primary);"></i>Apa yang Akan Kamu Dapatkan?</h5>
+                            <p class="mb-0">${event.outcome}</p>
+                        </div>
+                        
+                        <!-- WHO SHOULD ATTEND -->
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-2"><i class="fas fa-user-check me-2" style="color: var(--secondary);"></i>Siapa yang Cocok Ikut?</h5>
+                            <p>${event.targetAudience}</p>
+                        </div>
+                        
+                        <!-- EXPERIENCE -->
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-2"><i class="fas fa-chalkboard-user me-2" style="color: var(--primary);"></i>Experience yang Akan Kamu Dapatkan</h5>
+                            <p>${event.experience}</p>
+                        </div>
+                        
+                        <!-- SPEAKER CREDIBILITY -->
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-2"><i class="fas fa-microphone-alt me-2" style="color: var(--secondary);"></i>Pembicara & Kredibilitas</h5>
+                            <p class="fw-semibold mb-1">${event.speaker}</p>
+                            <p class="text-muted">${event.speakerCredibility}</p>
+                        </div>
+                        
+                        <!-- SOCIAL PROOF -->
+                        <div class="mt-4 pt-2">
+                            ${socialProofHtml}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="section-card sticky-top" style="top: 80px;">
+                        <h5 class="fw-bold mb-3">Info Pendaftaran</h5>
+                        <div class="mb-3">
+                            <span class="text-muted d-block">Harga</span>
+                            <span class="h4 fw-bold text-primary">${event.price}</span>
+                        </div>
+                        <div class="mb-3">
+                            <span class="text-muted d-block">Metode</span>
+                            <span>${event.location}</span>
+                        </div>
+                        <hr>
+                        <form id="registrationForm">
+                            <div class="mb-3">
+                                <label class="form-label">Nama Lengkap</label>
+                                <input type="text" class="form-control" id="regName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="regEmail" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Industri / Perusahaan</label>
+                                <input type="text" class="form-control" id="regIndustry" placeholder="Contoh: E-commerce, Fintech, Pendidikan">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Kebutuhan & Tujuan Ikut Event Ini</label>
+                                <textarea class="form-control" id="regGoal" rows="3" placeholder="Contoh: Ingin upgrade skill, mencari koneksi industri, atau menyelesaikan project spesifik"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary-custom w-100">
+                                <i class="fas fa-ticket-alt me-2"></i>Daftar Sekarang
+                            </button>
+                        </form>
+                        <div class="mt-3 text-center">
+                            <small class="text-muted">Dengan mendaftar, Anda setuju dengan kebijakan kami</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-3">
+                <button class="btn btn-back" id="backToHomeBtn">
+                    <i class="fas fa-arrow-left me-2"></i>Kembali ke Beranda
+                </button>
+            </div>
+        `;
+        
+        $('#pageContent').html(html);
+        
+        $('#registrationForm').on('submit', function(e) {
+            e.preventDefault();
+            let name = $('#regName').val();
+            let email = $('#regEmail').val();
+            let industry = $('#regIndustry').val();
+            let goal = $('#regGoal').val();
+            
+            alert(`✅ Pendaftaran berhasil!\n\n${name}, Anda telah terdaftar di ${event.title}\n\nKami akan mengirim detail event ke ${email}\n\nData Anda akan digunakan untuk nurture funnel SupportYou.`);
+            renderHomepage();
+        });
+        
+        $('#backToHomeBtn').on('click', () => renderHomepage());
+    }
+    
+    // Halaman Listing Events
+    function renderEventsList() {
+        let html = `
+            <div class="section-card">
+                <div class="section-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                    <div>
+                        <h1 class="section-title mb-1">
+                            <i class="fas fa-calendar-alt me-2" style="color: var(--primary);"></i>Semua Event
+                        </h1>
+                        <p class="text-muted">Event kurasi strategis & learning event dari mitra terverifikasi</p>
+                    </div>
+                </div>
+                <div class="row g-4">
+        `;
+        
+        eventsData.forEach(event => {
+            let isCuratedBadge = '';
+            let curatedClass = '';
+            if (event.isCurated) {
+                let badgeClass = event.curatedLabel === "Lead Generator" ? "badge-lead" : (event.curatedLabel === "Skill Builder" ? "badge-skill" : "badge-brand");
+                isCuratedBadge = `<div class="event-label"><span class="event-badge ${badgeClass}">${event.curatedLabel}</span></div>`;
+                curatedClass = "event-card-curated";
+            }
+            
+            html += `
+                <div class="col-md-6 col-lg-4">
+                    <div class="event-card ${curatedClass}" data-id="${event.id}">
+                        <div class="event-image" style="background-image: url('${event.image}'); position: relative;">
+                            ${isCuratedBadge}
+                        </div>
+                        <div class="event-body">
+                            <h5 class="event-title">${event.title}</h5>
+                            <div class="event-meta">
+                                <i class="fas fa-calendar-alt me-1"></i> ${event.date} &nbsp;|&nbsp;
+                                <i class="fas fa-map-marker-alt me-1"></i> ${event.location}
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="fw-bold text-primary">${event.price}</span>
+                                <button class="btn btn-sm btn-primary-custom detail-event-btn" data-id="${event.id}">Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        html += `
+                </div>
+            </div>
+            <div class="mt-3">
+                <button class="btn btn-back" id="backToHomeBtn">
+                    <i class="fas fa-arrow-left me-2"></i>Kembali ke Beranda
+                </button>
+            </div>
+        `;
+        
+        $('#pageContent').html(html);
+        
+        $('.event-card, .detail-event-btn').on('click', function() {
+            let id = $(this).closest('.event-card').data('id') || $(this).data('id');
+            if (id) renderEventDetail(id);
+        });
+        
+        $('#backToHomeBtn').on('click', () => renderHomepage());
+    }
+    
+    // Halaman Form Mitra (dengan kurasi yang lebih ketat)
+    function renderPartnerForm() {
+        let html = `
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="section-card">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-handshake fa-3x" style="color: var(--primary);"></i>
+                            <h2 class="fw-bold mt-3">Jadi Mitra SupportYou</h2>
+                            <p class="text-muted">Bergabunglah sebagai trainer terkurasi atau lembaga mitra di platform strategic learning event</p>
+                            <hr>
+                        </div>
+                        
+                        <div class="alert alert-info alert-custom mb-4">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Kurasi Mitra SupportYou</strong><br>
+                            Setiap pengajuan mitra akan melalui proses kurasi berdasarkan: pengalaman, kredibilitas, kualitas materi, dan potensi dampak bagi peserta.
+                        </div>
+                        
+                        <form id="partnerForm">
+                            <!-- PILIH TIPE MITRA -->
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Tipe Mitra <span class="text-danger">*</span></label>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-check p-3 border rounded-3" style="cursor: pointer;" id="trainerOption">
+                                            <input class="form-check-input" type="radio" name="partnerType" id="typeTrainer" value="trainer" checked>
+                                            <label class="form-check-label fw-semibold" for="typeTrainer">
+                                                <i class="fas fa-chalkboard-user me-2" style="color: var(--primary);"></i>
+                                                Trainer / Individu
+                                            </label>
+                                            <p class="text-muted small mt-1 mb-0 ms-4">Perorangan yang memiliki keahlian dan ingin mengajar</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-check p-3 border rounded-3" style="cursor: pointer;" id="institutionOption">
+                                            <input class="form-check-input" type="radio" name="partnerType" id="typeInstitution" value="institution">
+                                            <label class="form-check-label fw-semibold" for="typeInstitution">
+                                                <i class="fas fa-building me-2" style="color: var(--secondary);"></i>
+                                                Lembaga / Perusahaan
+                                            </label>
+                                            <p class="text-muted small mt-1 mb-0 ms-4">Instansi, perusahaan, atau lembaga yang ingin berkolaborasi</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- FIELD UNTUK TRAINER (individu) -->
+                            <div id="trainerFields">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Nama Lengkap <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="partnerName" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Nomor HP/WhatsApp <span class="text-danger">*</span></label>
+                                        <input type="tel" class="form-control" id="partnerPhone" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Email <span class="text-danger">*</span></label>
+                                        <input type="email" class="form-control" id="partnerEmail" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Upload ID Card (KTP/SIM) <span class="text-danger">*</span></label>
+                                        <input type="file" class="form-control" id="partnerIdCard" accept=".jpg,.png,.pdf">
+                                        <div class="form-text">Upload foto/scan KTP atau SIM (max 2MB)</div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Portofolio / LinkedIn / Website <span class="text-danger">*</span></label>
+                                    <input type="url" class="form-control" id="partnerPortfolio" placeholder="https://linkedin.com/in/username">
+                                    <div class="form-text">Tunjukkan rekam jejak profesional Anda</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Pengalaman Mengajar / Training <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="partnerExperience" rows="3" placeholder="Contoh: 5 tahun jadi trainer di bidang digital marketing, sudah melatih 200+ peserta, dll"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Rencana Kelas / Topik yang Ingin Diajarkan <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="partnerProposedClass" placeholder="Contoh: Digital Marketing untuk UMKM, Data Analytics Beginner">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Target Peserta yang Dibidik</label>
+                                    <input type="text" class="form-control" id="partnerTargetAudience" placeholder="Contoh: Owner UMKM, Fresh Graduate, Marketing Junior">
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">Upload CV / Portofolio (PDF)</label>
+                                    <input type="file" class="form-control" id="partnerCv" accept=".pdf">
+                                    <div class="form-text">Upload CV atau portofolio mengajar (maks 5MB)</div>
+                                </div>
+                            </div>
+                            
+                            <!-- FIELD UNTUK LEMBAGA / PERUSAHAAN -->
+                            <div id="institutionFields" style="display: none;">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Nama Lembaga/Perusahaan <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="institutionName" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Nomor Telepon Kantor <span class="text-danger">*</span></label>
+                                        <input type="tel" class="form-control" id="institutionPhone" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Email Resmi <span class="text-danger">*</span></label>
+                                        <input type="email" class="form-control" id="institutionEmail" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Upload NPWP Perusahaan</label>
+                                        <input type="file" class="form-control" id="institutionNpwp" accept=".jpg,.png,.pdf">
+                                        <div class="form-text">Upload file NPWP perusahaan (max 2MB)</div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Alamat Kantor <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="institutionAddress" rows="2" placeholder="Alamat lengkap kantor"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Website Perusahaan</label>
+                                    <input type="url" class="form-control" id="institutionWebsite" placeholder="https://perusahaan.com">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Bidang Usaha / Spesialisasi <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="institutionIndustry" placeholder="Contoh: Pendidikan, Konsultan IT, Pelatihan SDM">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Rencana Kolaborasi / Kelas yang Ingin Ditawarkan <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="institutionProposedClass" rows="3" placeholder="Jelaskan rencana kolaborasi atau kelas yang ingin ditawarkan"></textarea>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">Upload Portofolio Perusahaan (Profil, Brosur, dll)</label>
+                                    <input type="file" class="form-control" id="institutionPortfolio" accept=".pdf,.zip">
+                                    <div class="form-text">Upload profil perusahaan atau portofolio (maks 5MB)</div>
+                                </div>
+                            </div>
+                            
+                            <!-- CHECKBOX SYARAT & KETENTUAN -->
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="termsCheckbox" required>
+                                    <label class="form-check-label" for="termsCheckbox">
+                                        Saya menyetujui <a href="#" id="showTermsLink" class="text-decoration-none">Syarat & Ketentuan</a> sebagai mitra SupportYou
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex gap-3">
+                                <button type="submit" class="btn btn-primary-custom px-4 py-2" id="submitPartnerBtn">
+                                    <i class="fas fa-paper-plane me-2"></i>Ajukan Jadi Mitra
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary px-4 py-2" id="cancelPartnerBtn">Batal</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MODAL SYARAT & KETENTUAN -->
+            <div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);">
+                            <h5 class="modal-title text-white fw-bold" id="termsModalLabel">
+                                <i class="fas fa-file-contract me-2"></i>Syarat & Ketentuan Mitra SupportYou
+                            </h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <h6 class="fw-bold mb-3">1. Persyaratan Umum</h6>
+                            <ul class="mb-4">
+                                <li>Mitra adalah perorangan atau badan hukum yang terdaftar sebagai trainer/lembaga di platform SupportYou</li>
+                                <li>Mitra wajib memiliki kompetensi dan kredibilitas di bidang yang diajarkan</li>
+                                <li>Mitra wajib melengkapi semua dokumen verifikasi (KTP/NPWP, CV/profil, portofolio)</li>
+                                <li>Setiap kelas yang diajukan akan melalui proses kurasi oleh tim SupportYou</li>
+                            </ul>
+                            
+                            <h6 class="fw-bold mb-3">2. Hak dan Kewajiban Mitra</h6>
+                            <ul class="mb-4">
+                                <li>Mitra berhak membuat dan menjual kelas di platform SupportYou setelah lolos kurasi</li>
+                                <li>Mitra wajib menyelenggarakan kelas sesuai dengan jadwal dan materi yang telah disepakati</li>
+                                <li>Mitra wajib memberikan sertifikat kelulusan bagi peserta yang menyelesaikan kelas</li>
+                                <li>Mitra wajib merespon pertanyaan peserta maksimal 2x24 jam</li>
+                                <li>Mitra dilarang membatalkan kelas kurang dari 7 hari sebelum jadwal tanpa alasan force majeure</li>
+                            </ul>
+                            
+                            <h6 class="fw-bold mb-3">3. Skema Pembayaran dan Komisi</h6>
+                            <ul class="mb-4">
+                                <li>Seluruh transaksi pembelian kelas akan diproses melalui sistem pembayaran SupportYou</li>
+                                <li><strong class="text-primary">SupportYou akan mengambil komisi sebesar 3% dari setiap transaksi kelas yang terjual</strong></li>
+                                <li>97% dari hasil penjualan akan ditransfer ke rekening mitra setelah dikurangi biaya admin payment gateway (jika ada)</li>
+                                <li>Pencairan dana dilakukan setiap tanggal 15 dan 30 setiap bulan untuk transaksi yang sudah selesai (kelas sudah terselenggara)</li>
+                                <li>Minimal pencairan dana adalah Rp 100.000</li>
+                                <li>Mitra bertanggung jawab atas kewajiban perpajakan sesuai peraturan yang berlaku</li>
+                            </ul>
+                            
+                            <h6 class="fw-bold mb-3">4. Hak dan Kewajiban SupportYou</h6>
+                            <ul class="mb-4">
+                                <li>SupportYou berhak melakukan kurasi dan menyetujui/menolak kelas yang diajukan</li>
+                                <li>SupportYou berhak mencabut status mitra jika terbukti melakukan pelanggaran</li>
+                                <li>SupportYou wajib mempromosikan kelas mitra melalui kanal yang dimiliki</li>
+                                <li>SupportYou menyediakan platform dan infrastruktur untuk penyelenggaraan kelas</li>
+                                <li>SupportYou menyediakan sistem pembayaran yang aman dan terpercaya</li>
+                            </ul>
+                            
+                            <h6 class="fw-bold mb-3">5. Larangan dan Sanksi</h6>
+                            <ul class="mb-4">
+                                <li>Mitra dilarang membagikan materi kelas secara ilegal atau tanpa izin</li>
+                                <li>Mitra dilarang melakukan transaksi di luar platform SupportYou untuk kelas yang sama</li>
+                                <li>Mitra dilarang menyebarkan konten SARA, pornografi, atau ujaran kebencian</li>
+                                <li>Pelanggaran akan dikenakan sanksi mulai dari peringatan hingga penonaktifan akun permanen</li>
+                            </ul>
+                            
+                            <h6 class="fw-bold mb-3">6. Lain-lain</h6>
+                            <ul class="mb-2">
+                                <li>Syarat dan ketentuan ini dapat berubah sewaktu-waktu dengan pemberitahuan terlebih dahulu</li>
+                                <li>Dengan mendaftar sebagai mitra, Anda menyetujui seluruh isi syarat dan ketentuan ini</li>
+                                <li>Untuk pertanyaan lebih lanjut, hubungi support@supportyou.com</li>
+                            </ul>
+                            
+                            <div class="alert alert-light mt-3 text-center">
+                                <i class="fas fa-calendar-alt me-1"></i> Berlaku mulai: 1 April 2026
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-primary-custom" data-bs-dismiss="modal">
+                                <i class="fas fa-check me-2"></i>Saya Mengerti
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        $('#pageContent').html(html);
+        
+        // Inisialisasi modal (Bootstrap 5)
+        let termsModal = new bootstrap.Modal(document.getElementById('termsModal'));
+        
+        // Event untuk menampilkan modal
+        $('#showTermsLink').on('click', function(e) {
+            e.preventDefault();
+            termsModal.show();
+        });
+        
+        // ========== TOGGLE FIELD BERDASARKAN TIPE MITRA ==========
+        function toggleFieldsByType() {
+            let partnerType = $('input[name="partnerType"]:checked').val();
+            
+            if (partnerType === 'trainer') {
+                $('#trainerFields').show();
+                $('#institutionFields').hide();
+                
+                // Set required untuk field trainer
+                $('#trainerFields input, #trainerFields textarea').prop('required', true);
+                $('#institutionFields input, #institutionFields textarea').prop('required', false);
+                
+            } else {
+                $('#trainerFields').hide();
+                $('#institutionFields').show();
+                
+                // Set required untuk field lembaga
+                $('#trainerFields input, #trainerFields textarea').prop('required', false);
+                $('#institutionFields input, #institutionFields textarea').prop('required', true);
+            }
+        }
+        
+        // Event listener untuk radio button
+        $('#typeTrainer, #typeInstitution').on('change', function() {
+            toggleFieldsByType();
+        });
+        
+        // Styling card option
+        $('#trainerOption, #institutionOption').on('click', function() {
+            let radio = $(this).find('input[type="radio"]');
+            radio.prop('checked', true);
+            radio.trigger('change');
+        });
+        
+        // Set active style berdasarkan radio yang dipilih
+        function updateCardStyle() {
+            $('.form-check.p-3').removeClass('bg-light border-primary');
+            if ($('#typeTrainer').is(':checked')) {
+                $('#trainerOption').addClass('bg-light border-primary');
+            } else {
+                $('#institutionOption').addClass('bg-light border-primary');
+            }
+        }
+        
+        $('input[name="partnerType"]').on('change', updateCardStyle);
+        
+        // Initialize
+        toggleFieldsByType();
+        updateCardStyle();
+        
+        // ========== SUBMIT FORM ==========
+        $('#partnerForm').on('submit', function(e) {
+            e.preventDefault();
+            
+            // Cek checkbox sudah dicentang
+            if (!$('#termsCheckbox').is(':checked')) {
+                alert("Silakan centang dan setujui Syarat & Ketentuan terlebih dahulu.");
+                return;
+            }
+            
+            let partnerType = $('input[name="partnerType"]:checked').val();
+            let formData = new FormData();
+            
+            formData.append('partner_type', partnerType);
+            
+            if (partnerType === 'trainer') {
+                // Validasi Trainer
+                let name = $('#partnerName').val();
+                let phone = $('#partnerPhone').val();
+                let email = $('#partnerEmail').val();
+                let portfolio = $('#partnerPortfolio').val();
+                let experience = $('#partnerExperience').val();
+                let proposedClass = $('#partnerProposedClass').val();
+                let idCardFile = $('#partnerIdCard')[0].files[0];
+                
+                if (!name || !phone || !email || !portfolio || !experience || !proposedClass) {
+                    alert("Mohon lengkapi data yang bertanda *");
+                    return;
+                }
+                
+                if (!idCardFile) {
+                    alert("Silakan upload file ID Card (KTP/SIM).");
+                    return;
+                }
+                
+                formData.append('name', name);
+                formData.append('phone', phone);
+                formData.append('email', email);
+                formData.append('portfolio', portfolio);
+                formData.append('experience', experience);
+                formData.append('proposed_class', proposedClass);
+                formData.append('target_audience', $('#partnerTargetAudience').val() || '');
+                formData.append('id_card', idCardFile);
+                
+                let cvFile = $('#partnerCv')[0].files[0];
+                if (cvFile) formData.append('cv', cvFile);
+                
+            } else {
+                // Validasi Lembaga/Perusahaan
+                let institutionName = $('#institutionName').val();
+                let institutionPhone = $('#institutionPhone').val();
+                let institutionEmail = $('#institutionEmail').val();
+                let institutionAddress = $('#institutionAddress').val();
+                let institutionIndustry = $('#institutionIndustry').val();
+                let proposedClass = $('#institutionProposedClass').val();
+                let npwpFile = $('#institutionNpwp')[0].files[0];
+                
+                if (!institutionName || !institutionPhone || !institutionEmail || !institutionAddress || !institutionIndustry || !proposedClass) {
+                    alert("Mohon lengkapi data yang bertanda *");
+                    return;
+                }
+                
+                if (!npwpFile) {
+                    alert("Silakan upload file NPWP perusahaan.");
+                    return;
+                }
+                
+                formData.append('institution_name', institutionName);
+                formData.append('institution_phone', institutionPhone);
+                formData.append('institution_email', institutionEmail);
+                formData.append('institution_address', institutionAddress);
+                formData.append('institution_industry', institutionIndustry);
+                formData.append('proposed_class', proposedClass);
+                formData.append('website', $('#institutionWebsite').val() || '');
+                formData.append('npwp', npwpFile);
+                
+                let portfolioFile = $('#institutionPortfolio')[0].files[0];
+                if (portfolioFile) formData.append('portfolio', portfolioFile);
+            }
+            
+            // Simulasi submit ke API
+            let submitBtn = $('#submitPartnerBtn');
+            submitBtn.prop('disabled', true);
+            submitBtn.html('<i class="fas fa-spinner fa-spin me-2"></i>Memproses...');
+            
+            // Simulasi delay (ganti dengan axios call asli)
+            setTimeout(() => {
+                let partnerLabel = partnerType === 'trainer' ? 'Trainer' : 'Lembaga';
+                alert(`✅ Pengajuan ${partnerLabel} diterima!\n\nData pengajuan Anda sedang dalam proses kurasi tim SupportYou.\n\n📌 Informasi Penting:\n- Komisi SupportYou: 3% dari setiap transaksi kelas\n- Pencairan dana: 97% ke rekening Anda\n- Proses kurasi: 3-7 hari kerja\n\nKami akan menghubungi Anda maksimal 7 hari kerja.\n\nStatus: Pending Kurasi`);
+                
+                submitBtn.prop('disabled', false);
+                submitBtn.html('<i class="fas fa-paper-plane me-2"></i>Ajukan Jadi Mitra');
+                
+                renderHomepage();
+            }, 1500);
+        });
+        
+        $('#cancelPartnerBtn').on('click', () => renderHomepage());
+    }
+    
+    // Halaman Dashboard Mitra
+    function renderDashboard() {
+        let myApplication = partnerApplications.find(a => a.email === "user@example.com");
+        let status = currentPartnerStatus;
+        let statusDisplay = "";
+        let statusClass = "";
+        
+        if (status === "pending") {
+            statusDisplay = "Menunggu Kurasi";
+            statusClass = "status-pending";
+        } else if (status === "approved") {
+            statusDisplay = "Disetujui - Dapat Membuat Kelas";
+            statusClass = "status-approved";
+        } else if (status === "rejected") {
+            statusDisplay = "Ditolak";
+            statusClass = "status-rejected";
+        } else {
+            statusDisplay = "Belum Mendaftar";
+            statusClass = "status-pending";
+        }
+        
+        let html = `
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="stat-card">
+                        <i class="fas fa-chalkboard-user fa-2x mb-2" style="color: var(--primary);"></i>
+                        <div class="stat-number">${status === "approved" ? "1" : "0"}</div>
+                        <div class="text-muted">Kelas yang Dapat Dibuat</div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="stat-card">
+                        <i class="fas fa-users fa-2x mb-2" style="color: var(--secondary);"></i>
+                        <div class="stat-number">0</div>
+                        <div class="text-muted">Total Peserta</div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line fa-2x mb-2" style="color: #4CAF50;"></i>
+                        <div class="stat-number">Rp 0</div>
+                        <div class="text-muted">Total Pendapatan</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-card mt-4">
+                <h4 class="fw-bold mb-3">
+                    <i class="fas fa-id-card me-2" style="color: var(--primary);"></i>Status Keanggotaan Mitra
+                </h4>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <span class="status-badge ${statusClass}">
+                        <i class="fas ${status === 'pending' ? 'fa-clock' : (status === 'approved' ? 'fa-check-circle' : 'fa-times-circle')} me-1"></i>
+                        ${statusDisplay}
+                    </span>
+                </div>
+                
+                ${status === "pending" ? `
+                    <div class="alert alert-warning mt-3">
+                        <i class="fas fa-hourglass-half me-2"></i>
+                        Pengajuan Anda sedang dalam proses kurasi. Tim SupportYou akan melakukan verifikasi dalam 3-7 hari kerja.
+                    </div>
+                    <div class="mt-3">
+                        <h6 class="fw-semibold">Kriteria Kurasi Mitra:</h6>
+                        <ul class="text-muted">
+                            <li>Pengalaman mengajar minimal 2 tahun atau portfolio yang relevan</li>
+                            <li>Kredibilitas (track record industri)</li>
+                            <li>Kualitas materi yang diajukan</li>
+                            <li>Potensi dampak bagi peserta</li>
+                        </ul>
+                    </div>
+                ` : status === "approved" ? `
+                    <div class="alert alert-success mt-3">
+                        <i class="fas fa-check-circle me-2"></i>
+                        Selamat! Pengajuan Anda telah disetujui. Anda sekarang dapat membuat kelas baru.
+                    </div>
+                    <div class="mt-4">
+                        <button class="btn btn-primary-custom" id="createClassBtn">
+                            <i class="fas fa-plus-circle me-2"></i>Buat Kelas Baru
+                        </button>
+                    </div>
+                ` : status === "rejected" ? `
+                    <div class="alert alert-danger mt-3">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Mohon maaf, pengajuan Anda belum memenuhi kriteria kurasi SupportYou. Silakan coba lagi dengan melengkapi portfolio dan pengalaman.
+                    </div>
+                    <div class="mt-4">
+                        <button class="btn btn-outline-primary-custom" id="resubmitBtn">
+                            <i class="fas fa-redo me-2"></i>Ajukan Ulang
+                        </button>
+                    </div>
+                ` : `
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Anda belum mendaftar sebagai mitra. Daftar sekarang untuk bisa membuat kelas dan menjangkau lebih banyak peserta.
+                    </div>
+                    <div class="mt-4">
+                        <button class="btn btn-primary-custom" id="registerPartnerBtn">
+                            <i class="fas fa-handshake me-2"></i>Daftar Jadi Mitra
+                        </button>
+                    </div>
+                `}
+            </div>
+            
+            <div class="mt-3">
+                <button class="btn btn-back" id="backToHomeBtn">
+                    <i class="fas fa-arrow-left me-2"></i>Kembali ke Beranda
+                </button>
+            </div>
+        `;
+        
+        $('#pageContent').html(html);
+        
+        $('#backToHomeBtn').on('click', () => renderHomepage());
+        if (status === "approved") {
+            $('#createClassBtn').on('click', () => alert("Fitur buat kelas akan tersedia di tahap berikutnya"));
+        }
+        if (status === "rejected") {
+            $('#resubmitBtn').on('click', () => renderPartnerForm());
+        }
+        if (status === null) {
+            $('#registerPartnerBtn').on('click', () => renderPartnerForm());
+        }
+    }
+    
+    // ======================== NAVIGATION ========================
+    $(document).ready(function() {
+        renderHomepage();
+        
+        $('#navHomeLink').on('click', function(e) {
+            e.preventDefault();
+            renderHomepage();
+            $('.nav-link').removeClass('active');
+            $(this).addClass('active');
+        });
+        
+        $('#navEventsLink').on('click', function(e) {
+            e.preventDefault();
+            renderEventsList();
+            $('.nav-link').removeClass('active');
+            $(this).addClass('active');
+        });
+        
+        $('#navPartnerLink').on('click', function(e) {
+            e.preventDefault();
+            renderPartnerForm();
+            $('.nav-link').removeClass('active');
+            $(this).addClass('active');
+        });
+        
+        $('#navDashboardLink').on('click', function(e) {
+            e.preventDefault();
+            renderDashboard();
+            $('.nav-link').removeClass('active');
+            $(this).addClass('active');
+        });
+        
+        $('#navHomeLink').addClass('active');
+    });
+</script>
+
+</body>
+</html>
