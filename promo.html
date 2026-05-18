@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SupportYou Edu Wisata — Program Pelatihan Bandung</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#1dcdfe;
+  --brand-dark:#0fa5cc;
+  --brand-2:#2a89d2;
+  --orange:#ff6b35;
+  --orange-light:#fff3ef;
+  --green:#16a34a;
+  --green-light:#dcfce7;
+  --gold:#f59e0b;
+  --gray-50:#f8fafc;
+  --gray-100:#f1f5f9;
+  --gray-200:#e2e8f0;
+  --gray-700:#334155;
+  --gray-900:#0f172a;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family: 'Plus Jakarta Sans', sans-serif;;background:#f0f4f8;color:var(--gray-900)}
+
+/* ── PAGES ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── NAVBAR ── */
+.topnav{
+  background:linear-gradient(135deg,var(--brand-2),var(--brand));
+  padding:12px 0;position:sticky;top:0;z-index:999;
+  box-shadow:0 2px 12px rgba(0,0,0,.15)
+}
+.topnav .brand{font-weight:800;font-size:1.25rem;color:#fff;text-decoration:none;letter-spacing:-.3px}
+.topnav .brand span{color:#ffe066}
+.nav-cart-btn{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.35);
+  color:#fff;border-radius:99px;padding:6px 18px;font-size:.82rem;font-weight:600;
+  cursor:pointer;transition:.2s;display:flex;align-items:center;gap:6px}
+.nav-cart-btn:hover{background:rgba(255,255,255,.3)}
+
+/* ── HERO BANNER ── */
+.hero{
+  background:linear-gradient(135deg,#0a1628 0%,#1a3a5c 50%,var(--brand-2) 100%);
+  color:#fff;padding:56px 0 80px;position:relative;overflow:hidden
+}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;
+  width:400px;height:400px;border-radius:50%;background:rgba(29,205,254,.08)}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-60px;
+  width:300px;height:300px;border-radius:50%;background:rgba(42,137,210,.06)}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,102,51,.15);border:1px solid rgba(255,102,51,.4);
+  color:#ff9966;padding:4px 14px;border-radius:99px;font-size:.75rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.05em;margin-bottom:1rem
+}
+.hero-title{font-size:2.6rem;font-weight:900;line-height:1.15;letter-spacing:-.5px;margin-bottom:.75rem}
+.hero-title .accent{color:var(--brand)}
+.hero-sub{font-size:1rem;opacity:.8;line-height:1.7;max-width:540px;margin-bottom:1.5rem}
+.hero-cta{
+  background:linear-gradient(135deg,var(--orange),#ff4500);
+  color:#fff;border:none;padding:14px 32px;border-radius:99px;
+  font-weight:700;font-size:1rem;cursor:pointer;transition:.2s;
+  box-shadow:0 6px 20px rgba(255,107,53,.35)
+}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,107,53,.45)}
+.hero-stats{display:flex;gap:2rem;margin-top:2rem;flex-wrap:wrap}
+.hero-stat .num{font-size:1.5rem;font-weight:800;display:block}
+.hero-stat .lbl{font-size:.75rem;opacity:.6}
+
+/* Countdown */
+.countdown-wrap{
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);
+  border-radius:16px;padding:1.25rem 1.5rem;max-width:340px;margin-top:2rem
+}
+.countdown-label{font-size:.72rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;opacity:.6;margin-bottom:.5rem}
+.countdown-boxes{display:flex;gap:8px;align-items:center}
+.cd-box{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  border-radius:10px;padding:8px 14px;text-align:center;min-width:52px
+}
+.cd-box .cd-num{font-size:1.6rem;font-weight:800;line-height:1;display:block}
+.cd-box .cd-unit{font-size:.62rem;opacity:.55;margin-top:2px}
+.cd-sep{font-size:1.4rem;font-weight:800;opacity:.5}
+
+/* Floating card kanan hero */
+.hero-card{
+  background:rgba(255,255,255,.07);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.15);border-radius:20px;
+  padding:1.5rem;position:relative;z-index:1
+}
+.hero-card-img{
+  width:100%;height:200px;object-fit:cover;border-radius:12px;
+  background:linear-gradient(135deg,rgba(29,205,254,.3),rgba(42,137,210,.3));
+  display:flex;align-items:center;justify-content:center;font-size:3.5rem;
+  margin-bottom:1rem
+}
+.hero-card-title{font-weight:700;font-size:1rem;margin-bottom:.5rem}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:.7rem;font-weight:600;
+  padding:3px 10px;border-radius:99px;margin:2px}
+.pill-orange{background:rgba(255,107,53,.18);color:#ff6b35}
+.pill-blue{background:rgba(29,205,254,.18);color:var(--brand)}
+.pill-green{background:rgba(22,163,74,.18);color:var(--green)}
+.pill-gold{background:rgba(245,158,11,.18);color:var(--gold)}
+
+/* ── SECTION ── */
+.section{padding:3rem 0}
+.section-header{text-align:center;margin-bottom:2.5rem}
+.section-eyebrow{
+  display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--brand-2);margin-bottom:.5rem
+}
+.section-title{font-size:1.75rem;font-weight:800;letter-spacing:-.3px;margin-bottom:.5rem}
+.section-sub{color:#64748b;font-size:.9rem;max-width:520px;margin:0 auto}
+
+/* ── BUNDLE CARDS ── */
+.bundle-card{
+  background:#fff;border-radius:20px;border:1.5px solid var(--gray-200);
+  overflow:hidden;transition:.3s;cursor:pointer;height:100%
+}
+.bundle-card:hover{border-color:var(--brand);box-shadow:0 12px 36px rgba(29,205,254,.15);transform:translateY(-4px)}
+.bundle-thumb{
+  height:180px;display:flex;align-items:center;justify-content:center;
+  font-size:3rem;position:relative;overflow:hidden
+}
+.bundle-thumb-blue{background:linear-gradient(135deg,#0a1628,var(--brand-2))}
+.bundle-thumb-orange{background:linear-gradient(135deg,#7c2d12,var(--orange))}
+.bundle-thumb-green{background:linear-gradient(135deg,#052e16,var(--green))}
+.bundle-thumb-purple{background:linear-gradient(135deg,#2e1065,#7c3aed)}
+.bundle-card-body{padding:1.25rem}
+.bundle-card-title{font-weight:800;font-size:1rem;margin-bottom:.4rem;line-height:1.3}
+.bundle-card-desc{font-size:.8rem;color:#64748b;line-height:1.6;margin-bottom:.75rem}
+.bundle-price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bundle-price{font-size:1.3rem;font-weight:900;color:var(--orange)}
+.bundle-price-ori{font-size:.8rem;color:#94a3b8;text-decoration:line-through}
+.bundle-discount{background:#fef2f2;color:#dc2626;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:6px}
+.bundle-includes{margin-top:.75rem;border-top:1px solid var(--gray-100);padding-top:.75rem}
+.bundle-includes li{font-size:.78rem;color:#475569;display:flex;align-items:center;gap:6px;padding:2px 0}
+.bundle-includes i{color:var(--green);font-size:.85rem}
+.badge-hot{
+  position:absolute;top:10px;left:10px;background:var(--orange);color:#fff;
+  font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:99px;text-transform:uppercase
+}
+.badge-new{
+  position:absolute;top:10px;left:10px;background:var(--brand-2);color:#fff;
+  font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:99px;text-transform:uppercase
+}
+
+/* ── FEATURES ── */
+.feature-icon{
+  width:52px;height:52px;border-radius:14px;display:flex;align-items:center;
+  justify-content:center;font-size:1.4rem;margin-bottom:1rem
+}
+.feature-icon.blue{background:rgba(29,205,254,.12);color:var(--brand-2)}
+.feature-icon.orange{background:var(--orange-light);color:var(--orange)}
+.feature-icon.green{background:var(--green-light);color:var(--green)}
+.feature-icon.gold{background:#fef3c7;color:var(--gold)}
+
+/* ── WHY SECTION ── */
+.why-card{
+  background:#fff;border:1px solid var(--gray-200);border-radius:16px;
+  padding:1.25rem;display:flex;gap:1rem;align-items:flex-start;height:100%
+}
+
+/* ── TESTIMONIALS ── */
+.testi-card{
+  background:#fff;border:1px solid var(--gray-200);border-radius:16px;padding:1.25rem;height:100%
+}
+.testi-quote{font-size:1.8rem;color:var(--brand);font-family: 'Plus Jakarta Sans', sans-serif;;line-height:1;margin-bottom:.25rem}
+.testi-text{font-size:.85rem;color:#475569;line-height:1.65;font-style:italic;margin-bottom:.75rem}
+.testi-stars{color:var(--gold);font-size:.85rem;margin-bottom:.5rem}
+.testi-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--brand-2),var(--brand));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.85rem;flex-shrink:0}
+
+/* ── BTN ── */
+.btn-brand{
+  background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;
+  border:none;border-radius:99px;padding:11px 28px;font-weight:700;font-size:.9rem;cursor:pointer;transition:.2s
+}
+.btn-brand:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(42,137,210,.3);color:#fff}
+.btn-orange{
+  background:linear-gradient(135deg,var(--orange),#ff4500);color:#fff;border:none;
+  border-radius:99px;padding:13px 32px;font-weight:700;font-size:1rem;cursor:pointer;transition:.2s;
+  width:100%;box-shadow:0 4px 16px rgba(255,107,53,.3)
+}
+.btn-orange:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,107,53,.4)}
+.btn-outline-brand{
+  background:#fff;color:var(--brand-2);border:1.5px solid var(--brand-2);
+  border-radius:99px;padding:10px 26px;font-weight:600;font-size:.85rem;cursor:pointer;transition:.2s
+}
+.btn-outline-brand:hover{background:var(--brand-2);color:#fff}
+
+/* ── DETAIL PAGE ── */
+.detail-hero{
+  background:linear-gradient(135deg,#0a1628,#1a3a5c);color:#fff;padding:2.5rem 0 3rem
+}
+.detail-hero-title{font-size:1.8rem;font-weight:800;letter-spacing:-.3px;margin-bottom:.75rem}
+.detail-back{
+  display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.65);
+  font-size:.82rem;cursor:pointer;margin-bottom:1rem;transition:.2s;background:none;border:none
+}
+.detail-back:hover{color:#fff}
+.detail-buy-box{
+  background:#fff;border-radius:20px;padding:1.5rem;position:sticky;top:90px;
+  box-shadow:0 8px 32px rgba(0,0,0,.12)
+}
+.detail-price{font-size:1.9rem;font-weight:900;color:var(--orange)}
+.detail-price-ori{font-size:.9rem;color:#94a3b8;text-decoration:line-through;margin-left:6px}
+.detail-disc-badge{background:#fef2f2;color:#dc2626;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:6px;margin-left:4px}
+.training-item-card{
+  background:#fff;border:1.5px solid var(--gray-200);border-radius:14px;
+  padding:1rem 1.25rem;margin-bottom:.75rem;display:flex;align-items:center;gap:1rem
+}
+.training-item-icon{
+  width:44px;height:44px;border-radius:12px;display:flex;align-items:center;
+  justify-content:center;font-size:1.3rem;flex-shrink:0
+}
+.detail-section{background:#fff;border:1px solid var(--gray-200);border-radius:16px;padding:1.5rem;margin-bottom:1.25rem}
+.detail-section-title{font-weight:700;font-size:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:8px;
+  padding-bottom:.75rem;border-bottom:1px solid var(--gray-100)}
+.detail-section-icon{width:30px;height:30px;border-radius:8px;background:rgba(42,137,210,.1);color:var(--brand-2);
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0}
+.check-list li{display:flex;align-items:flex-start;gap:8px;font-size:.875rem;color:#475569;padding:5px 0}
+.check-list i{color:var(--green);margin-top:2px;flex-shrink:0}
+
+/* ── CHECKOUT ── */
+.checkout-section{background:#fff;border:1px solid var(--gray-200);border-radius:16px;padding:1.5rem;margin-bottom:1rem}
+.checkout-title{font-weight:700;font-size:.95rem;color:var(--gray-900);margin-bottom:1.25rem;
+  padding-bottom:.75rem;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:8px}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--brand-2);color:#fff;
+  font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.form-control-custom{width:100%;padding:10px 14px;border:1.5px solid var(--gray-200);
+  border-radius:10px;font-size:.875rem;transition:.2s;font-family: 'Plus Jakarta Sans', sans-serif;}
+.form-control-custom:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(42,137,210,.12)}
+.form-label-custom{font-weight:600;font-size:.82rem;color:var(--gray-700);margin-bottom:5px;display:block}
+.payment-opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--gray-200);
+  border-radius:10px;cursor:pointer;transition:.2s;margin-bottom:8px}
+.payment-opt:hover,.payment-opt.selected{border-color:var(--brand-2);background:rgba(42,137,210,.05)}
+.payment-opt input{accent-color:var(--brand-2)}
+.payment-logo{width:48px;height:28px;background:var(--gray-100);border-radius:6px;display:flex;align-items:center;
+  justify-content:center;font-size:.6rem;font-weight:700;color:#64748b;flex-shrink:0}
+.summary-card{background:#fff;border:1px solid var(--gray-200);border-radius:16px;padding:1.5rem;
+  position:sticky;top:90px;box-shadow:0 4px 16px rgba(0,0,0,.07)}
+.summary-row{display:flex;justify-content:space-between;font-size:.875rem;padding:5px 0}
+.summary-row .label{color:#64748b}
+.summary-total{display:flex;justify-content:space-between;font-weight:700;font-size:1rem;
+  padding-top:10px;border-top:1px solid var(--gray-200);margin-top:5px}
+.summary-total .value{color:var(--orange);font-size:1.2rem;font-weight:800}
+.order-preview{display:flex;gap:12px;align-items:center;background:var(--gray-50);
+  border:1px solid var(--gray-200);border-radius:10px;padding:12px;margin-bottom:1rem}
+
+/* ── SUCCESS ── */
+.success-wrap{max-width:560px;margin:0 auto;padding:3rem 0}
+.success-icon{width:80px;height:80px;border-radius:50%;background:var(--green-light);
+  display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1.5rem}
+.invoice-box{background:#fff;border-radius:20px;border:1px solid var(--gray-200);overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.1)}
+.invoice-header{background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;padding:1.5rem 2rem}
+.invoice-body{padding:2rem}
+.invoice-row{display:flex;justify-content:space-between;font-size:.875rem;padding:8px 0;border-bottom:1px solid var(--gray-100)}
+.invoice-row:last-child{border:none}
+.invoice-total{background:rgba(42,137,210,.06);border:1px solid rgba(42,137,210,.2);
+  border-radius:12px;padding:1rem;text-align:center;margin:1rem 0}
+
+/* ── FOOTER ── */
+.footer{background:#0a1628;color:#fff;padding:3rem 0 1.5rem}
+.footer-brand{font-weight:900;font-size:1.25rem;margin-bottom:.5rem}
+.footer-brand span{color:var(--brand)}
+.footer-link{display:block;font-size:.82rem;color:rgba(255,255,255,.5);margin-bottom:5px;cursor:pointer;transition:.2s;text-decoration:none}
+.footer-link:hover{color:#fff}
+.footer-heading{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.4;margin-bottom:.75rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.25rem;margin-top:2rem;font-size:.75rem;opacity:.35}
+
+/* ── MISC ── */
+.promo-ribbon{background:linear-gradient(90deg,var(--orange),#ff4500);padding:10px 0;text-align:center;color:#fff;font-size:.82rem;font-weight:600}
+.promo-ribbon .ribbon-text{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.section-alt{background:#fff}
+.divider{height:1px;background:var(--gray-200);margin:2rem 0}
+.tag-include{display:inline-flex;align-items:center;gap:5px;background:var(--gray-100);color:var(--gray-700);
+  font-size:.72rem;font-weight:500;padding:4px 10px;border-radius:99px;margin:3px}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     PAGE 1 — PROMO LANDING
+══════════════════════════════════════════ -->
+<div id="page-landing" class="page active">
+
+  <!-- Ribbon -->
+  <div class="promo-ribbon">
+    <div class="container">
+      <div class="ribbon-text">
+        <i class="bi bi-lightning-charge-fill"></i>
+        Flash Sale Edu Wisata — Daftar Sebelum Kuota Habis!
+        <span style="background:rgba(255,255,255,.2);border-radius:99px;padding:2px 12px;">Hemat hingga 45%</span>
+        <i class="bi bi-fire"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="topnav">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a class="brand" href="#">
+        <img src="./logo.png" alt="SupportYou" style="width:150px;filter:brightness(0) invert(1);">
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <a href="#bundles" class="nav-cart-btn" style="text-decoration:none">Lihat Program</a>
+        <button class="nav-cart-btn" onclick="goToCheckout()">
+          <i class="bi bi-cart3"></i> Checkout
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container" style="position:relative;z-index:1">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <div class="hero-badge"><i class="bi bi-geo-alt-fill"></i> Bandung, Jawa Barat</div>
+          <h1 class="hero-title">
+            Belajar Intensif,<br>
+            <span class="accent">Wisata Explore</span><br>
+            Kota Bandung
+          </h1>
+          <p class="hero-sub">Program pelatihan offline eksklusif dengan fasilitas lengkap — ruang training, penginapan, dan wisata Bandung dalam 1 paket terjangkau. Khusus peserta luar kota.</p>
+          <button class="hero-cta" onclick="scrollToBundles()">
+            <i class="bi bi-rocket-takeoff me-2"></i>Pilih Paket Sekarang
+          </button>
+          <div class="hero-stats">
+            <div class="hero-stat"><span class="num">500+</span><span class="lbl">Alumni</span></div>
+            <div class="hero-stat"><span class="num">12</span><span class="lbl">Program Aktif</span></div>
+            <div class="hero-stat"><span class="num">4.9★</span><span class="lbl">Rating</span></div>
+            <div class="hero-stat"><span class="num">BNSP</span><span class="lbl">Sertifikasi</span></div>
+          </div>
+          <div class="countdown-wrap">
+            <div class="countdown-label"><i class="bi bi-clock me-1"></i>Promo berakhir dalam</div>
+            <div class="countdown-boxes">
+              <div class="cd-box"><span class="cd-num" id="cd-d">03</span><div class="cd-unit">Hari</div></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-box"><span class="cd-num" id="cd-h">14</span><div class="cd-unit">Jam</div></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-box"><span class="cd-num" id="cd-m">27</span><div class="cd-unit">Menit</div></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-box"><span class="cd-num" id="cd-s">45</span><div class="cd-unit">Detik</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 d-none d-lg-block">
+          <div class="hero-card">
+            <div class="hero-card-img">🏔️</div>
+            <div class="hero-card-title">Paket Unggulan — Data Science + Wisata</div>
+            <div class="mb-2">
+              <span class="pill pill-blue"><i class="bi bi-laptop me-1"></i>Data Science</span>
+              <span class="pill pill-green"><i class="bi bi-building me-1"></i>Hotel Bintang 3</span>
+              <span class="pill pill-orange"><i class="bi bi-map me-1"></i>Wisata Bandung</span>
+              <span class="pill pill-gold"><i class="bi bi-award me-1"></i>BNSP</span>
+            </div>
+            <div style="border-top:1px solid rgba(255,255,255,.15);margin-top:.75rem;padding-top:.75rem;display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-size:.72rem;opacity:.55;text-decoration:line-through">Rp 8.500.000</div>
+                <div style="font-size:1.4rem;font-weight:900;color:#ffe066">Rp 4.999.000</div>
+              </div>
+              <button class="btn-brand" onclick="goToDetail('data-science')">Lihat Detail</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Strip -->
+  <div style="background:#fff;border-bottom:1px solid var(--gray-200);padding:1.25rem 0">
+    <div class="container">
+      <div class="row g-3 text-center">
+        <div class="col-6 col-md-3">
+          <div class="d-flex align-items-center gap-2 justify-content-center" style="font-size:.82rem;font-weight:600">
+            <i class="bi bi-building-check" style="color:var(--brand-2);font-size:1.1rem"></i> Ruang Pelatihan AC
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="d-flex align-items-center gap-2 justify-content-center" style="font-size:.82rem;font-weight:600">
+            <i class="bi bi-house-heart" style="color:var(--orange);font-size:1.1rem"></i> Penginapan Termasuk
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="d-flex align-items-center gap-2 justify-content-center" style="font-size:.82rem;font-weight:600">
+            <i class="bi bi-camera" style="color:var(--green);font-size:1.1rem"></i> Wisata Explore Bandung
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="d-flex align-items-center gap-2 justify-content-center" style="font-size:.82rem;font-weight:600">
+            <i class="bi bi-award" style="color:var(--gold);font-size:1.1rem"></i> Sertifikat BNSP / Internal
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bundle Cards -->
+  <section class="section" id="bundles">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">🎁 Paket Bundle Eksklusif</span>
+        <h2 class="section-title">Pilih Program Edu Wisata</h2>
+        <p class="section-sub">Semua paket sudah termasuk pelatihan, penginapan, konsumsi, dan wisata explore Bandung</p>
+      </div>
+      <div class="row g-3" id="bundle-list">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Section -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">⭐ Keunggulan Program</span>
+        <h2 class="section-title">Kenapa Pilih Edu Wisata?</h2>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="feature-icon blue"><i class="bi bi-people-fill"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:.9rem;margin-bottom:4px">Trainer Berpengalaman</div>
+              <div style="font-size:.8rem;color:#64748b;line-height:1.6">Instruktur aktif dari industri dengan sertifikasi nasional</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="feature-icon orange"><i class="bi bi-house-door-fill"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:.9rem;margin-bottom:4px">Paket All Inclusive</div>
+              <div style="font-size:.8rem;color:#64748b;line-height:1.6">Penginapan, makan, transport wisata sudah termasuk</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="feature-icon green"><i class="bi bi-award-fill"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:.9rem;margin-bottom:4px">Sertifikasi Resmi</div>
+              <div style="font-size:.8rem;color:#64748b;line-height:1.6">Program sertifikasi internal dan BNSP yang diakui industri</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="feature-icon gold"><i class="bi bi-camera2"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:.9rem;margin-bottom:4px">Wisata Bandung</div>
+              <div style="font-size:.8rem;color:#64748b;line-height:1.6">Explore Dago, Lembang, Braga, dan destinasi wisata pilihan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">💬 Kata Alumni</span>
+        <h2 class="section-title">Cerita Sukses Peserta</h2>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="testi-card">
+            <div class="testi-quote">"</div>
+            <p class="testi-text">Pelatihan Data Science-nya keren banget, ditambah bisa keliling Bandung. Worth it banget bayar segitu!</p>
+            <div class="testi-stars">★★★★★</div>
+            <div class="d-flex align-items-center gap-2">
+              <div class="testi-avatar">AR</div>
+              <div><div style="font-weight:700;font-size:.85rem">Ahmad Rizki</div><div style="font-size:.72rem;color:#64748b">Peserta dari Surabaya</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testi-card">
+            <div class="testi-quote">"</div>
+            <p class="testi-text">Sertifikat BNSP-nya langsung saya pakai untuk melamar kerja. Dapat kerja dalam 2 bulan setelah pelatihan!</p>
+            <div class="testi-stars">★★★★★</div>
+            <div class="d-flex align-items-center gap-2">
+              <div class="testi-avatar">DS</div>
+              <div><div style="font-weight:700;font-size:.85rem">Dewi Sartika</div><div style="font-size:.72rem;color:#64748b">Peserta dari Medan</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testi-card">
+            <div class="testi-quote">"</div>
+            <p class="testi-text">Fasilitas penginapannya nyaman, makanannya enak, materinya praktis. Cocok banget buat yang dari luar kota.</p>
+            <div class="testi-stars">★★★★★</div>
+            <div class="d-flex align-items-center gap-2">
+              <div class="testi-avatar">BW</div>
+              <div><div style="font-weight:700;font-size:.85rem">Budi Wijaya</div><div style="font-size:.72rem;color:#64748b">Peserta dari Makassar</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section style="background:linear-gradient(135deg,#0a1628,var(--brand-2));padding:3rem 0;color:#fff">
+    <div class="container text-center">
+      <h2 style="font-size:1.75rem;font-weight:800;margin-bottom:.75rem">Siap Belajar Sambil Wisata?</h2>
+      <p style="opacity:.75;margin-bottom:1.5rem">Kuota terbatas! Daftar sekarang dan dapatkan early bird discount</p>
+      <button class="hero-cta" onclick="scrollToBundles()">
+        <i class="bi bi-rocket-takeoff me-2"></i>Daftar Sekarang
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <img src="./logo.png" alt="SupportYou" style="width:150px;filter:brightness(0) invert(1);">
+          </div>
+          <p style="font-size:.82rem;opacity:.5;line-height:1.7;margin-top:.5rem">Platform pelatihan & wisata terpadu untuk peserta luar kota Bandung.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="footer-heading">Program</div>
+          <a class="footer-link">Data Science</a>
+          <a class="footer-link">Digital Marketing</a>
+          <a class="footer-link">UI/UX Design</a>
+          <a class="footer-link">Leadership</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="footer-heading">Informasi</div>
+          <a class="footer-link">Tentang Kami</a>
+          <a class="footer-link">Cara Daftar</a>
+          <a class="footer-link">FAQ</a>
+          <a class="footer-link">Kontak</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="footer-heading">Kontak</div>
+          <a class="footer-link"><i class="bi bi-whatsapp me-1"></i>WhatsApp</a>
+          <a class="footer-link"><i class="bi bi-instagram me-1"></i>Instagram</a>
+          <a class="footer-link"><i class="bi bi-envelope me-1"></i>Email</a>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2">
+        <span>© 2025 SupportYou Edu Wisata. All rights reserved.</span>
+        <span>Made with ❤ in Bandung</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 2 — BUNDLE DETAIL
+══════════════════════════════════════════ -->
+<div id="page-detail" class="page">
+
+  <!-- Navbar -->
+  <nav class="topnav">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a class="brand" href="#"><img src="./logo.png" alt="SupportYou" style="width:150px;filter:brightness(0) invert(1);"></a>
+      <button class="btn-outline-brand" onclick="goBack()"><i class="bi bi-arrow-left me-1"></i>Kembali</button>
+    </div>
+  </nav>
+
+  <!-- Detail Hero -->
+  <div class="detail-hero">
+    <div class="container">
+      <button class="detail-back" onclick="goBack()"><i class="bi bi-arrow-left"></i> Semua Program</button>
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-8">
+          <div class="d-flex gap-2 flex-wrap mb-2" id="detail-pills"></div>
+          <h1 class="detail-hero-title" id="detail-title">Paket Edu Wisata</h1>
+          <p style="opacity:.75;font-size:.9rem;line-height:1.7;margin-bottom:1rem" id="detail-desc"></p>
+          <div class="d-flex align-items-center gap-3 flex-wrap" style="font-size:.82rem;opacity:.7">
+            <span><i class="bi bi-calendar3 me-1"></i><span id="detail-duration"></span></span>
+            <span><i class="bi bi-people me-1"></i><span id="detail-pax">Maks 20 peserta</span></span>
+            <span><i class="bi bi-geo-alt me-1"></i>Bandung, Jawa Barat</span>
+          </div>
+          <div style="color:#fbbf24;font-size:.9rem;letter-spacing:2px;margin-top:.75rem">★★★★★ <span style="color:rgba(255,255,255,.6);font-size:.8rem">(48 ulasan)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Body -->
+  <div class="container py-4">
+    <div class="row g-4">
+      <div class="col-lg-8">
+
+        <!-- Pelatihan yang termasuk -->
+        <div class="detail-section">
+          <div class="detail-section-title">
+            <div class="detail-section-icon"><i class="bi bi-journal-bookmark-fill"></i></div>
+            Pelatihan dalam Paket
+          </div>
+          <div id="detail-trainings"></div>
+        </div>
+
+        <!-- Fasilitas -->
+        <div class="detail-section">
+          <div class="detail-section-title">
+            <div class="detail-section-icon"><i class="bi bi-star-fill"></i></div>
+            Fasilitas yang Didapat
+          </div>
+          <div class="row g-2">
+            <div class="col-md-6"><ul class="check-list list-unstyled mb-0" id="detail-facilities-1"></ul></div>
+            <div class="col-md-6"><ul class="check-list list-unstyled mb-0" id="detail-facilities-2"></ul></div>
+          </div>
+        </div>
+
+        <!-- Jadwal Wisata -->
+        <div class="detail-section">
+          <div class="detail-section-title">
+            <div class="detail-section-icon"><i class="bi bi-camera-fill"></i></div>
+            Itinerari Wisata Explore Bandung
+          </div>
+          <div id="detail-itinerary"></div>
+        </div>
+
+        <!-- Sertifikasi -->
+        <div class="detail-section">
+          <div class="detail-section-title">
+            <div class="detail-section-icon"><i class="bi bi-award-fill"></i></div>
+            Program Sertifikasi
+          </div>
+          <div id="detail-cert"></div>
+        </div>
+
+        <!-- Testimoni -->
+        <div class="detail-section">
+          <div class="detail-section-title">
+            <div class="detail-section-icon"><i class="bi bi-chat-quote-fill"></i></div>
+            Ulasan Peserta
+          </div>
+          <div id="detail-reviews"></div>
+        </div>
+
+      </div>
+      <div class="col-lg-4">
+        <div class="detail-buy-box">
+          <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--orange);letter-spacing:.04em;margin-bottom:4px">⚡ Harga Promo Terbatas</div>
+          <div style="margin-bottom:.25rem">
+            <span class="detail-price" id="detail-price-main">Rp 0</span>
+            <span class="detail-price-ori" id="detail-price-ori">Rp 0</span>
+            <span class="detail-disc-badge" id="detail-disc-badge">-0%</span>
+          </div>
+          <div style="font-size:.75rem;color:#94a3b8;margin-bottom:1.25rem">
+            <i class="bi bi-people me-1"></i><span id="detail-sisa">15</span> kursi tersisa
+          </div>
+
+          <!-- Pilih Batch Tanggal -->
+          <div style="margin-bottom:1rem">
+            <div class="form-label-custom">Pilih Tanggal Batch</div>
+            <div id="batch-options"></div>
+          </div>
+
+          <div id="selected-batch-info" style="display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 12px;font-size:.8rem;color:#166534;margin-bottom:.75rem">
+            <i class="bi bi-check-circle-fill me-1"></i><span id="selected-batch-text">—</span>
+          </div>
+
+          <button class="btn-orange" onclick="goToCheckout()">
+            <i class="bi bi-cart-plus me-2"></i>Pesan Sekarang
+          </button>
+          <div style="text-align:center;font-size:.72rem;color:#94a3b8;margin-top:.75rem">
+            <i class="bi bi-shield-check me-1"></i>Garansi pengembalian dana 7 hari
+          </div>
+          <div style="border-top:1px solid var(--gray-100);margin-top:1rem;padding-top:1rem">
+            <div style="font-size:.75rem;font-weight:700;color:var(--gray-700);margin-bottom:.5rem">Paket termasuk:</div>
+            <div class="d-flex flex-wrap" id="buy-box-tags"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 3 — CHECKOUT
+══════════════════════════════════════════ -->
+<div id="page-checkout" class="page">
+
+  <!-- Navbar -->
+  <nav class="topnav">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a class="brand" href="#"><img src="./logo.png" alt="SupportYou" style="width:150px;filter:brightness(0) invert(1);"></a>
+      <button class="btn-outline-brand" onclick="showPage('page-detail')"><i class="bi bi-arrow-left me-1"></i>Kembali</button>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <h4 style="font-weight:800;margin-bottom:.25rem">Checkout</h4>
+    <p style="color:#64748b;font-size:.85rem;margin-bottom:1.5rem">Lengkapi data untuk konfirmasi pemesanan</p>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+
+        <!-- Step 1: Paket -->
+        <div class="checkout-section">
+          <div class="checkout-title"><div class="step-num">1</div> Paket Dipilih</div>
+          <div class="order-preview">
+            <div style="width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--brand-2),var(--brand));display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0">🏔️</div>
+            <div class="flex-grow-1">
+              <div style="font-weight:700;font-size:.9rem" id="co-bundle-title">Paket Edu Wisata</div>
+              <div style="font-size:.75rem;color:#64748b;margin-top:3px" id="co-bundle-trainings">—</div>
+              <div style="margin-top:6px" id="co-batch-tag"></div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div style="font-weight:800;font-size:.95rem;color:var(--orange)" id="co-price">—</div>
+              <div style="font-size:.7rem;color:#94a3b8;text-decoration:line-through" id="co-price-ori">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Data Diri -->
+        <div class="checkout-section">
+          <div class="checkout-title"><div class="step-num">2</div> Data Peserta</div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label-custom">Nama Lengkap *</label>
+              <input type="text" class="form-control-custom" id="co-name" placeholder="Sesuai KTP">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-custom">Email *</label>
+              <input type="email" class="form-control-custom" id="co-email" placeholder="email@contoh.com">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-custom">No. WhatsApp *</label>
+              <input type="text" class="form-control-custom" id="co-phone" placeholder="+62 8xx-xxxx-xxxx">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-custom">Kota Asal *</label>
+              <input type="text" class="form-control-custom" id="co-city" placeholder="Contoh: Surabaya">
+            </div>
+            <div class="col-12">
+              <label class="form-label-custom">Nama di Sertifikat</label>
+              <input type="text" class="form-control-custom" id="co-cert-name" placeholder="Nama yang tertera di sertifikat">
+            </div>
+            <div class="col-12">
+              <label class="form-label-custom">Kebutuhan Khusus / Catatan</label>
+              <textarea class="form-control-custom" rows="2" placeholder="Alergi makanan, kebutuhan khusus, dll."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Pembayaran -->
+        <div class="checkout-section">
+          <div class="checkout-title"><div class="step-num">3</div> Metode Pembayaran</div>
+          <div id="payment-options">
+            <div class="payment-opt selected" onclick="selectPayment(this,'bca')">
+              <input type="radio" name="payment" checked>
+              <div class="payment-logo">BCA</div>
+              <div><div style="font-weight:600;font-size:.85rem">Transfer BCA</div><div style="font-size:.72rem;color:#64748b">Virtual Account BCA</div></div>
+            </div>
+            <div class="payment-opt" onclick="selectPayment(this,'mandiri')">
+              <input type="radio" name="payment">
+              <div class="payment-logo">MDR</div>
+              <div><div style="font-weight:600;font-size:.85rem">Transfer Mandiri</div><div style="font-size:.72rem;color:#64748b">Virtual Account Mandiri</div></div>
+            </div>
+            <div class="payment-opt" onclick="selectPayment(this,'gopay')">
+              <input type="radio" name="payment">
+              <div class="payment-logo">GPY</div>
+              <div><div style="font-weight:600;font-size:.85rem">GoPay</div><div style="font-size:.72rem;color:#64748b">Bayar via GoPay</div></div>
+            </div>
+            <div class="payment-opt" onclick="selectPayment(this,'qris')">
+              <input type="radio" name="payment">
+              <div class="payment-logo">QRIS</div>
+              <div><div style="font-weight:600;font-size:.85rem">QRIS</div><div style="font-size:.72rem;color:#64748b">Scan QR Code</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Voucher -->
+        <div class="checkout-section">
+          <div class="checkout-title"><div class="step-num">4</div> Kode Voucher <span style="font-size:.72rem;font-weight:400;color:#94a3b8;margin-left:4px">(opsional)</span></div>
+          <div class="d-flex gap-2">
+            <input type="text" class="form-control-custom flex-grow-1" id="voucher-input" placeholder="Masukkan kode voucher, cth: EDUWISATA20">
+            <button style="background:rgba(42,137,210,.1);color:var(--brand-2);border:1.5px solid rgba(42,137,210,.25);border-radius:10px;padding:10px 18px;font-weight:600;font-size:.82rem;cursor:pointer;white-space:nowrap" onclick="applyVoucher()">Terapkan</button>
+          </div>
+          <div id="voucher-result" style="margin-top:8px"></div>
+        </div>
+
+      </div>
+
+      <!-- Summary -->
+      <div class="col-lg-5">
+        <div class="summary-card">
+          <div style="font-weight:700;font-size:1rem;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid var(--gray-100)">Ringkasan Pembayaran</div>
+          <div class="summary-row"><span class="label">Harga paket</span><span id="co-sum-ori" style="text-decoration:line-through;color:#94a3b8">—</span></div>
+          <div class="summary-row"><span class="label">Diskon promo</span><span style="color:#dc2626" id="co-sum-disc">—</span></div>
+          <div class="summary-row" id="co-sum-voucher-row" style="display:none"><span class="label">Voucher</span><span style="color:#dc2626" id="co-sum-voucher">-Rp 0</span></div>
+          <div class="summary-row"><span class="label">Biaya admin</span><span>Gratis</span></div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span class="value" id="co-sum-total">—</span>
+          </div>
+          <div style="margin-top:1rem;background:rgba(42,137,210,.06);border:1px solid rgba(42,137,210,.2);border-radius:10px;padding:10px 12px;font-size:.75rem;color:var(--brand-2)">
+            <i class="bi bi-shield-lock me-1"></i>Pembayaran aman & terenkripsi SSL
+          </div>
+          <button class="btn-orange mt-3" onclick="processPayment()">
+            <i class="bi bi-lock me-2"></i>Bayar Sekarang <span id="co-btn-price"></span>
+          </button>
+          <p style="text-align:center;font-size:.72rem;color:#94a3b8;margin-top:8px">
+            Dengan melanjutkan, kamu menyetujui <u>Syarat & Ketentuan</u> kami
+          </p>
+
+          <!-- Recap paket -->
+          <div style="border-top:1px solid var(--gray-100);margin-top:1rem;padding-top:1rem">
+            <div style="font-size:.72rem;font-weight:700;color:var(--gray-700);margin-bottom:6px"><i class="bi bi-calendar-check me-1" style="color:var(--brand-2)"></i>Batch dipilih</div>
+            <div style="font-size:.8rem;color:#475569" id="co-batch-recap">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 4 — SUKSES / INVOICE
+══════════════════════════════════════════ -->
+<div id="page-success" class="page">
+  <nav class="topnav">
+    <div class="container">
+      <a class="brand" href="#"><img src="./logo.png" alt="SupportYou" style="width:150px;filter:brightness(0) invert(1);"></a>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <div class="success-wrap">
+      <div class="text-center mb-4">
+        <div class="success-icon">✅</div>
+        <h2 style="font-weight:800;font-size:1.5rem">Pembayaran Berhasil!</h2>
+        <p style="color:#64748b">Invoice dikirim ke email kamu. Tim kami akan segera menghubungi via WhatsApp.</p>
+      </div>
+
+      <div class="invoice-box">
+        <div class="invoice-header">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div>
+              <div style="font-weight:900;font-size:1.25rem">SupportYou</div>
+              <div style="font-size:.75rem;opacity:.65;margin-top:2px" id="inv-num">INV-EDW-20250001</div>
+            </div>
+            <div style="text-align:right">
+              <div style="background:rgba(255,255,255,.15);border-radius:99px;padding:4px 14px;font-size:.72rem;font-weight:700">✓ LUNAS</div>
+              <div style="font-size:.72rem;opacity:.6;margin-top:4px" id="inv-date">—</div>
+            </div>
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,.15);margin-top:1rem;padding-top:1rem;text-align:center">
+            <div style="font-size:.75rem;opacity:.6">Total Dibayar</div>
+            <div style="font-size:2rem;font-weight:900" id="inv-total">—</div>
+          </div>
+        </div>
+        <div class="invoice-body">
+          <div class="invoice-total">
+            <div style="font-size:.75rem;color:var(--brand-2);margin-bottom:3px">Paket yang Dipesan</div>
+            <div style="font-weight:700;font-size:1rem" id="inv-bundle">—</div>
+            <div style="font-size:.78rem;color:#64748b;margin-top:3px" id="inv-batch">—</div>
+          </div>
+          <div class="invoice-row"><span style="color:#64748b">Nama Peserta</span><span style="font-weight:600" id="inv-name">—</span></div>
+          <div class="invoice-row"><span style="color:#64748b">Email</span><span style="font-weight:600" id="inv-email">—</span></div>
+          <div class="invoice-row"><span style="color:#64748b">Kota Asal</span><span style="font-weight:600" id="inv-city">—</span></div>
+          <div class="invoice-row"><span style="color:#64748b">Metode Bayar</span><span style="font-weight:600" id="inv-payment">—</span></div>
+          <div class="invoice-row"><span style="color:#64748b">Tanggal Bayar</span><span style="font-weight:600" id="inv-date2">—</span></div>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-2">
+        <div class="col-4">
+          <div style="background:#fff;border:1px solid var(--gray-200);border-radius:14px;padding:1rem;text-align:center">
+            <div style="font-size:1.5rem;margin-bottom:6px">📧</div>
+            <div style="font-size:.75rem;font-weight:600">Cek Email</div>
+            <div style="font-size:.68rem;color:#64748b;margin-top:2px">Invoice & link akses</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div style="background:#fff;border:1px solid var(--gray-200);border-radius:14px;padding:1rem;text-align:center">
+            <div style="font-size:1.5rem;margin-bottom:6px">💬</div>
+            <div style="font-size:.75rem;font-weight:600">Grup WA</div>
+            <div style="font-size:.68rem;color:#64748b;margin-top:2px">Akan diundang tim kami</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div style="background:#fff;border:1px solid var(--gray-200);border-radius:14px;padding:1rem;text-align:center">
+            <div style="font-size:1.5rem;margin-bottom:6px">🎓</div>
+            <div style="font-size:.75rem;font-weight:600">Mulai Belajar</div>
+            <div style="font-size:.68rem;color:#64748b;margin-top:2px">Sesuai batch dipilih</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 justify-content-center mt-3 flex-wrap">
+        <button style="border:1px solid var(--gray-200);background:#fff;border-radius:99px;padding:10px 22px;font-weight:600;font-size:.85rem;cursor:pointer" onclick="window.print()">
+          <i class="bi bi-download me-1"></i>Download Invoice
+        </button>
+        <button style="border:1px solid var(--gray-200);background:#fff;border-radius:99px;padding:10px 22px;font-weight:600;font-size:.85rem;cursor:pointer">
+          <i class="bi bi-envelope me-1"></i>Kirim ke Email
+        </button>
+        <button class="btn-brand" onclick="showPage('page-landing')">
+          <i class="bi bi-house me-1"></i>Ke Beranda
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ SCRIPTS ══ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script>
+
+// ── DATA ──────────────────────────────────────────────────────────
+const bundles = [
+  {
+    id:'data-science',
+    title:'Paket Data Science Pro',
+    thumbClass:'bundle-thumb-blue',
+    thumbEmoji:'📊',
+    badge:'🔥 HOT',
+    badgeClass:'badge-hot',
+    desc:'Kuasai Data Science & Machine Learning dari dasar hingga deployment, dilengkapi wisata explore Bandung yang memorable.',
+    price:4999000,
+    oriPrice:8500000,
+    sisa:8,
+    discount:41,
+    duration:'5 Hari 4 Malam',
+    pills:['Data Science','Machine Learning','BNSP','5D4N'],
+    pillColors:['pill-blue','pill-blue','pill-gold','pill-orange'],
+    trainings:[
+      {icon:'📈',bg:'#dbeafe',title:'Data Science Fundamentals',desc:'Python, Pandas, NumPy, Visualisasi Data','dur':'2 Hari'},
+      {icon:'🤖',bg:'#ede9fe',title:'Machine Learning Terapan',desc:'Scikit-learn, Model Deployment, Case Study','dur':'2 Hari'},
+      {icon:'📋',bg:'#dcfce7',title:'Persiapan Sertifikasi BNSP',desc:'Simulasi Uji Kompetensi, Review Materi','dur':'1 Hari'},
+    ],
+    facilities:['Ruang pelatihan ber-AC & proyektor','Penginapan hotel bintang 3','Sarapan, makan siang, makan malam','WiFi high-speed','Modul & e-book materi'],
+    facilities2:['Sertifikat BNSP resmi','Wisata Dago Pakar & Lembang','Transport wisata PP','Coffee break & snack','Mentor support 30 hari'],
+    itinerary:[
+      {day:'Hari 1',act:'Check-in hotel → Orientasi program → Malam: Welcome dinner'},
+      {day:'Hari 2-3',act:'Pelatihan Data Science Fundamentals → Praktik hands-on'},
+      {day:'Hari 4',act:'Pelatihan ML Terapan → Sore: Wisata Dago Pakar & Lembang'},
+      {day:'Hari 5',act:'Persiapan BNSP → Wisata Braga & Alun-alun → Check-out'},
+    ],
+    cert:'Program ini mempersiapkan peserta untuk Sertifikasi BNSP Bidang Analitik Data. Sertifikat diakui oleh lebih dari 200 perusahaan mitra.',
+    batches:[
+      {id:'b1',label:'Batch 12 — 5–9 Juni 2025',date:'5 Jun 2025',sisa:8},
+      {id:'b2',label:'Batch 13 — 3–7 Juli 2025',date:'3 Jul 2025',sisa:15},
+      {id:'b3',label:'Batch 14 — 7–11 Agustus 2025',date:'7 Agu 2025',sisa:20},
+    ],
+    reviews:[
+      {name:'Ahmad R.',city:'Surabaya',text:'Materinya komprehensif, trainer profesional. Bonus wisatanya bikin refreshing!',stars:5},
+      {name:'Sari D.',city:'Medan',text:'BNSP-nya berhasil lolos, langsung dapat kerja 2 bulan setelah selesai.'},
+      {name:'Budi W.',city:'Makassar',text:'Penginapan nyaman, makanan enak. Paling suka sesi ML-nya.',stars:5},
+    ],
+    tags:['5 Hari Pelatihan','Penginapan','Makan 3x','Wisata','BNSP','Sertifikat']
+  },
+  {
+    id:'digital-marketing',
+    title:'Paket Digital Marketing Mastery',
+    thumbClass:'bundle-thumb-orange',
+    thumbEmoji:'📣',
+    badge:'⭐ POPULER',
+    badgeClass:'badge-hot',
+    desc:'Kuasai Google Ads, Meta Ads, dan strategi konten digital dengan studi kasus bisnis nyata sambil explore Kota Bandung.',
+    price:3999000,
+    oriPrice:6500000,
+    sisa:12,
+    discount:38,
+    duration:'4 Hari 3 Malam',
+    pills:['Google Ads','Meta Ads','Content Strategy','4D3N'],
+    pillColors:['pill-orange','pill-blue','pill-green','pill-orange'],
+    trainings:[
+      {icon:'🎯',bg:'#fef3c7',title:'Google Ads & SEO',desc:'Search, Display, YouTube Ads, Keyword Research','dur':'1.5 Hari'},
+      {icon:'📱',bg:'#fce7f3',title:'Meta Ads Mastery',desc:'Facebook, Instagram Ads, Audience Targeting, ROAS','dur':'1.5 Hari'},
+      {icon:'✍️',bg:'#dcfce7',title:'Content Strategy & Analytics',desc:'Copywriting, Analytics, Reporting Dashboard','dur':'1 Hari'},
+    ],
+    facilities:['Ruang pelatihan modern','Penginapan strategis di Bandung','Makan 3x sehari','Akses tools premium (trial)','Template iklan siap pakai'],
+    facilities2:['Sertifikat kelulusan','Wisata Kawah Putih Ciwidey','Transport wisata','Coffee break','Grup alumni eksklusif'],
+    itinerary:[
+      {day:'Hari 1',act:'Check-in → Orientasi → Google Ads fundamentals'},
+      {day:'Hari 2',act:'Google Ads lanjutan → Meta Ads dasar → Wisata Braga malam'},
+      {day:'Hari 3',act:'Meta Ads mastery → Content Strategy → Sore: Wisata Kawah Putih'},
+      {day:'Hari 4',act:'Analytics & Reporting → Presentasi project → Check-out'},
+    ],
+    cert:'Sertifikat Internal SupportYou yang diakui oleh mitra perusahaan digital agency dan startup.',
+    batches:[
+      {id:'b1',label:'Batch 8 — 12–15 Juni 2025',date:'12 Jun 2025',sisa:12},
+      {id:'b2',label:'Batch 9 — 10–13 Juli 2025',date:'10 Jul 2025',sisa:20},
+    ],
+    reviews:[
+      {name:'Rini M.',city:'Jakarta',text:'Langsung bisa apply ke bisnis sendiri. Pesanannya naik 3x setelah ikut!',stars:5},
+      {name:'Dika S.',city:'Yogyakarta',text:'Trainer-nya supportif banget, ada sesi 1-on-1 juga.',stars:5},
+    ],
+    tags:['4 Hari Pelatihan','Penginapan','Makan 3x','Wisata','Tools Premium','Sertifikat']
+  },
+  {
+    id:'uiux-design',
+    title:'Paket UI/UX Design Intensive',
+    thumbClass:'bundle-thumb-purple',
+    thumbEmoji:'🎨',
+    badge:'🆕 BARU',
+    badgeClass:'badge-new',
+    desc:'Dari wireframe ke prototype production-ready dengan Figma. Bangun portofolio kuat sambil menikmati keindahan Bandung.',
+    price:3499000,
+    oriPrice:5500000,
+    sisa:18,
+    discount:36,
+    duration:'4 Hari 3 Malam',
+    pills:['Figma','UI Design','UX Research','4D3N'],
+    pillColors:['pill-blue','pill-blue','pill-green','pill-orange'],
+    trainings:[
+      {icon:'🖌️',bg:'#ede9fe',title:'Figma Masterclass',desc:'Component, Variant, Auto-layout, Prototyping','dur':'1.5 Hari'},
+      {icon:'🔍',bg:'#dbeafe',title:'UX Research & Testing',desc:'User Research, Usability Testing, Information Architecture','dur':'1 Hari'},
+      {icon:'💼',bg:'#dcfce7',title:'Portofolio & Career',desc:'Case Study Writing, Behance, Interview Tips','dur':'1.5 Hari'},
+    ],
+    facilities:['Ruang studio kreatif','Penginapan bintang 3','Makan 3x sehari','Figma premium (30 hari)','Template & UI Kit eksklusif'],
+    facilities2:['Sertifikat desain','Wisata Dago Art & Craft','Transport wisata','Feedback portfolio dari mentor','Akses komunitas alumni'],
+    itinerary:[
+      {day:'Hari 1',act:'Check-in → Figma fundamentals → Malam: Dago night tour'},
+      {day:'Hari 2',act:'Figma advanced → Sore: UX Research workshop'},
+      {day:'Hari 3',act:'Portfolio building → Wisata Dago Art Space & Saung Angklung'},
+      {day:'Hari 4',act:'Presentasi portofolio → Career coaching → Check-out'},
+    ],
+    cert:'Sertifikat UI/UX SupportYou + template sertifikasi untuk persiapan Google UX Design Certificate.',
+    batches:[
+      {id:'b1',label:'Batch 3 — 19–22 Juni 2025',date:'19 Jun 2025',sisa:18},
+      {id:'b2',label:'Batch 4 — 17–20 Juli 2025',date:'17 Jul 2025',sisa:20},
+    ],
+    reviews:[
+      {name:'Nadia K.',city:'Bandung',text:'Figma-nya dari nol sampai bisa bikin prototype yang keren. Trainernya sabar!',stars:5},
+    ],
+    tags:['4 Hari Pelatihan','Penginapan','Makan 3x','Wisata','Figma Pro','Sertifikat']
+  },
+  {
+    id:'leadership',
+    title:'Paket Leadership & Soft Skills',
+    thumbClass:'bundle-thumb-green',
+    thumbEmoji:'🏆',
+    badge:'✅ BNSP',
+    badgeClass:'badge-hot',
+    desc:'Tingkatkan kemampuan kepemimpinan, komunikasi, dan manajemen tim dengan program intensif berstandar nasional.',
+    price:3999000,
+    oriPrice:6200000,
+    sisa:10,
+    discount:35,
+    duration:'4 Hari 3 Malam',
+    pills:['Leadership','Komunikasi','BNSP','4D3N'],
+    pillColors:['pill-green','pill-blue','pill-gold','pill-orange'],
+    trainings:[
+      {icon:'👑',bg:'#dcfce7',title:'Leadership & Decision Making',desc:'Leadership styles, problem solving, strategic thinking','dur':'1.5 Hari'},
+      {icon:'🗣️',bg:'#dbeafe',title:'Public Speaking & Negosiasi',desc:'Presentasi efektif, teknik negosiasi, body language','dur':'1 Hari'},
+      {icon:'👥',bg:'#fef3c7',title:'Team Management & BNSP',desc:'Manajemen konflik, delegasi, simulasi uji kompetensi','dur':'1.5 Hari'},
+    ],
+    facilities:['Ruang pelatihan executive','Penginapan premium','Makan 3x sehari + gala dinner','Activity kit leadership','Modul & workbook'],
+    facilities2:['Sertifikat BNSP Kepemimpinan','Outbound di Lembang','Transport wisata','Sesi role-play & simulasi','Coaching pasca pelatihan 1 bulan'],
+    itinerary:[
+      {day:'Hari 1',act:'Check-in → Leadership assessment → Materi Leadership styles'},
+      {day:'Hari 2',act:'Public Speaking workshop → Sore: Outbound leadership Lembang'},
+      {day:'Hari 3',act:'Team Management → Gala dinner → Simulasi BNSP'},
+      {day:'Hari 4',act:'Presentasi project → Sertifikasi → Check-out'},
+    ],
+    cert:'BNSP Skema Kepemimpinan Operasional — sertifikasi yang diakui secara nasional untuk posisi manajerial.',
+    batches:[
+      {id:'b1',label:'Batch 6 — 26–29 Juni 2025',date:'26 Jun 2025',sisa:10},
+      {id:'b2',label:'Batch 7 — 24–27 Juli 2025',date:'24 Jul 2025',sisa:20},
+    ],
+    reviews:[
+      {name:'Hendra T.',city:'Semarang',text:'Outbound-nya seru banget! Ilmu leadership-nya langsung bisa dipraktikkan di kantor.',stars:5},
+      {name:'Maya L.',city:'Balikpapan',text:'BNSP-nya lulus, sekarang sudah promosi jadi manajer.',stars:5},
+    ],
+    tags:['4 Hari Pelatihan','Penginapan','Makan + Gala','Outbound','BNSP','Sertifikat']
+  }
+];
+
+// ── STATE ──────────────────────────────────────────────────────────
+let currentBundle = null;
+let selectedBatch = null;
+let selectedPayment = 'bca';
+let voucherDiscount = 0;
+
+// ── UTILS ──────────────────────────────────────────────────────────
+function rupiah(n){ return 'Rp ' + parseInt(n).toLocaleString('id-ID') }
+function pad(n){ return n.toString().padStart(2,'0') }
+function fmtDate(){ const d=new Date(); return d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) }
+function genInvNum(){ return 'INV-EDW-'+Date.now().toString().slice(-8) }
+
+// ── PAGES ──────────────────────────────────────────────────────────
+function showPage(id){
+  $('.page').removeClass('active');
+  $('#'+id).addClass('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goBack(){ showPage('page-landing') }
+function scrollToBundles(){ $('html,body').animate({scrollTop:$('#bundles').offset().top-80},600) }
+
+// ── RENDER BUNDLE CARDS ────────────────────────────────────────────
+function renderBundleCards(){
+  const $list = $('#bundle-list');
+  $list.empty();
+  bundles.forEach(b=>{
+    const pillsHtml = b.pills.map((p,i)=>`<span class="pill ${b.pillColors[i]}">${p}</span>`).join('');
+    const inclHtml = b.tags.slice(0,5).map(t=>`<li><i class="bi bi-check-circle-fill"></i>${t}</li>`).join('');
+    $list.append(`
+      <div class="col-md-6 col-lg-3">
+        <div class="bundle-card" onclick="goToDetail('${b.id}')">
+          <div class="bundle-thumb ${b.thumbClass}">
+            <span style="font-size:3rem;position:relative;z-index:1">${b.thumbEmoji}</span>
+            <div class="${b.badgeClass}">${b.badge}</div>
+          </div>
+          <div class="bundle-card-body">
+            <div class="mb-2">${pillsHtml}</div>
+            <div class="bundle-card-title">${b.title}</div>
+            <div class="bundle-card-desc">${b.desc}</div>
+            <div class="bundle-price-row">
+              <span class="bundle-price">${rupiah(b.price)}</span>
+              <span class="bundle-price-ori">${rupiah(b.oriPrice)}</span>
+              <span class="bundle-discount">-${b.discount}%</span>
+            </div>
+            <div class="bundle-includes">
+              <ul class="list-unstyled mb-0">${inclHtml}</ul>
+            </div>
+            <button class="btn-brand mt-3 w-100" style="font-size:.82rem;padding:10px">Lihat Detail & Pesan</button>
+          </div>
+        </div>
+      </div>
+    `);
+  });
+}
+
+// ── DETAIL PAGE ────────────────────────────────────────────────────
+function goToDetail(id){
+  currentBundle = bundles.find(b=>b.id===id);
+  if(!currentBundle) return;
+  const b = currentBundle;
+
+  // Hero
+  $('#detail-title').text(b.title);
+  $('#detail-desc').text(b.desc);
+  $('#detail-duration').text(b.duration);
+  $('#detail-sisa').text(b.sisa);
+  $('#detail-pills').html(b.pills.map((p,i)=>`<span class="pill ${b.pillColors[i]}">${p}</span>`).join(''));
+  $('#detail-price-main').text(rupiah(b.price));
+  $('#detail-price-ori').text(rupiah(b.oriPrice));
+  $('#detail-disc-badge').text('-'+b.discount+'%');
+
+  // Trainings
+  const $tr = $('#detail-trainings').empty();
+  b.trainings.forEach(t=>{
+    $tr.append(`
+      <div class="training-item-card">
+        <div class="training-item-icon" style="background:${t.bg};font-size:1.4rem">${t.icon}</div>
+        <div class="flex-grow-1">
+          <div style="font-weight:700;font-size:.9rem">${t.title}</div>
+          <div style="font-size:.78rem;color:#64748b;margin-top:2px">${t.desc}</div>
+        </div>
+        <span class="pill pill-blue">${t.dur}</span>
+      </div>
+    `);
+  });
+
+  // Facilities
+  const $f1=$('#detail-facilities-1').empty(), $f2=$('#detail-facilities-2').empty();
+  b.facilities.forEach(f=>$f1.append(`<li><i class="bi bi-check-circle-fill"></i>${f}</li>`));
+  b.facilities2.forEach(f=>$f2.append(`<li><i class="bi bi-check-circle-fill"></i>${f}</li>`));
+
+  // Itinerary
+  const $it = $('#detail-itinerary').empty();
+  b.itinerary.forEach((item,i)=>{
+    $it.append(`
+      <div style="display:flex;gap:12px;padding:10px 0;${i<b.itinerary.length-1?'border-bottom:1px solid var(--gray-100)':''}">
+        <div style="background:rgba(42,137,210,.1);color:var(--brand-2);font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap;align-self:flex-start">${item.day}</div>
+        <div style="font-size:.85rem;color:#475569;line-height:1.6">${item.act}</div>
+      </div>
+    `);
+  });
+
+  // Cert
+  $('#detail-cert').html(`<div style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:2rem">🏅</div><div><div style="font-weight:700;font-size:.9rem;margin-bottom:4px">Sertifikasi Program</div><div style="font-size:.85rem;color:#475569;line-height:1.6">${b.cert}</div></div></div>`);
+
+  // Reviews
+  const $rv = $('#detail-reviews').empty();
+  b.reviews.forEach(r=>{
+    $rv.append(`
+      <div style="padding:12px 0;border-bottom:1px solid var(--gray-100)">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+          <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--brand-2),var(--brand));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.8rem;flex-shrink:0">${r.name[0]}</div>
+          <div>
+            <div style="font-weight:600;font-size:.85rem">${r.name}</div>
+            <div style="font-size:.72rem;color:#94a3b8">Peserta dari ${r.city}</div>
+          </div>
+          <div style="margin-left:auto;color:#f59e0b;font-size:.8rem">${'★'.repeat(r.stars||5)}</div>
+        </div>
+        <div style="font-size:.85rem;color:#475569;font-style:italic">"${r.text}"</div>
+      </div>
+    `);
+  });
+
+  // Batches
+  const $bat = $('#batch-options').empty();
+  selectedBatch = null;
+  $('#selected-batch-info').hide();
+  b.batches.forEach(bat=>{
+    const isFull = bat.sisa===0;
+    $bat.append(`
+      <div class="payment-opt${isFull?' disabled':''}" style="${isFull?'opacity:.5;cursor:not-allowed':''}" onclick="${!isFull?`selectBatch(this,'${bat.id}','${bat.label}')`:''}" data-id="${bat.id}">
+        <input type="radio" name="batch" ${isFull?'disabled':''}>
+        <div class="flex-grow-1">
+          <div style="font-weight:600;font-size:.85rem">${bat.label}</div>
+          <div style="font-size:.72rem;color:#64748b;margin-top:1px">${isFull?'<span style="color:#dc2626">Penuh</span>':`<span style="color:${bat.sisa<=5?'#f59e0b':'#16a34a'}">${bat.sisa} kursi tersisa</span>`}</div>
+        </div>
+      </div>
+    `);
+  });
+
+  // Buy box tags
+  const $tags = $('#buy-box-tags').empty();
+  b.tags.forEach(t=>$tags.append(`<span class="tag-include">${t}</span>`));
+
+  showPage('page-detail');
+}
+
+function selectBatch(el,id,label){
+  $('.payment-opt[data-id]').removeClass('selected').find('input').prop('checked',false);
+  $(el).addClass('selected').find('input').prop('checked',true);
+  selectedBatch = {id, label};
+  $('#selected-batch-info').show();
+  $('#selected-batch-text').text(label);
+}
+
+// ── CHECKOUT ───────────────────────────────────────────────────────
+function goToCheckout(){
+  if(!currentBundle){ alert('Pilih paket terlebih dahulu!'); showPage('page-landing'); return; }
+  const b = currentBundle;
+  voucherDiscount = 0;
+
+  $('#co-bundle-title').text(b.title);
+  $('#co-bundle-trainings').text(b.trainings.map(t=>t.title).join(' + '));
+  $('#co-price').text(rupiah(b.price));
+  $('#co-price-ori').text(rupiah(b.oriPrice));
+  const disc = b.oriPrice - b.price;
+  $('#co-sum-ori').text(rupiah(b.oriPrice));
+  $('#co-sum-disc').text('-'+rupiah(disc));
+  updateCheckoutTotal();
+
+  if(selectedBatch){
+    $('#co-batch-tag').html(`<span class="pill pill-green" style="font-size:.72rem"><i class="bi bi-calendar-check me-1"></i>${selectedBatch.label}</span>`);
+    $('#co-batch-recap').text(selectedBatch.label);
+  } else {
+    $('#co-batch-tag').html(`<span class="pill pill-orange" style="font-size:.72rem">⚠ Batch belum dipilih</span>`);
+    $('#co-batch-recap').text('Belum dipilih');
+  }
+  showPage('page-checkout');
+}
+
+function updateCheckoutTotal(){
+  if(!currentBundle) return;
+  const total = currentBundle.price - voucherDiscount;
+  $('#co-sum-total').text(rupiah(total));
+  $('#co-btn-price').text('— '+rupiah(total));
+  if(voucherDiscount>0){
+    $('#co-sum-voucher-row').show();
+    $('#co-sum-voucher').text('-'+rupiah(voucherDiscount));
+  } else {
+    $('#co-sum-voucher-row').hide();
+  }
+}
+
+function selectPayment(el,id){
+  $('.payment-opt').removeClass('selected');
+  $(el).addClass('selected').find('input').prop('checked',true);
+  selectedPayment = id;
+}
+
+function applyVoucher(){
+  const code = $('#voucher-input').val().trim().toUpperCase();
+  const $r = $('#voucher-result');
+  if(code==='EDUWISATA20'){
+    voucherDiscount = Math.floor(currentBundle.price * 0.2);
+    $r.html(`<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:8px 12px;font-size:.8rem;color:#166534;display:flex;align-items:center;gap:6px"><i class="bi bi-check-circle-fill"></i> Voucher berhasil! Hemat ${rupiah(voucherDiscount)}</div>`);
+    updateCheckoutTotal();
+  } else if(code===''){
+    $r.html(`<div style="font-size:.8rem;color:#94a3b8">Masukkan kode voucher.</div>`);
+  } else {
+    $r.html(`<div style="font-size:.8rem;color:#dc2626;display:flex;align-items:center;gap:5px"><i class="bi bi-x-circle-fill"></i> Kode tidak valid.</div>`);
+  }
+}
+
+function processPayment(){
+  const name = $('#co-name').val().trim();
+  const email = $('#co-email').val().trim();
+  const phone = $('#co-phone').val().trim();
+  const city = $('#co-city').val().trim();
+  if(!name||!email||!phone||!city){
+    alert('Harap lengkapi semua data peserta yang wajib diisi!'); return;
+  }
+  const b = currentBundle;
+  const total = b.price - voucherDiscount;
+  const payMap = {bca:'Transfer BCA (VA)',mandiri:'Transfer Mandiri (VA)',gopay:'GoPay',qris:'QRIS'};
+
+  $('#inv-num').text(genInvNum());
+  $('#inv-date').text(fmtDate());
+  $('#inv-date2').text(fmtDate());
+  $('#inv-total').text(rupiah(total));
+  $('#inv-bundle').text(b.title);
+  $('#inv-batch').text(selectedBatch?selectedBatch.label:'(Batch belum dipilih)');
+  $('#inv-name').text(name);
+  $('#inv-email').text(email);
+  $('#inv-city').text(city);
+  $('#inv-payment').text(payMap[selectedPayment]||selectedPayment);
+  showPage('page-success');
+}
+
+// ── COUNTDOWN ─────────────────────────────────────────────────────
+function startCountdown(){
+  // Target: 3 days 14h 27m 45s from now (demo)
+  let endTime = new Date().getTime() + (3*86400+14*3600+27*60+45)*1000;
+  function tick(){
+    const diff = endTime - new Date().getTime();
+    if(diff<=0){ $('#cd-d,#cd-h,#cd-m,#cd-s').text('00'); return; }
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor((diff%86400000)/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    const s = Math.floor((diff%60000)/1000);
+    $('#cd-d').text(pad(d));
+    $('#cd-h').text(pad(h));
+    $('#cd-m').text(pad(m));
+    $('#cd-s').text(pad(s));
+  }
+  tick();
+  setInterval(tick,1000);
+}
+
+// ── INIT ──────────────────────────────────────────────────────────
+$(function(){
+  renderBundleCards();
+  startCountdown();
+});
+</script>
+</body>
+</html>
